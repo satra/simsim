@@ -52,6 +52,8 @@ export const FLAT_MOTORS = [
   [1, -1, 0],
 ];
 
+// Exponential gene readouts are bounded, so long drift cannot overflow them.
+const grow = (v) => Math.exp(Math.max(-4, Math.min(4, v)));
 const sigmoid = (v) => 1 / (1 + Math.exp(-v));
 
 function readout(g, block, e, eo) {
@@ -113,9 +115,9 @@ export function develop(g, plan, opts = {}) {
   }
 
   const w = LAYOUT.wire.start;
-  const reach = 1.2 * Math.exp(g[w]);
-  const thr = 0.25 * Math.exp(g[w + 1]);
-  const scale = (opts.scale ?? 0.6) * Math.exp(g[w + 2]);
+  const reach = 1.2 * grow(g[w]);
+  const thr = 0.25 * grow(g[w + 1]);
+  const scale = (opts.scale ?? 0.6) * grow(g[w + 2]);
   const gapStrength = 0.5 * Math.max(0, Math.tanh(g[w + 3]));
   const O = LAYOUT.O.start;
   const H = LAYOUT.H.start;
@@ -180,10 +182,10 @@ export function develop(g, plan, opts = {}) {
     born,
     rule: {
       corr: g[p], pre: g[p + 1], post: g[p + 2], // three-factor rule terms
-      rate: 4 * Math.exp(g[p + 3]),
-      decay: 0.02 * Math.exp(g[p + 4]), // pull back to the inherited weight
+      rate: 4 * grow(g[p + 3]),
+      decay: 0.02 * grow(g[p + 4]), // pull back to the inherited weight
       floor: sigmoid(g[p + 5]), // plasticity left after the critical period
-      tauCrit: 20 * Math.exp(g[p + 6]),
+      tauCrit: 20 * grow(g[p + 6]),
     },
     gains: senseGains(g),
     gainAdapt: Float64Array.from({ length: NS }, (_, k) => sigmoid(g[LAYOUT.gainAdapt.start + k] - 1)),
@@ -246,8 +248,8 @@ function developDirect(g, plan) {
     born: targets * n,
     rule: {
       corr: g[o], pre: g[o + 1], post: g[o + 2],
-      rate: 4 * Math.exp(g[o + 3]), decay: 0.02 * Math.exp(g[o + 4]),
-      floor: sigmoid(g[o + 5]), tauCrit: 20 * Math.exp(g[o + 6]),
+      rate: 4 * grow(g[o + 3]), decay: 0.02 * grow(g[o + 4]),
+      floor: sigmoid(g[o + 5]), tauCrit: 20 * grow(g[o + 6]),
     },
     gains: Float64Array.from({ length: NS }, (_, k) => Math.exp(Math.max(-5, Math.min(4, g[o + 7 + k])))),
     gainAdapt: Float64Array.from({ length: NS }, (_, k) => sigmoid(g[o + 7 + NS + k] - 1)),

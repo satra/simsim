@@ -1,0 +1,165 @@
+"""Chart specifications for each experiment, drawn in the browser by charts.js."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from .stats import interval
+
+
+def r(v, d=3):
+    return None if v is None or not np.isfinite(v) else round(float(v), d)
+
+
+def col(rows, metric, cond=None):
+    return [x["metrics"][metric] for x in rows if cond in (None, x["cond"]) and metric in x["metrics"]]
+
+
+def group(label, values, color=0):
+    v = np.asarray(values, float)
+    lo, hi = interval(v, np.random.default_rng(0))
+    return {"label": label, "values": [r(x) for x in v], "mean": r(v.mean()), "lo": r(lo), "hi": r(hi), "color": color}
+
+
+def strip(title, unit, groups, note=""):
+    return {"type": "strip", "title": title, "unit": unit, "groups": groups, "note": note}
+
+
+def line(name, x, ys, color):
+    ys = np.asarray(ys, float)
+    lo, hi = zip(*(interval(ys[:, i], np.random.default_rng(i)) for i in range(ys.shape[1])))
+    return {"name": name, "x": [r(v) for v in x], "y": [r(v) for v in ys.mean(axis=0)], "lo": [r(v) for v in lo], "hi": [r(v) for v in hi], "color": color}
+
+
+def lines(title, xlabel, ylabel, series, note="", marks=()):
+    return {"type": "lines", "title": title, "xlabel": xlabel, "ylabel": ylabel, "series": series, "note": note, "marks": list(marks)}
+
+
+def history(rows, conds, title, ylabel, labels, k=0):
+    s = []
+    for i, c in enumerate(conds):
+        h = [[p[k] for p in x["history"]] for x in rows if x["cond"] == c]
+        s.append(line(labels[i], range(len(h[0])), h, i))
+    return lines(title, "Generation", ylabel, s)
+
+
+FAMILY = {
+    "dense": "All connected", "sparse": "10% connected", "dale": "Excitatory and inhibitory",
+    "symmetric": "Symmetric", "modular": "Four modules", "ring": "Ring with shortcuts",
+}
+
+
+def e01(res, _):
+    rows, g = res["rows"], res["config"]["couplings"]
+    pick = lambda key: [line(FAMILY[f], g, [[p[key] for p in x["curve"]] for x in rows if x["cond"] == f], i) for i, f in enumerate(FAMILY)]
+    return [
+        lines("Memory capacity by coupling", "Coupling", "Past inputs remembered", pick("memory")),
+        lines("Largest Lyapunov exponent by coupling", "Coupling", "Exponent (per time constant)", pick("lyapunov"),
+              marks=[{"y": 0, "label": "0: edge of stability"}]),
+    ]
+
+
+def e02(res, _):
+    rows = res["rows"]
+    g = lambda m: col(rows, m, "grown")
+    return [
+        strip("Items gathered per life", "items", [
+            group("Grown wiring, evolved", g("evolved")), group("Listed wiring, evolved", col(rows, "evolved", "listed"), 1),
+            group("Senders redrawn", g("rewired"), 7), group("Light removed", g("blind"), 7),
+            group("Genome shuffled", g("shuffled"), 7), group("Random genome", g("random"), 7)],
+            "Each dot is one evolutionary run. Gray rows are controls for grown wiring."),
+        history(rows, ["grown", "listed"], "Best creature in each generation", "Energy gathered minus spent", ["Grown wiring", "Listed wiring"]),
+        strip("Synapses in the champion", "synapses", [group("Grown wiring", g("synapses")), group("Listed wiring", col(rows, "synapses", "listed"), 1)]),
+    ]
+
+
+def e03(res, _):
+    rows = res["rows"]
+    two = lambda m: [group("Price from the start", col(rows, m, "early"), 1), group("Price from halfway", col(rows, m, "late"))]
+    return [strip("Distance traveled in 8 s", "m", two("path")), strip("Synapses in the champion", "synapses", two("synapses")),
+            strip("Energy used in 8 s", "energy units", two("spent"))]
+
+
+def e04(res, _):
+    rows = res["rows"]
+    trials = res["config"]["trials"]
+    s = [line(n, range(1, trials + 1), [x["byTrial"] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate([("plastic", "Plastic lineages"), ("fixed", "Fixed lineages")])]
+    return [
+        lines("Score by trial", "Trial", "Mean score (-1 to 1)", s, "The meaning of the cues swaps after trial 16.", [{"x": trials / 2 + 0.5, "label": "Swap"}]),
+        strip("Score per life", "score", [
+            group("Plastic lineages", col(rows, "intact", "plastic")), group("  plasticity switched off", col(rows, "frozen", "plastic"), 7),
+            group("  taste scrambled", col(rows, "scrambled", "plastic"), 7),
+            group("Fixed lineages", col(rows, "intact", "fixed"), 1), group("  taste scrambled", col(rows, "scrambled", "fixed"), 7)],
+            "Zero is the best possible score for any fixed response."),
+    ]
+
+
+ARMS = [("open", "Descendants, senses free"), ("held", "Descendants, senses held"), ("fresh", "Fresh start")]
+
+
+def e05(res, _):
+    rows = res["rows"]
+    senses = list(dict.fromkeys(x["cond"] for x in rows))
+    curves = [line(n, range(1, len(rows[0]["curves"][a]) + 1), [x["curves"][a] for x in rows], i) for i, (a, n) in enumerate(ARMS)]
+    return [
+        lines("Best creature after food changes from light to another signal", "Generations after the change", "Energy gathered minus spent", curves,
+              "Averaged over five new signals and all seeds."),
+        {"type": "heat", "title": "Items gathered at the end, by new signal", "xs": [n for _, n in ARMS], "ys": [s.capitalize() for s in senses],
+         "values": [[r(np.mean(col(rows, a, s)), 2) for a, _ in ARMS] for s in senses], "xlabel": "", "ylabel": "New signal", "unit": "items"},
+        lines("Sensitivity to the new signal", "Generations after the change", "Log of mean sensitivity",
+              [line(s.capitalize(), range(1, len(rows[0]["gains"]) + 1), [x["gains"] for x in rows if x["cond"] == s], i) for i, s in enumerate(senses)],
+              "Descendants with free senses."),
+    ]
+
+
+def e06(res, an):
+    cells = an["primary"]["cells"]
+    foods, dels = sorted({c["food"] for c in cells}), sorted({c["del"] for c in cells})
+    at = {(c["food"], c["del"]): c for c in cells}
+    grid = lambda f: [[f(at[(fo, d)]) for d in dels] for fo in reversed(foods)]
+    base = {"type": "heat", "xs": [f"{d:g}" for d in dels], "ys": [f"{f:g}" for f in reversed(foods)], "xlabel": "Chance of random deletion, per second", "ylabel": "Food per second"}
+    return [
+        base | {"title": "Share of populations alive after 500 s", "values": grid(lambda c: r(c["alive"], 2)), "unit": "share"},
+        base | {"title": "Creatures observed", "values": grid(lambda c: r(c["n"], 0)), "unit": "creatures"},
+        base | {"title": "Creatures predicted by the energy balance", "values": grid(lambda c: r(c["predicted"], 0)), "unit": "creatures",
+                "note": "Calibrated in the cell with food 4 and deletion 0.01."},
+    ]
+
+
+def e07(res, _):
+    rows = res["rows"]
+    t = [p["t"] for p in rows[0]["series"]]
+    s = lambda k: [[p[k] for p in x["series"]] for x in rows]
+    return [
+        lines("Foraging ability over time", "Simulated seconds", "Items in a standard test", [line("Living population", t, s("living"), 0), line("Neutral shadow", t, s("shadow"), 1)]),
+        strip("Foraging ability at the end", "items", [group("Living population", col(rows, "living")), group("Neutral shadow", col(rows, "shadow"), 1)]),
+        lines("Synapses per creature", "Simulated seconds", "Synapses", [line("Living population", t, s("synapses"), 0)]),
+    ]
+
+
+def e08(res, _):
+    rows = res["rows"]
+    c = lambda m: col(rows, m)
+    return [
+        strip("Distance traveled in 8 s", "m", [
+            group("Evolved", c("path")), group("Every sense cut", c("pathCut"), 7), group("Genome shuffled", c("pathShuffled"), 7),
+            group("Half gravity", c("pathHalfG"), 7), group("Double gravity", c("pathDoubleG"), 7)]),
+        strip("Ground gained on the light in 8 s", "m", [
+            group("Evolved", c("progress")), group("Light removed", c("progressBlind"), 7), group("Gravity sense removed", c("progressNoGravitySense"), 7),
+            group("Foot sense removed", c("progressNoFeet"), 7), group("Every sense cut", c("progressCut"), 7)]),
+        history(rows, ["evolved"], "Best creature in each generation", "Fitness", ["Evolved"]),
+    ]
+
+
+def e09(res, _):
+    rows = res["rows"]
+    return [
+        strip("Score with two pairs of cues", "score", [
+            group("Plastic lineages", col(rows, "two", "plastic")), group("  plasticity switched off", col(rows, "frozen", "plastic"), 7),
+            group("  taste scrambled", col(rows, "scrambled", "plastic"), 7),
+            group("Fixed lineages", col(rows, "two", "fixed"), 1), group("  taste scrambled", col(rows, "scrambled", "fixed"), 7)]),
+        history(rows, ["plastic", "fixed"], "Best creature in each generation", "Fitness", ["Plastic", "Fixed"]) | {"marks": [{"x": res["config"]["pre"] - 0.5, "label": "Second pair added"}]},
+    ]
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09}

@@ -84,6 +84,22 @@ test("a cell without input decays with its time constant", () => {
   close(b.x[20], Math.exp(-1), 1e-3);
 });
 
+test("strong gap junctions stay stable at a coarse time step", () => {
+  const ph = develop(new Float64Array(GENOME_SIZE), FLAT_PLAN);
+  const n = ph.n;
+  const first = FLAT_PLAN.idx.inter;
+  const gptr = new Int32Array(n + 1);
+  const gsrc = [];
+  for (let i = 0; i < n; i++) {
+    if (i >= first) for (let j = first; j < n; j++) if (j !== i) gsrc.push(j);
+    gptr[i + 1] = gsrc.length;
+  }
+  const b = new Brain({ ...ph, tau: new Float64Array(n).fill(0.05), gptr, gsrc: Int32Array.from(gsrc), gw: new Float64Array(gsrc.length).fill(0.5) });
+  for (let i = first; i < n; i++) b.x[i] = i % 2 ? 1 : -1;
+  for (let t = 0; t < 500; t++) b.step(0.1);
+  assert.ok(b.x.every((v) => Math.abs(v) < 1), "bounded");
+});
+
 test("weights change only with plasticity and a modulatory signal", () => {
   const r = new RNG(6);
   let moved = 0;

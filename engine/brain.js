@@ -63,8 +63,15 @@ export class Brain {
         u += c;
         syn += c < 0 ? -c : c;
       }
-      for (let k = gptr[i], e = gptr[i + 1]; k < e; k++) u += gw[k] * (x[gsrc[k]] - x[i]);
-      du[i] = (u - x[i]) * Math.min(1, dt / tau[i]);
+      // Gap junctions add conductance, which shortens the effective time
+      // constant. Moving toward the weighted mean cannot overshoot, so the step
+      // is stable for any coupling and any dt.
+      let g = 1;
+      for (let k = gptr[i], e = gptr[i + 1]; k < e; k++) {
+        u += gw[k] * x[gsrc[k]];
+        g += gw[k];
+      }
+      du[i] = (u / g - x[i]) * Math.min(1, (dt * g) / tau[i]);
     }
     const da = Math.min(1, dt / o.tauA);
     const dq = Math.min(1, dt / o.tauQ);
