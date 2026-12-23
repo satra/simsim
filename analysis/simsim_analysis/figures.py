@@ -232,4 +232,60 @@ def e16(res, _):
     ]
 
 
-FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16}
+STORES = [("no_activity", "  activity erased"), ("no_fatigue", "  fatigue erased"), ("no_cells", "  change in cells erased"), ("no_synapses", "  synaptic change erased")]
+STORE_ARMS = [("fixed", "Neither lasting store"), ("cells", "Lasting change in cells"), ("synapses", "Lasting change in synapses"), ("both", "Both lasting stores")]
+
+
+def e17(res, _):
+    rows = res["rows"]
+    figs = []
+    for i, (c, name) in enumerate(reversed(STORE_ARMS)):
+        g = [group("Intact", col(rows, "intact", c), 3 - i)] + [group(n.strip().capitalize(), col(rows, k, c), 7) for k, n in STORES] + [group("Taste scrambled", col(rows, "scrambled", c), 7)]
+        figs.append(strip(name, "score", g, "The store is erased before every trial. A fall shows that the memory was there." if i == 0 else ""))
+    sec = [p[0] for p in rows[0]["keep"]]
+    keep = [line(n, sec, [[p[1] for p in x["keep"]] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(STORE_ARMS)]
+    return figs + [
+        lines("What is left after a silent period", "Seconds of silence", "Size of the mean score on the next trial", keep, "Evolution met silent periods of 8 s at most."),
+        history(rows, [c for c, _ in STORE_ARMS], "Best creature in each generation", "Fitness", [n for _, n in STORE_ARMS]) | {"marks": [{"x": res["config"]["calm"] - 0.5, "label": "Silent periods begin"}]},
+    ]
+
+
+TASKS = [("react", "React to a cue"), ("hold1", "Hold a cue for 1 s"), ("hold4", "Hold a cue for 4 s"), ("learn", "Learn what a cue means"), ("keep", "Learn, and keep it through silence")]
+
+
+def e18(res, _):
+    rows = res["rows"]
+    gens = len(rows[0]["probe"])
+    return [
+        strip("Generation in which the memory first appears", "generation", [group(n, col(rows, "onset", c), i) for i, (c, n) in enumerate(TASKS)],
+              f"The best genome has to score 0.25 on new lives three times in a row. Lineages that never do are placed at {res['config']['gens']}."),
+        lines("Score of the best genome on new lives", "Generation", "Score", [line(n, range(gens), [x["probe"] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(TASKS)]),
+    ] + [strip(n, "score", [group("Intact", col(rows, "intact", c), i)] + [group(t.strip().capitalize(), col(rows, k, c), 7) for k, t in STORES]) for i, (c, n) in enumerate(TASKS) if i > 0]
+
+
+def e19(res, _):
+    rows = res["rows"]
+    conds = list(dict.fromkeys(x["cond"] for x in rows))
+    label = lambda c: "Never" if c == "never" else f"Every {c}" if c[0].isdigit() else c.capitalize()
+    return [
+        strip("Part of the score that is learned", "score", [group(label(c), col(rows, "learned", c)) for c in conds], "Score with true taste minus score with scrambled taste, by how often meanings change."),
+        strip("Part of the score that is inherited", "score", [group(label(c), col(rows, "scrambled", c), 1) for c in conds], "Score with scrambled taste, in the world of the last generation."),
+        strip("Total score", "score", [group(label(c), col(rows, "intact", c), 2) for c in conds]),
+    ]
+
+
+ENERGY = [("brain", "Brain, steps of 0.05 s"), ("brain, coarse steps", "Brain, steps of 0.25 s"), ("transformer, stream", "Transformer, sensor stream"), ("transformer, stream, wide", "Transformer, sensor stream, 8 wide"), ("transformer, trials", "Transformer, ready-made trials")]
+
+
+def e20(res, _):
+    rows = res["rows"]
+    series = [line(n, np.mean([[p[0] for p in x["curve"]] for x in rows if x["cond"] == c], axis=0), [[p[1] for p in x["curve"]] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(ENERGY)]
+    return [
+        strip("Operations in one life", "log10 operations", [group(n, col(rows, "logOps", c), i) for i, (c, n) in enumerate(ENERGY)], "One unit is a factor of ten. A life has 32 trials."),
+        strip("Score per life", "score", [group(n, col(rows, "score", c), i) for i, (c, n) in enumerate(ENERGY)], "The best possible score is about 0.91, because the swap comes without warning."),
+        lines("Score against operations spent on evolution or training", "Total operations (log10)", "Score", series),
+        strip("Numbers that describe one network", "weights and cell constants", [group(n, col(rows, "numbers", c), i) for i, (c, n) in enumerate(ENERGY)]),
+    ]
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20}

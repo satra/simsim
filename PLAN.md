@@ -4,6 +4,55 @@ simsim asks which dynamical systems and structures can learn efficiently, and wh
 
 Everything assumed here is current knowledge or a working choice, and either can be revised. Biological claims are cited by ID (for example, P2) from the [principles document](docs/principles.md).
 
+## Questions
+
+Set on December 23, 2026. The order below is the order of work.
+
+| Order | Question | Experiments | State |
+| --- | --- | --- | --- |
+| 1 | Which of the 60 principles hold in these models? | All. The [Principles](docs/principles.md) page lists the state of each one | Updated after every experiment |
+| 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18 | Running |
+| 3 | How fast must the world change before learning pays? | E19 | Running |
+| 4 | Can such networks learn with much less energy than transformers? | E20 | Running |
+| 5 | What do creatures do when food runs out in one place and appears in another, and when other species move through? | E21 | Being built |
+| 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Being built |
+| 7 | Which parts of the brain can be removed without loss? | E23 | Planned. It turns principles that are built in now into tested ones |
+
+### Memory
+
+A brain in this model can hold the past in four places, and each can be erased alone.
+
+| Store | Variables | Lasts |
+| --- | --- | --- |
+| Activity | `x`, `y`, and the trace `q` | As long as the dynamics hold it. Stable points can hold it without limit |
+| Fatigue | `a`, `z`, and receptor adaptation | 0.6 to 6 s |
+| Cells | `h`, a lasting change in the excitability of a cell, added for E17 | Until it decays, at an inherited rate |
+| Synapses | `W` | Until it decays, at an inherited rate |
+
+Excitability changes with learning in real neurons, and its role as a store on its own is debated ([Titley and colleagues 2017](https://doi.org/10.1016/j.neuron.2017.05.021)). The principles document has no entry for it yet.
+
+A memory that needs no input shows itself after silence. Two copies of a brain live the same life except for which cue is food. If they still differ after a minute of silence with nothing changed in cells or synapses, the network has more than one stable state.
+
+### Energy
+
+Brains and transformers are compared on the same task by the number of operations in one life, and by the number spent on evolution or training. The unit is one multiply-accumulate. A tanh, an exponential, or a division is entered as 10.
+
+- **Brain.** Every synapse, every state variable of every cell, and every receptor is updated on every time step. Cells that cannot reach a motor are left out.
+- **Transformer.** The smallest networks that learn the task. One reads what the receptors carry, twice per second. One gets each trial as a ready-made token, which is easier than what the brain gets.
+- **Training signal.** The transformers train on the correct answer at every trial. Brains are selected on a total score.
+
+Operations are not joules. These published values give a sense of scale, and none of them was measured on simsim.
+
+| Basis | Value | Source |
+| --- | --- | --- |
+| 32-bit multiply and add in 45 nm logic, without memory access | 4.6 pJ | [Han and colleagues 2015](https://arxiv.org/abs/1506.02626), after Horowitz |
+| Reading 32 bits from DRAM | 640 pJ | the same |
+| One synaptic operation on the Loihi chip | 23.6 pJ | [Davies and colleagues 2018](https://doi.org/10.1109/MM.2018.112130359), simulated before production |
+| One neuron in human gray matter, with its synapses | 2 nW | [Levy and Calvert 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8364152) |
+| One median text prompt to a large deployed model | 0.24 Wh, or about 860 J | [Google 2025](https://arxiv.org/abs/2508.15734) |
+
+A large language model spends at least one operation per weight for each token. With a billion weights and 128 tokens, that is about 10^11 operations for one life of the choice task, or a million times the cost of a small transformer that was trained for it. A comparison with such a model would mostly measure how general it is, so E20 uses networks of matching size.
+
 ## Model
 
 The nervous system is a matrix of connections `W` between cells, and each cell's output is a function of its weighted inputs.
@@ -70,7 +119,7 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
 | 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
-| 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09, E14 | Learning evolves in at least half of the seeds |
+| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15 | Living genomes beat a neutral shadow |
 | 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16 | Evolved bodies steer to light, also at finer time steps |
@@ -82,6 +131,8 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 - **December 23, 2026.** E02 met its criterion, but the grown brains gathered food by wandering and did not use light, while listed brains did. The rule for stage 2 therefore replaced the default wiring rule. Pilots of mirrored growth used light in 7 of 8 lineages. E11 to E15 test it in every world. E05 relied on ancestors that use light, and they did not, so E12 repeats it.
 
 - **December 23, 2026, later.** The strongest 3D bodies exploited the fixed time step (see the log). E03, E08, E10, and E13 are set aside. A result now needs to hold at finer time steps before it counts, and 3D evolution varies the step between worlds (E16).
+
+- **December 23, 2026, new goals.** The questions at the top of this page now set the order of work. In E04, E09, and E14 the cues always swapped at half life, and a few lineages learned the schedule. From E17 on, the swap comes at a random time.
 
 ### Search strategy
 
@@ -106,7 +157,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 | Gradient climbing with few neurons (S8) | E02, E11 | Failed with plain growth. Mirrored growth is under test |
 | Grown against listed wiring (G1, G3) | E02 | Listed wiring was better at 33 cells. Larger brains not tested |
 | Useless sense lost over generations (S7) | E05, E12 | Sensitivities are recorded, not yet analyzed for loss |
-| Learning when the world varies (R3) | E04, E14 | One point of the plane tested: meanings change every life |
+| Learning when the world varies (R3) | E04, E14, E19 | Six rates of change are under test |
 | Activity under scarcity (P3), connection cost and modularity (R4), overproduction (V3), rest and clearance (Q2), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
 
 ## Proposed runs
@@ -114,7 +165,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 These are larger than the current limit, or change the direction of the work, and have not been started. Times are extrapolated from recorded runs on two-core runners, unless noted.
 
 1. **Combined 3D population (stage 8).** Mirrored bodies compete for food with no stated objective, and the meaning of cues changes within life. With 200 bodies, 10,000 s, and 24 runs, about 9 hours, or under one hour as an array job on a cluster.
-2. **Memory load with mirrored growth.** Repeat E09 with one to four pairs of cues, to find where activity stops being enough. About 3 hours.
+2. **Memory load with mirrored growth.** Repeat E09 with one to four pairs of cues, to find where activity stops being enough. About 3 hours. E17 tests the same idea with silent periods in place of more pairs.
 3. **Brain size.** Grown against listed wiring from 33 to 130 cells, to test where compression pays (G1). About 4 hours.
 4. **Every change of sense.** All 30 ordered pairs of the six senses, as a map of which sense is easiest to reach from which. About 3 hours.
 
@@ -133,7 +184,7 @@ These are larger than the current limit, or change the direction of the work, an
 - **One engine.** The simulator is plain JavaScript with no dependencies. The experiments in CI and the simulator in the browser run the same files. A NumPy version of the core equations checks the engine.
 - **Reproducible.** Each run depends only on its configuration and seed.
 - **CI.** Tests run on every push. An experiment runs again only when its code, its configuration, or the engine files it uses have changed. Results are committed as JSON, and the site is rebuilt from them. The commit is made with the built-in token, which does not start another workflow, and the push triggers ignore `results/`.
-- **Size.** Every experiment should finish in about ten minutes on a standard runner. Larger runs are listed under Proposed runs and wait for approval.
+- **Size.** Every experiment should finish in about 25 minutes on a standard runner. Larger runs are listed under Proposed runs and wait for approval.
 - **License.** Apache-2.0. No code was copied from other projects.
 
 ## Related work

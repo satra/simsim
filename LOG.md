@@ -6,6 +6,15 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 
 Two questions now direct the work: which principles hold, and whether networks like these can learn with much less energy than current transformers. Others follow from them: when memory starts in evolution and what stores it, what changes when the world itself changes at different rates, which types of behavior appear, and what genes gain by shaping the body along with the brain. The plan was revised for these goals.
 
+**Trial runs for the memory experiments** (one or two seeds each, not evidence):
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Swap of meanings at half life, as in E04, E09, and E14 | Some lineages switched at that moment without being told, and after a long silence they chose the wrong cue on almost every trial | The swap now comes at a random time. Two of ten plastic champions of E14 had used the schedule, and its page says so |
+| Silent periods of 8 s from the first generation (2 lineages) | Failed. Nothing learned | Silent periods begin after 40 generations. All four lineages tried that way learned |
+| Small transformers on the choice task | A network with 356 numbers reached the best possible score when each trial came as one token, and one with 752 did so from the sensor stream | Both are in E20 |
+| Operations of the E14 champions | About 900,000 per life, mostly for updating cells on every time step. The small stream transformer needs 177,000 | E20 adds brains that evolve with coarser steps |
+
 E16 was recorded. In 3D, with varied time steps, mirrored growth gained 0.56 m more ground on the light than plain growth. The effect is real but small, and far below the gains that the time step had produced in E13.
 
 ## December 23, 2026: evolution found the time step

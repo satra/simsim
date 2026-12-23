@@ -14,5 +14,9 @@
  "E13": {"world": ["3D"], "growth": ["Grown", "Mirrored"]},
  "E14": {"world": ["Choice"], "growth": ["Mirrored"]},
  "E15": {"world": ["Population"], "growth": ["Grown", "Mirrored"]},
- "E16": {"world": ["3D"], "growth": ["Grown", "Mirrored"]}
+ "E16": {"world": ["3D"], "growth": ["Grown", "Mirrored"]},
+ "E17": {"world": ["Choice"], "growth": ["Mirrored"]},
+ "E18": {"world": ["Choice"], "growth": ["Mirrored"]},
+ "E19": {"world": ["Choice"], "growth": ["Mirrored"]},
+ "E20": {"world": ["Choice"], "growth": ["Mirrored", "Transformer"]}
 }
