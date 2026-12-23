@@ -1,0 +1,117 @@
+# Plan
+
+simsim asks which dynamical systems and structures can learn efficiently, and which can change their sensitivity to light, sound, heat, pressure, touch, and gravity. Nervous systems are grown from genomes, placed in bodies, and selected in worlds with limited energy, competition, and chance.
+
+Everything assumed here is current knowledge or a working choice, and either can be revised. Biological claims are cited by ID (for example, P2) from the [principles document](docs/principles.md).
+
+## Model
+
+The nervous system is a matrix of connections `W` between cells, and each cell's output is a function of its weighted inputs.
+
+```
+tau_i dx_i/dt = -x_i + sum_j W_ij y_j + sum_j G_ij (x_j - x_i) + b_i + I_i - beta_i a_i
+y_i           = tanh(x_i) / (1 + omega z_i)
+da_i/dt       = (y_i - a_i) / tau_a                        fast adaptation
+dz_i/dt       = alpha |y_i| - z_i (1 - |y_i|) / tau_z      waste, cleared mostly at rest
+dq_j/dt       = (y_j - q_j) / tau_q                        presynaptic trace
+dW_ij/dt      = c(age) eta_ij m (A q_j y_i + B q_j + C y_i) - d (W_ij - W_ij(0))
+```
+
+| Symbol | Meaning | Principles |
+| --- | --- | --- |
+| `W`, `G` | Chemical synapses (signed, directed) and gap junctions (symmetric) | N1, Y1, Y3 |
+| `I` | Six senses, each on the left and right, plus taste and hunger | S1 to S7 |
+| motor cells | Two motors in the flat world, eight muscle groups in the 3D world | M1 to M4 |
+| `m` | Output of one modulatory cell, which gates learning | L2, Y5 |
+| `c(age)` | Critical period: plasticity falls from 1 to an inherited floor | V5 |
+| `z` | Waste that accumulates with activity and weakens output | Q2 |
+| energy | Cost at rest, per unit of output, per unit of synaptic drive, per synapse, per receptor, and for movement | P1, P2, S7, M6 |
+
+### Genome and development
+
+The genome is a vector of 260 numbers. It does not list connections. It sets a small gene regulatory network, and development runs as follows.
+
+1. Each cell reads its position and class, and its six genes settle to an expression pattern `e` (G2, V1).
+2. Interneurons with a negative survival readout die (V3).
+3. The attraction from cell `j` to cell `i` is `e_i' O e_j`, reduced with distance (G1, G3, D3).
+4. Connections below a threshold are pruned (V3).
+5. Time constants, resting drive, adaptation, and plasticity are read from the same pattern.
+
+The remaining genes set the six sensitivities, their adaptation within life, and the shape of the 3D body. The wiring rule follows the genetic connectome model ([Barabási and Barabási 2020](https://doi.org/10.1016/j.neuron.2019.10.031)).
+
+### Simplifications
+
+- Output is a graded rate, not spikes. Cells may excite and inhibit (against Y4). Synapses have no delay (against N3).
+- Sensory cells are driven by the world only. They send signals and do not receive any.
+- Glia are not modeled. Waste clearance and fuel supply are single terms.
+- Life lasts seconds. The order of the time scales is kept, but the ratios are not.
+- Stages 1 to 5 and 7 use a stated objective (energy gathered minus energy spent). Stage 6 has none: creatures divide when they have enough energy.
+
+## Worlds
+
+| World | Physics | Use |
+| --- | --- | --- |
+| None | The matrix alone | Dynamical regimes |
+| Choice | Two cues, one turn, one taste | Learning within a lifetime |
+| Flat | A walled plane, two motors, and items that signal through any of six senses | Foraging, and changes of sense |
+| Population | A shared plane with food inflow, competition, division, hunger, and random deletion | Selection, drift, and extinction |
+| 3D | A soft four-legged body of masses and springs, with gravity, friction, relief, and an optional medium | Movement and steering |
+
+## Stages
+
+Each stage has a question, a hypothesis written before the run, a control, a measure, and a rule for what happens next. The full text for each experiment is in its file under `experiments/`, and the site shows it beside the result.
+
+| Stage | Question | Experiments | Move on when |
+| --- | --- | --- | --- |
+| 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
+| 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02 | Evolved genomes beat shuffled ones by 2 items per life |
+| 3. Price | When should energy costs begin? | E03 | Movement survives full price |
+| 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09 | Learning evolves in at least half of the seeds |
+| 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05 | Descendants recover, or a fresh start is shown to be better |
+| 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07 | Living genomes beat a neutral shadow |
+| 7. Move | Can the same genome format control a 3D body? | E08 | Evolved bodies steer to light |
+| 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
+| 9. Refine | Which biological details (spikes, delays, dendrites, cell types with one sign) change an earlier result? | Not run | Each detail is kept only if it changes an outcome |
+
+### Search strategy
+
+Search moves from cheap to expensive. A structure earns a 3D run only after it has passed the smaller worlds. Failures direct the search as much as successes: E03 exists because silent brains took over the first 3D pilots.
+
+Learning efficiency is separated from evolved performance in three ways: the meaning of cues changes in every life, so no inherited rule can score above zero; taste is scrambled in a control; and plasticity is switched off in the evolved brain.
+
+### Statistics
+
+- The unit of analysis is one independent evolutionary run (a seed), not a creature or a trial.
+- Champions are chosen on worlds that selection never used, and tested on another new set.
+- Each experiment has one primary comparison with a smallest effect that matters, fixed before the run. Intervals are 95% bootstrap intervals over seeds.
+- *Supported*: the interval lies above zero and the mean reaches the smallest effect. *Not supported*: the interval lies below the smallest effect. *Unclear*: anything else.
+- Secondary comparisons are descriptive and are not corrected for multiplicity.
+- Pilot runs used different seeds. What they changed is listed in the log.
+
+## Ideas from other fields
+
+| Field | Used now | Later |
+| --- | --- | --- |
+| Dynamical systems | Spectral radius, Lyapunov exponents, memory capacity | Attractor maps of evolved brains |
+| Statistical physics | Extinction boundary, mean-field balance, inequality of energy | Finite-size scaling of the boundary, collective movement |
+| Genetics | Regulatory network, drift, neutral shadow | Gene duplication, linkage, separate species |
+| Neuroscience | Modulated plasticity, critical period, adaptation, waste | Spikes, dendrites, delays, sleep |
+| Computing | Compressed genome, a single engine for CI and the browser | Quality-diversity search, larger parallel runs |
+
+## Technical choices
+
+- **One engine.** The simulator is plain JavaScript with no dependencies. The experiments in CI and the simulator in the browser run the same files. A NumPy version of the core equations checks the engine.
+- **Reproducible.** Each run depends only on its configuration and seed.
+- **CI.** Tests run on every push. An experiment runs again only when its code, its configuration, or the engine files it uses have changed. Results are committed as JSON, and the site is rebuilt from them. The commit is made with the built-in token, which does not start another workflow, and the push triggers ignore `results/`.
+- **Size.** Every experiment should finish in about ten minutes on a standard runner. Larger runs are proposed in an issue first.
+- **License.** Apache-2.0. No code was copied from other projects.
+
+## Related work
+
+- [Evolving Virtual Creatures](https://doi.org/10.1145/3596711.3596785) (Sims 1994): bodies and controllers evolved together in 3D.
+- [Genomic bottleneck](https://doi.org/10.1073/pnas.2409160121) (Shuvaev and colleagues 2024): compressed genomes for artificial networks.
+- [Lifelong Neural Developmental Programs](https://arxiv.org/abs/2406.09787) (Plantec and colleagues 2024): networks that keep growing during life. The code is MIT licensed and is a candidate for comparison.
+- [Activity-dependent plasticity in grown networks](https://arxiv.org/abs/2604.03386) (Medvid and colleagues 2026): plasticity amplified good wiring and did not rescue poor wiring.
+- [Associative learning in evolved dynamical networks](https://doi.org/10.1177/1059712308097316) (Izquierdo, Harvey, and Beer 2008): learning without synaptic change.
+- [JaxLife](https://arxiv.org/abs/2409.00853): an open-ended world with shared bodies and learned messages.
+- [Neutral shadow](https://people.reed.edu/~mab/papers/alife6.pdf) (Bedau, Snyder, and Packard 1998): the control used in E07.

@@ -1,0 +1,7 @@
+_site/
+__pycache__/
+.venv/
+*.egg-info/
+node_modules/
+.pytest_cache/
+.ruff_cache/
