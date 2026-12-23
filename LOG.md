@@ -2,6 +2,31 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: first fifteen experiments
+
+**What worked**
+
+- Mirrored growth was the largest single improvement. All ten lineages used light to forage (E11), and it raised steering in 3D (E13) and the share of lineages that learn (E14).
+- Learning within a lifetime evolved, in synapses and in ongoing activity (E04, E14).
+- Competition alone improved foraging, with no stated objective (E07).
+- A one-line energy balance predicted population size (E06).
+
+**What failed**
+
+- Plain grown brains foraged blind, and listed wiring beat them (E02).
+- E05 could not answer its question, because its ancestors were blind.
+- Mirrored growth gave no clear advantage in open-ended competition (E15).
+- Relearning a new sense stayed far below the original level after 30 generations, and freeing the sensitivities did not help (E12).
+- Two pairs of cues were rarely learned with plain growth (E09).
+- Training at even angles left most bodies unable to steer (E10).
+- The prediction that an early energy price silences bodies was wrong, although late pricing gave longer walks (E03).
+
+**Next**
+
+- Repeat E09 with mirrored growth, and E15 with scarcer food and longer runs. Both fit the current size limit.
+- Test whether mirroring evolves when it has to compete with plain growth.
+- The larger runs in the plan wait for approval.
+
 ## December 23, 2026: blind foragers, and mirrored growth
 
 E02 passed its test and still showed a problem. Grown brains beat shuffled ones, but removing their light receptors cost them nothing. They had shrunk to a few synapses that kept them moving, and they met food by accident. Brains with every connection listed used about four times the energy and gathered about three times the food.
