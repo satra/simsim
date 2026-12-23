@@ -101,7 +101,7 @@ function strip(root, d, W) {
 
 function lineChart(root, d, W) {
   const H = Math.min(320, Math.max(230, W * 0.5));
-  const m = { l: 50, r: 14, t: 16, b: 40 };
+  const m = { l: 50, r: 14, t: 26, b: 40 };
   const xs = d.series[0].x;
   const yv = d.series.flatMap((s) => [...s.lo, ...s.hi]);
   (d.marks || []).forEach((k) => k.y !== undefined && yv.push(k.y));
@@ -132,7 +132,7 @@ function lineChart(root, d, W) {
       el("text", { x: W - m.r, y: y(k.y) - 5, class: "tick", "text-anchor": "end" }, svg, k.label);
     } else {
       el("line", { x1: x(k.x), x2: x(k.x), y1: m.t, y2: H - m.b, class: "ref" }, svg);
-      el("text", { x: x(k.x) + 5, y: m.t + 10, class: "tick" }, svg, k.label);
+      el("text", { x: x(k.x), y: m.t - 8, class: "tick", "text-anchor": "middle" }, svg, k.label);
     }
   });
   d.series.forEach((s) => el("polyline", { points: s.x.map((v, i) => `${x(v)},${y(s.y[i])}`).join(" "), stroke: color(s.color), class: "line" }, svg));

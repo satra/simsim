@@ -1,0 +1,50 @@
+<h1>Simulator</h1>
+<p class="lead">These run the same engine as the recorded experiments, in this browser. What happens here is not recorded.</p>
+<div class="tabs" role="tablist" aria-label="Worlds">
+<button role="tab" aria-selected="true" data-tab="pop">Population</button>
+<button role="tab" aria-selected="false" data-tab="body">3D body</button>
+<button role="tab" aria-selected="false" data-tab="mat">Matrix</button>
+</div>
+
+<section id="pop" class="lab" role="tabpanel" aria-label="Population">
+<div>
+<canvas id="pop-world" width="900" height="640" aria-label="Population world. Select a creature to see its brain."></canvas>
+<div class="read"><span>Time <b id="p-t">0</b> s</span><span>Creatures <b id="p-n">0</b></span><span>Generation <b id="p-g">0</b></span><span>Founding lines left <b id="p-l">0</b></span><span>Synapses <b id="p-s">0</b></span><span>Died of hunger <b id="p-h">0</b></span><span>Died by chance <b id="p-c">0</b></span></div>
+<div class="minis"><div><p>Creatures (blue) and food items (orange) over time</p><canvas id="pop-plot" width="420" height="150" aria-label="Population and food over time"></canvas></div>
+<div><p id="brain-cap">Select a creature to see its connections</p><canvas id="pop-brain" width="420" height="240" aria-label="Connection matrix of the selected creature"></canvas></div></div>
+</div>
+<div class="panel">
+<h3>Start</h3>
+<div class="btns"><button class="main" id="p-random">Random genomes</button><button id="p-evolved">Evolved foragers</button></div>
+<div class="btns"><button id="p-pause">Pause</button><button id="p-storm">Send a storm</button></div>
+<h3>World</h3><div id="p-ctl"></div>
+</div>
+</section>
+
+<section id="body" class="lab" role="tabpanel" aria-label="3D body" hidden>
+<div>
+<canvas id="body-world" width="900" height="600" aria-label="3D body. Drag to turn the view."></canvas>
+<div class="read"><span>Time <b id="b-t">0</b> s</span><span>Food reached <b id="b-e">0</b></span><span>Distance to food <b id="b-d">0</b> m</span><span>Speed <b id="b-v">0</b> m/s</span><span>Energy used <b id="b-u">0</b></span></div>
+<p class="note">Drag to turn the view. Double-click the ground to move the food.</p>
+<div class="minis"><div><p>Muscle commands: swing (top four) and lift (bottom four)</p><canvas id="body-trace" width="420" height="170" aria-label="Muscle commands over time"></canvas></div>
+<div><p>Connections, sender by column and receiver by row</p><canvas id="body-brain" width="420" height="240" aria-label="Connection matrix"></canvas></div></div>
+</div>
+<div class="panel">
+<h3>Creature</h3><div class="ctl"><label for="b-who">Genome</label><span></span><select id="b-who"></select></div>
+<div class="btns"><button class="main" id="b-restart">Restart</button><button id="b-mutate">Mutate</button><button id="b-pause">Pause</button></div>
+<h3>Physics</h3><div id="b-ctl"></div>
+<h3>Senses</h3><div class="checks" id="b-senses"></div>
+</div>
+</section>
+
+<section id="mat" class="lab" role="tabpanel" aria-label="Matrix" hidden>
+<div>
+<canvas id="mat-trace" width="900" height="300" aria-label="Activity of twelve cells over time"></canvas>
+<div class="read"><span>Largest Lyapunov exponent <b id="m-l">0</b></span><span>Spectral radius <b id="m-r">0</b></span><span>Past inputs remembered <b id="m-m">0</b></span><span><b id="m-w"></b></span></div>
+<div class="minis"><div><p>Connections: blue excites, red inhibits</p><canvas id="mat-w" width="420" height="420" aria-label="Connection matrix"></canvas></div>
+<div><p>Eigenvalues. The circle marks the edge of linear stability</p><canvas id="mat-e" width="420" height="420" aria-label="Eigenvalues in the complex plane"></canvas></div></div>
+</div>
+<div class="panel"><h3>Matrix</h3><div class="ctl"><label for="m-f">Wiring</label><span></span><select id="m-f"></select></div><div id="m-ctl"></div>
+<div class="btns"><button class="main" id="m-new">Draw a new matrix</button><button id="m-kick">Disturb</button></div>
+<p class="note">Below a coupling of about 1, activity dies out. Above it, activity continues without input. Memory is the number of past inputs that a linear readout can recover.</p></div>
+</section>

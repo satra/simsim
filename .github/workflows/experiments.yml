@@ -32,6 +32,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - run: node scripts/run.mjs --smoke
+      # A queued run starts from its own commit, so fetch results recorded since.
+      - run: git fetch --depth=1 origin main && (git checkout FETCH_HEAD -- results || true)
       - id: stale
         env:
           ASKED: ${{ inputs.ids }}
@@ -81,3 +83,12 @@ jobs:
           git commit -m "Record results from run ${{ github.run_number }} [skip ci]"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
+
+  site:
+    needs: record
+    if: always() && needs.record.result == 'success'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml

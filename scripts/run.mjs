@@ -1,5 +1,6 @@
 // Run experiments on all cores: node scripts/run.mjs E02 [E04 ...] [--smoke]
-// Writes results/<id>.json. --smoke runs a tiny version and writes nothing.
+// Writes results/<id>.json. --smoke runs a tiny version and writes nothing,
+// unless --out=DIR names a folder for its files.
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 import { availableParallelism } from "node:os";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -26,12 +27,13 @@ if (!isMainThread) {
 } else {
   const args = process.argv.slice(2);
   const smoke = args.includes("--smoke");
+  const dir = args.find((a) => a.startsWith("--out="))?.slice(6);
   const ids = args.filter((a) => !a.startsWith("--"));
   const list = ids.length ? ids.map((id) => byId[id]) : EXPERIMENTS;
-  for (const exp of list) await runExperiment(exp, smoke);
+  for (const exp of list) await runExperiment(exp, smoke, dir);
 }
 
-async function runExperiment(exp, smoke) {
+async function runExperiment(exp, smoke, dir) {
   const config = smoke ? smokeConfig(exp.config) : exp.config;
   const jobs = exp.jobs(config);
   const rows = new Array(jobs.length);
@@ -62,7 +64,7 @@ async function runExperiment(exp, smoke) {
   );
   const seconds = Math.round((performance.now() - t0) / 1000);
   console.log(`${exp.id} finished: ${jobs.length} runs in ${seconds} s on ${nw} threads`);
-  if (smoke) return;
+  if (smoke && !dir) return;
   const { id, slug, stage, title, principles, question, hypothesis, control, rule, primary, secondary = [] } = exp;
   const out = {
     id, slug, stage, title, principles, question, hypothesis, control, rule, primary, secondary, config,
@@ -70,6 +72,7 @@ async function runExperiment(exp, smoke) {
     ran: { date: new Date().toISOString().slice(0, 10), seconds, threads: nw, node: process.version, where: process.env.GITHUB_ACTIONS ? "CI" : "local" },
     rows,
   };
-  mkdirSync(join(ROOT, "results"), { recursive: true });
-  writeFileSync(join(ROOT, "results", `${id}.json`), JSON.stringify(out) + "\n");
+  const target = dir || join(ROOT, "results");
+  mkdirSync(target, { recursive: true });
+  writeFileSync(join(target, `${id}.json`), JSON.stringify(out) + "\n");
 }

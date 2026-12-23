@@ -1,0 +1,59 @@
+name: Site
+
+# Rebuilds the site from results/ and the documents. Runs after an edit to the
+# site or its text, and is called by the Experiments workflow after it records
+# results. Nothing here writes to the repository.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "analysis/**", "notes/**", "docs/**", "PLAN.md", "LOG.md", "pyproject.toml", "scripts/check-page.mjs", ".github/workflows/site.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run pytest -q
+      - run: uv run simsim-site
+      - run: node scripts/check-page.mjs
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages is not turned on for this repository, so the site was built and checked but not published."
+          fi
+      - if: steps.pages.outputs.on == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
