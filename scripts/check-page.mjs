@@ -53,7 +53,7 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }] });
   for (const p of pages) {
-    const tabs = p === "lab.html" ? ["pop", "body", "mat"] : [""];
+    const tabs = p === "lab.html" ? ["pop", "eco", "body", "mat"] : [""];
     problems = [];
     await send("Page.navigate", { url: `http://127.0.0.1:8765/${p}` });
     await sleep(p === "lab.html" ? 2500 : 900);
@@ -66,11 +66,25 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         empty: [...document.querySelectorAll('figure[data-chart] .plot')].filter((e) => !e.querySelector('svg, table')).length,
         blank: [...document.querySelectorAll('canvas')].filter((c) => c.clientWidth && !c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v)).map((c) => c.id),
-        live: ${tab ? `${JSON.stringify(tab)} === 'pop' ? simsim.pop.world.t : ${JSON.stringify(tab)} === 'body' ? simsim.body.world.t : simsim.mat.trace.length` : 1},
+        live: ${tab ? `${JSON.stringify(tab)} === 'pop' ? simsim.pop.world.t : ${JSON.stringify(tab)} === 'eco' ? simsim.eco.world.t && simsim.eco.world.agents.length : ${JSON.stringify(tab)} === 'body' ? simsim.body.world.t : simsim.mat.trace.length` : 1},
       })`);
       const bad = problems.length || !state || state.over > 0 || state.empty || state.blank.length || !state.live;
       if (bad) failed++;
       console.log(`${bad ? "FAIL" : "ok  "} ${w} ${p} ${tab} ${JSON.stringify(state)} ${problems.slice(0, 3).join(" | ")}`);
+      if (tab === "body") {
+        // Try one creature of every sort that the menu offers.
+        const n = await run(`document.getElementById('b-who').options.length`);
+        for (let k = 0; k < n; k++) {
+          problems = [];
+          const s = await run(`(() => { const w = document.getElementById('b-who'); w.value = ${k}; w.onchange(); return w.selectedOptions[0].text; })()`);
+          await sleep(500);
+          const t = await run(`simsim.body.world.t`);
+          if (problems.length || !(t > 0)) {
+            failed++;
+            console.log(`FAIL ${w} body "${s}" ${t} ${problems.slice(0, 2).join(" | ")}`);
+          }
+        }
+      }
       if (p === "index.html" || p === "principles.html") {
         // Press one button and expect as many visible items as its number says.
         const f = await run(`(() => {

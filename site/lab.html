@@ -2,6 +2,7 @@
 <p class="lead">These run the same engine as the recorded experiments, in this browser. What happens here is not recorded.</p>
 <div class="tabs" role="tablist" aria-label="Worlds">
 <button role="tab" aria-selected="true" data-tab="pop">Population</button>
+<button role="tab" aria-selected="false" data-tab="eco">Migration</button>
 <button role="tab" aria-selected="false" data-tab="body">3D body</button>
 <button role="tab" aria-selected="false" data-tab="mat">Matrix</button>
 </div>
@@ -22,12 +23,27 @@
 </div>
 </section>
 
+<section id="eco" class="lab" role="tabpanel" aria-label="Migration" hidden>
+<div>
+<canvas id="eco-world" width="900" height="640" aria-label="A world whose food zone moves. Creatures are colored by what they do."></canvas>
+<div class="legend" id="eco-key"></div>
+<div class="read"><span>Time <b id="e-t">0</b> s</span><span>Creatures that find food by light <b id="e-a">0</b></span><span>By heat (outlined) <b id="e-b">0</b></span><span>Generation <b id="e-g">0</b></span></div>
+<p class="note">Food falls in the shaded zone, which moves to the right and wraps around. Food that is not eaten spoils. A creature is gray until it has been watched for 20 s.</p>
+<div class="minis"><div><p>Creatures (blue) and food items (orange) over time</p><canvas id="eco-plot" width="420" height="150" aria-label="Population and food over time"></canvas></div>
+<div><p>Share of creatures by behavior over time</p><canvas id="eco-share" width="420" height="150" aria-label="Behavior shares over time"></canvas></div></div>
+</div>
+<div class="panel">
+<h3>Start</h3><div class="btns"><button class="main" id="e-evolved">Evolved creatures</button><button id="e-random">Random genomes</button><button id="e-pause">Pause</button></div>
+<h3>World</h3><div id="e-ctl"></div>
+</div>
+</section>
+
 <section id="body" class="lab" role="tabpanel" aria-label="3D body" hidden>
 <div>
 <canvas id="body-world" width="900" height="600" aria-label="3D body. Drag to turn the view."></canvas>
 <div class="read"><span>Time <b id="b-t">0</b> s</span><span>Food reached <b id="b-e">0</b></span><span>Distance to food <b id="b-d">0</b> m</span><span>Speed <b id="b-v">0</b> m/s</span><span>Energy used <b id="b-u">0</b></span></div>
 <p class="note">Drag to turn the view. Double-click the ground to move the food. Some bodies evolved a gait that works only because of the simulator's time step. Choose a time-step cheat and compare a brain step of 0.02 s with 0.005 s.</p>
-<div class="minis"><div><p>Muscle commands: swing (top four) and lift (bottom four)</p><canvas id="body-trace" width="420" height="170" aria-label="Muscle commands over time"></canvas></div>
+<div class="minis"><div><p>Muscle commands: swing (upper half) and lift (lower half)</p><canvas id="body-trace" width="420" height="170" aria-label="Muscle commands over time"></canvas></div>
 <div><p>Connections, sender by column and receiver by row</p><canvas id="body-brain" width="420" height="240" aria-label="Connection matrix"></canvas></div></div>
 </div>
 <div class="panel">
@@ -35,6 +51,7 @@
 <div class="btns"><button class="main" id="b-restart">Restart</button><button id="b-mutate">Mutate</button><button id="b-pause">Pause</button></div>
 <h3>Physics</h3><div id="b-ctl"></div>
 <h3>Senses</h3><div class="checks" id="b-senses"></div>
+<details id="b-shape" hidden><summary>Genes that shape the body</summary><p class="note">Zero is the standard body. The brain keeps its own genes.</p><div id="b-genes"></div></details>
 </div>
 </section>
 

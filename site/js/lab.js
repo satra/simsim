@@ -6,6 +6,8 @@ import { BODY_PLAN, World3D } from "../engine/world3d.js";
 import { MIRROR_SIZE, developMirror, randomMirror } from "../engine/mirror.js";
 import { develop } from "../engine/develop.js";
 import { FAMILIES, eigenvalues, lyapunov, memoryCapacity, randomMatrix } from "../engine/dynamics.js";
+import { SHAPE, SHAPED_SIZE, ShapedWorld, developShaped, randomShaped } from "../engine/shape.js";
+import { ecology } from "./ecology.js";
 import { css, drawMatrix, drawPopulation, fit, plot } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +22,7 @@ document.querySelectorAll("[data-tab]").forEach((b) =>
   b.addEventListener("click", () => {
     active = b.dataset.tab;
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
-    for (const id of ["pop", "body", "mat"]) $(id).hidden = id !== active;
+    for (const id of ["pop", "eco", "body", "mat"]) $(id).hidden = id !== active;
     if (active === "mat") matrix.draw();
   }),
 );
@@ -158,7 +160,13 @@ const bodyLab = {
   start() {
     const v = this.values;
     const off = [...document.querySelectorAll("#b-senses input")].filter((i) => !i.checked).map((i) => +i.value);
-    this.world = new World3D(this.genome, new RNG(seed()), { phenotype: growBody(this.genome), gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off });
+    const o = { gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off };
+    const shaped = this.genome.length === SHAPED_SIZE;
+    this.world = shaped ? new ShapedWorld(developShaped(this.genome), new RNG(seed()), o) : new World3D(this.genome, new RNG(seed()), { ...o, phenotype: growBody(this.genome) });
+    // Muscle commands to plot: swing of every leg first, then lift.
+    const motors = this.world.body.feet.map((ft, l) => ft.motor ?? 2 * l);
+    this.order = [...motors, ...motors.map((m) => m + 1)];
+    $("b-shape").hidden = !shaped;
     this.setStep(v.step);
     this.trace = [];
     this.trail = [];
@@ -190,13 +198,13 @@ const bodyLab = {
     $("b-u").textContent = w.spent.toFixed(1);
     if (this.frames++ % 25 === 0) drawMatrix($("body-brain"), w.brain.matrix(), w.ph.n, regions(w.ph.plan));
     const [c, W, H] = fit($("body-trace"));
-    const order = [0, 2, 4, 6, 1, 3, 5, 7];
-    order.forEach((m, k) => {
-      const y0 = ((k + 0.5) * H) / 8;
-      c.strokeStyle = css(k < 4 ? "--s0" : "--s1");
+    const rows = this.order.length;
+    this.order.forEach((m, k) => {
+      const y0 = ((k + 0.5) * H) / rows;
+      c.strokeStyle = css(k < rows / 2 ? "--s0" : "--s1");
       c.lineWidth = 1.5;
       c.beginPath();
-      this.trace.forEach((a, i) => c.lineTo((i / 300) * W, y0 - a[m] * (H / 18)));
+      this.trace.forEach((a, i) => c.lineTo((i / 300) * W, y0 - a[m] * (H / (2.25 * rows))));
       c.stroke();
     });
   },
@@ -299,7 +307,7 @@ const bodyLab = {
       const top = ft.anchors.slice(0, 4).reduce((a, i) => node(i).map((v, k) => a[k] + v / 4), [0, 0, 0]);
       const a = this.project(top);
       const b = this.project(node(ft.f));
-      parts.push({ d: (a[2] + b[2]) / 2 - 0.05, leg: [a, b], act: w.act[2 * l], load: w.load[l] });
+      parts.push({ d: (a[2] + b[2]) / 2 - 0.05, leg: [a, b], act: w.act[ft.motor ?? 2 * l], load: w.load[l] });
     });
     parts.sort((a, b) => b.d - a.d);
     for (const p of parts) {
@@ -355,17 +363,34 @@ body("E13", 8, "Slow walker, E13 seed 8", "mirrored");
 body("E13", 3, "Slow walker, E13 seed 3", "mirrored");
 body("E13", 2, "Time-step cheat, E13 seed 2", "mirrored");
 body("E10", 6, "Time-step cheat, E10 seed 6");
-options.push(["Random genome", null]);
+(champions.E22 || []).filter((c) => c.cond === "body and brain").sort((x, y) => y.metrics.progress - x.metrics.progress).slice(0, 5)
+  .forEach((c) => options.push([`Evolved body and brain, E22 seed ${c.seed} (gains ${c.metrics.progress.toFixed(1)} m)`, Float64Array.from(c.genome)]));
+options.push(["Random body and brain", "shaped"]);
+options.push(["Random brain, standard body", null]);
 options.forEach(([t], i) => who.add(new Option(t, i)));
+const showGenes = () => {
+  const shaped = bodyLab.genome.length === SHAPED_SIZE;
+  $("b-genes").replaceChildren();
+  if (!shaped) return;
+  const first = SHAPED_SIZE - SHAPE.length;
+  sliders($("b-genes"), SHAPE.map((name, k) => [`g${k}`, name[0].toUpperCase() + name.slice(1), -2, 2, 0.05, Math.max(-2, Math.min(2, bodyLab.genome[first + k])), (v) => v.toFixed(2)]), (key, v) => {
+    bodyLab.genome = Float64Array.from(bodyLab.genome);
+    bodyLab.genome[first + +key.slice(1)] = v;
+    bodyLab.start();
+  });
+};
 const choose = () => {
-  bodyLab.genome = options[who.value][1] || randomMirror(new RNG(seed()));
+  const g = options[who.value][1];
+  bodyLab.genome = g === "shaped" ? randomShaped(new RNG(seed())) : g || randomMirror(new RNG(seed()));
   bodyLab.start();
+  showGenes();
 };
 who.onchange = choose;
-$("b-restart").onclick = () => (options[who.value][1] || !bodyLab.genome ? bodyLab.start() : choose());
+$("b-restart").onclick = () => (options[who.value][1] instanceof Float64Array ? bodyLab.start() : choose());
 $("b-mutate").onclick = () => {
   bodyLab.genome = mutate(bodyLab.genome, new RNG(seed()), { rateMin: 0.05, rateMax: 0.3 });
   bodyLab.start();
+  showGenes();
 };
 $("b-pause").onclick = (e) => {
   bodyLab.paused = !bodyLab.paused;
@@ -471,7 +496,8 @@ $("m-kick").onclick = () => {
 };
 matrix.make();
 
-const panes = { pop, body: bodyLab, mat: matrix };
+ecology.setup(sliders, champions, seed);
+const panes = { pop, eco: ecology, body: bodyLab, mat: matrix };
 let last = 0;
 function frame(t) {
   // The body world advances 0.02 s a frame, so it is capped at 50 frames a second.
