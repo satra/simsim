@@ -96,6 +96,25 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 - Secondary comparisons are descriptive and are not corrected for multiplicity.
 - Pilot runs used different seeds. What they changed is listed in the log.
 
+## Tests named in the principles document
+
+| Test | Covered by | State |
+| --- | --- | --- |
+| Gradient climbing with few neurons (S8) | E02, E11 | Failed with plain growth. Mirrored growth is under test |
+| Grown against listed wiring (G1, G3) | E02 | Listed wiring was better at 33 cells. Larger brains not tested |
+| Useless sense lost over generations (S7) | E05, E12 | Sensitivities are recorded, not yet analyzed for loss |
+| Learning when the world varies (R3) | E04, E14 | One point of the plane tested: meanings change every life |
+| Activity under scarcity (P3), connection cost and modularity (R4), overproduction (V3), rest and clearance (Q2), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
+
+## Proposed runs
+
+These are larger than the current limit, or change the direction of the work, and have not been started. Times are extrapolated from recorded runs on two-core runners, unless noted.
+
+1. **Combined 3D population (stage 8).** Mirrored bodies compete for food with no stated objective, and the meaning of cues changes within life. With 200 bodies, 10,000 s, and 24 runs, about 9 hours, or under one hour as an array job on a cluster.
+2. **Memory load with mirrored growth.** Repeat E09 with one to four pairs of cues, to find where activity stops being enough. About 3 hours.
+3. **Brain size.** Grown against listed wiring from 33 to 130 cells, to test where compression pays (G1). About 4 hours.
+4. **Every change of sense.** All 30 ordered pairs of the six senses, as a map of which sense is easiest to reach from which. About 3 hours.
+
 ## Ideas from other fields
 
 | Field | Used now | Later |
@@ -111,7 +130,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 - **One engine.** The simulator is plain JavaScript with no dependencies. The experiments in CI and the simulator in the browser run the same files. A NumPy version of the core equations checks the engine.
 - **Reproducible.** Each run depends only on its configuration and seed.
 - **CI.** Tests run on every push. An experiment runs again only when its code, its configuration, or the engine files it uses have changed. Results are committed as JSON, and the site is rebuilt from them. The commit is made with the built-in token, which does not start another workflow, and the push triggers ignore `results/`.
-- **Size.** Every experiment should finish in about ten minutes on a standard runner. Larger runs are proposed in an issue first.
+- **Size.** Every experiment should finish in about ten minutes on a standard runner. Larger runs are listed under Proposed runs and wait for approval.
 - **License.** Apache-2.0. No code was copied from other projects.
 
 ## Related work
