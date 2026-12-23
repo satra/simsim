@@ -82,6 +82,7 @@ def mean_field(rows: list[dict], spec: dict) -> dict:
                 "food": f, "del": d,
                 "alive": float(np.mean([m["alive"] for m in ms])),
                 "n": float(np.mean([m["n"] for m in ms])),
+                "survivors": float(np.mean([m["n"] for m in ms if m["alive"]])) if any(m["alive"] for m in ms) else None,
                 "predicted": f / (cost + d * store),
                 "reference": f == food and d == deletion,
             })

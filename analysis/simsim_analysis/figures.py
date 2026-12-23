@@ -120,7 +120,9 @@ def e06(res, an):
     base = {"type": "heat", "xs": [f"{d:g}" for d in dels], "ys": [f"{f:g}" for f in reversed(foods)], "xlabel": "Chance of random deletion, per second", "ylabel": "Food per second"}
     return [
         base | {"title": "Share of populations alive after 500 s", "values": grid(lambda c: r(c["alive"], 2)), "unit": "share"},
-        base | {"title": "Creatures observed", "values": grid(lambda c: r(c["n"], 0)), "unit": "creatures"},
+        base | {"title": "Creatures observed", "values": grid(lambda c: r(c["n"], 0)), "unit": "creatures", "note": "Populations that died out count as zero."},
+        base | {"title": "Creatures observed, survivors only", "values": grid(lambda c: r(c["survivors"], 0)), "unit": "creatures",
+                "note": "Leaves out populations that died out."},
         base | {"title": "Creatures predicted by the energy balance", "values": grid(lambda c: r(c["predicted"], 0)), "unit": "creatures",
                 "note": "Calibrated in the cell with food 4 and deletion 0.01."},
     ]
@@ -162,4 +164,14 @@ def e09(res, _):
     ]
 
 
-FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09}
+def e10(res, _):
+    rows = res["rows"]
+    deg = [a * 57.2958 for a in res["config"]["angles"]]
+    return [
+        strip("Ground gained on the light in 8 s", "m", [group("With sight", col(rows, "see")), group("Light removed", col(rows, "blind"), 7), group("With sight, weaker side", col(rows, "worstSide"))]),
+        lines("Ground gained by starting angle", "Angle of the light from the heading (degrees)", "Meters", [line("With sight", deg, [x["see"] for x in rows], 0), line("Light removed", deg, [x["blind"] for x in rows], 1)]),
+        history(rows, ["evolved"], "Best creature in each generation", "Fitness", ["Evolved"]) | {"marks": [{"x": res["config"]["gait"] - 0.5, "label": "Angles widen"}]},
+    ]
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10}

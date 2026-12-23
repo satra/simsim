@@ -69,7 +69,7 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07 | Living genomes beat a neutral shadow |
-| 7. Move | Can the same genome format control a 3D body? | E08 | Evolved bodies steer to light |
+| 7. Move | Can the same genome format control a 3D body? | E08, E10 | Evolved bodies steer to light |
 | 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
 | 9. Refine | Which biological details (spikes, delays, dendrites, cell types with one sign) change an earlier result? | Not run | Each detail is kept only if it changes an outcome |
 

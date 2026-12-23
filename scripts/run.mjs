@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { EXPERIMENTS, byId } from "../experiments/index.js";
 import { ROOT, experimentFile, sourceHash } from "./hash.mjs";
 
-const SMALL = { seeds: 1, reps: 1, gens: 3, pre: 3, post: 3, pop: 12, worlds: 1, tests: 3, T: 30, sample: 5, n: 40 };
+const SMALL = { seeds: 1, reps: 1, gens: 3, gait: 1, pre: 3, post: 3, pop: 12, worlds: 1, tests: 3, T: 30, sample: 5, n: 40 };
 export function smokeConfig(c) {
   const s = { ...c };
   for (const k in SMALL) if (k in s) s[k] = Math.min(s[k], SMALL[k]);

@@ -147,7 +147,7 @@ const bodyLab = {
   start() {
     const v = this.values;
     const off = [...document.querySelectorAll("#b-senses input")].filter((i) => !i.checked).map((i) => +i.value);
-    this.world = new World3D(this.genome, new RNG(seed()), { gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.2, lesion: off });
+    this.world = new World3D(this.genome, new RNG(seed()), { gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off });
     this.trace = [];
     this.trail = [];
     this.focus = this.world.c.slice();
@@ -327,9 +327,10 @@ SENSES.forEach((s, k) => {
 });
 const who = $("b-who");
 const options = [];
-for (const [id, name] of [["E03", "Walker"], ["E08", "Steering run"]]) {
-  for (const c of (champions[id] || []).filter((c) => c.cond !== "early").sort((a, b) => b.metrics.path - a.metrics.path).slice(0, 6)) {
-    options.push([`${name} ${id}, seed ${c.seed} (${c.metrics.path.toFixed(1)} m in 8 s)`, Float64Array.from(c.genome)]);
+const score = (c) => c.metrics.see ?? c.metrics.path;
+for (const [id, name] of [["E10", "Turner"], ["E08", "Walker"], ["E03", "Walker"]]) {
+  for (const c of (champions[id] || []).filter((c) => c.cond !== "early").sort((a, b) => score(b) - score(a)).slice(0, 4)) {
+    options.push([`${name} ${id}, seed ${c.seed} (${id === "E10" ? `gains ${c.metrics.see.toFixed(1)} m on the light` : `walks ${c.metrics.path.toFixed(1)} m`} in 8 s)`, Float64Array.from(c.genome)]);
   }
 }
 options.push(["Random genome", null]);
