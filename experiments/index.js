@@ -13,6 +13,7 @@ import e12 from "./e12-senses-again.js";
 import e13 from "./e13-mirror-body.js";
 import e14 from "./e14-mirror-learning.js";
 import e15 from "./e15-mirror-population.js";
+import e16 from "./e16-varied-steps.js";
 
-export const EXPERIMENTS = [e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15];
+export const EXPERIMENTS = [e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15, e16];
 export const byId = Object.fromEntries(EXPERIMENTS.map((e) => [e.id, e]));

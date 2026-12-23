@@ -220,4 +220,16 @@ def e15(res, _):
     ]
 
 
-FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15}
+def e16(res, _):
+    rows = res["rows"]
+    g = []
+    for i, (c, name) in enumerate([("mirrored", "Mirrored growth"), ("plain", "Plain growth")]):
+        g += [group(name, col(rows, "progress", c), i), group("  light removed", col(rows, "progressBlind", c), 7), group("  step of 0.02 s", col(rows, "progressCoarse", c), 7)]
+    return [
+        strip("Ground gained on the light in 8 s", "m", g, "Tested at a step of 0.0025 s unless noted."),
+        strip("Distance traveled in 8 s", "m", [group("Mirrored growth", col(rows, "path", "mirrored")), group("Plain growth", col(rows, "path", "plain"), 1)]),
+        history(rows, ["mirrored", "plain"], "Best creature in each generation", "Fitness", ["Mirrored growth", "Plain growth"]),
+    ]
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16}
