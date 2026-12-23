@@ -288,4 +288,60 @@ def e20(res, _):
     ]
 
 
-FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20}
+BEHAVIORS = ["tracks food", "travels", "wanders", "circles", "rests", "steers away"]
+
+
+def e21(res, _):
+    rows = res["rows"]
+    conds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c.capitalize()
+    lap = next(c for c in conds if "250" in c)
+    t = [p["t"] for p in rows[0]["series"]]
+    each = lambda c, k: [[p[k] for p in x["series"]] for x in rows if x["cond"] == c]
+    main = [c for c in conds if "patches" not in c]
+    return [
+        {"type": "heat", "title": "Types of behavior at the end, by world", "xs": [b.capitalize() for b in BEHAVIORS], "ys": [name(c) for c in conds],
+         "values": [[r(np.mean(col(rows, b, c)), 2) for b in BEHAVIORS] for c in conds], "xlabel": "", "ylabel": "World", "unit": "share of time",
+         "note": "Each creature is watched for 20 s at a time and given one name by fixed rules."},
+        strip("Displacement along the path of the food zone", "units per second", [group(name(c), col(rows, "drift", c), 0 if "patches" not in c else 2) for c in conds],
+              "The zone itself moves at 0.025, 0.1, 0.4, and 1 unit per second with laps of 4000, 1000, 250, and 100 s."),
+        lines("Creatures alive", "Simulated seconds", "Creatures", [line(name(c), t, each(c, "n"), i) for i, c in enumerate(main)], "New random creatures arrive when fewer than 30 are left."),
+        lines(f"Share of time by behavior, {lap}", "Simulated seconds", "Share of time", [line(b.capitalize(), t, each(lap, b), i) for i, b in enumerate(BEHAVIORS[:4])]),
+        strip("Share of time with both kinds of creature alive", "share", [group(name(c), col(rows, "both", c), 3) for c in conds]),
+    ]
+
+
+def e22(res, _):
+    rows = res["rows"]
+    both, brain = "body and brain", "brain only"
+    b = lambda m: col(rows, m, both)
+    return [
+        strip("Ground gained on the light in 8 s", "m", [
+            group("Genes shape the body", b("progress")), group("  same brain, standard body", b("progressStandard"), 7), group("  light removed", b("progressBlind"), 7),
+            group("Standard body", col(rows, "progress", brain), 1), group("  light removed", col(rows, "progressBlind", brain), 7)], "Tested at a step of 0.0025 s, which evolution never used."),
+        strip("Measures of the evolved bodies, relative to the standard one", "times the standard", [
+            group("Body length", np.array(b("length")) / 0.5), group("Body width", np.array(b("width")) / 0.28), group("Longest leg", np.array(b("leg")) / 0.4),
+            group("Muscle strength", b("strength")), group("Stiffness", b("stiffness")), group("Swing of the legs", np.array(b("swing")) / 0.22), group("Eye angle", np.array(b("eyes")) / 45)]),
+        strip("Pairs of legs", "pairs", [group("Genes shape the body", b("pairs"))]),
+        strip("Distance traveled in 8 s", "m", [group("Genes shape the body", b("path")), group("Standard body", col(rows, "path", brain), 1)]),
+        history(rows, [both, brain], "Best creature in each generation", "Fitness", ["Genes shape the body", "Standard body"]),
+    ]
+
+
+PARTS = {"none": "Nothing removed", "gaps": "Gap junctions", "adaptation": "Adaptation of cells", "waste": "Waste", "timing": "Different time constants", "between": "Interneurons",
+         "distance": "Cost of distance", "pruning": "Pruning", "signs": "Mixed signs within a cell", "gate": "Gate on learning", "period": "Critical period", "decay": "Return to inherited values"}
+
+
+def parts(metric, title, unit):
+    def draw(res, _):
+        rows = res["rows"]
+        conds = [c for c in PARTS if any(x["cond"] == c for x in rows)]
+        return [
+            strip(title, unit, [group(PARTS[c], col(rows, metric, c), 0 if c == "none" else 7) for c in conds], "Each row below the first is a group of lineages that evolved without that part."),
+            strip("Synapses in the champion", "synapses", [group(PARTS[c], col(rows, "synapses", c), 0 if c == "none" else 7) for c in conds]),
+        ]
+    return draw
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
+    "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items")}

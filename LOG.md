@@ -15,6 +15,14 @@ Two questions now direct the work: which principles hold, and whether networks l
 | Small transformers on the choice task | A network with 356 numbers reached the best possible score when each trial came as one token, and one with 752 did so from the sensor stream | Both are in E20 |
 | Operations of the E14 champions | About 900,000 per life, mostly for updating cells on every time step. The small stream transformer needs 177,000 | E20 adds brains that evolve with coarser steps |
 
+**Trial runs for moving food and shaped bodies** (one or two seeds each):
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| A food zone in a small world that wraps around | Failed. Blind creatures circled the world in a straight line and met the food often enough | The world is 100 units wide, so crossing barren ground costs more than most creatures can store |
+| Naming behavior by the turn toward food | One name was wrong. Some lineages swim backward and turn away from food until it lies behind them | The rule now follows the direction of travel, and the share of backward swimmers is recorded |
+| Sixteen genes that shape the 3D body (1 seed) | Works. The champion had longer swings and stronger muscles, and its brain did poorly in the standard body | E22 |
+
 E16 was recorded. In 3D, with varied time steps, mirrored growth gained 0.56 m more ground on the light than plain growth. The effect is real but small, and far below the gains that the time step had produced in E13.
 
 ## December 23, 2026: evolution found the time step

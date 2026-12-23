@@ -14,9 +14,9 @@ Set on December 23, 2026. The order below is the order of work.
 | 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18 | Running |
 | 3 | How fast must the world change before learning pays? | E19 | Running |
 | 4 | Can such networks learn with much less energy than transformers? | E20 | Running |
-| 5 | What do creatures do when food runs out in one place and appears in another, and when other species move through? | E21 | Being built |
-| 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Being built |
-| 7 | Which parts of the brain can be removed without loss? | E23 | Planned. It turns principles that are built in now into tested ones |
+| 5 | What do creatures do when food moves and runs out, and when two species compete for it? | E21 | Running |
+| 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Running |
+| 7 | Which parts of the brain can be removed without loss? | E23, E24 | Running. They turn principles that were built in into tested ones |
 
 ### Memory
 
@@ -52,6 +52,36 @@ Operations are not joules. These published values give a sense of scale, and non
 | One median text prompt to a large deployed model | 0.24 Wh, or about 860 J | [Google 2025](https://arxiv.org/abs/2508.15734) |
 
 A large language model spends at least one operation per weight for each token. With a billion weights and 128 tokens, that is about 10^11 operations for one life of the choice task, or a million times the cost of a small transformer that was trained for it. A comparison with such a model would mostly measure how general it is, so E20 uses networks of matching size.
+
+### Changing worlds and behavior
+
+E19 varies how often the meaning of a cue changes, from never to every trial. E21 varies how fast the place of the food changes. Food falls in a zone that drifts around the world, uneaten food spoils, and patches are not refilled. Two species that sense food in different ways compete for it.
+
+Each creature is watched for 20 s at a time, and fixed rules give that stretch one name.
+
+| Behavior | Rule, tried in this order |
+| --- | --- |
+| Rests | Slower than 0.2 units per second |
+| Tracks food | Turns correlate with the side of the food, above 0.3 |
+| Steers away | The same correlation, below -0.3 |
+| Travels | Ends more than 60% as far away as its path is long |
+| Circles | Turns more than 0.5 radians per second in one direction |
+| Wanders | Anything else |
+
+### Genes that shape the body
+
+The first 3D body had five shape genes: length, width, leg length, stiffness, and muscle strength. E22 uses sixteen, and each has a mechanical or sensory reason.
+
+| Genes | Effect |
+| --- | --- |
+| Body length and width | Inertia in turns, weight, and the base that keeps the body upright |
+| Stiffness and muscle strength | How much of each step the trunk absorbs, and the range of a step against its upkeep |
+| Three pairs of legs, each present or absent | Support against cost |
+| Length and place of each pair | Stride, height, and balance |
+| Stance, and swing against lift | Stability to the side, and clearance of the foot |
+| Eye angle | A wide angle tells left from right, and a narrow one looks ahead |
+
+The body and the brain are inherited together, but the shape genes do not pass through the regulatory network yet. Linking them, so that one gene can change a leg and the cells that move it, is a later step.
 
 ## Model
 
@@ -108,6 +138,7 @@ Added after E02. Left and right cells read the same signals, so the two halves o
 | Choice | Two cues, one turn, one taste | Learning within a lifetime |
 | Flat | A walled plane, two motors, and items that signal through any of six senses | Foraging, and changes of sense |
 | Population | A shared plane with food inflow, competition, division, hunger, and random deletion | Selection, drift, and extinction |
+| Ecology | A larger plane that wraps around, with a moving food zone, patches that run out, and two species | Migration, and types of behavior |
 | 3D | A soft four-legged body of masses and springs, with gravity, friction, relief, and an optional medium | Movement and steering |
 
 ## Stages
@@ -117,12 +148,12 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | Stage | Question | Experiments | Move on when |
 | --- | --- | --- | --- |
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
-| 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11 | Evolved genomes beat shuffled ones by 2 items per life |
+| 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11, E24 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
-| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20 | Learning evolves in at least half of the seeds |
+| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12 | Descendants recover, or a fresh start is shown to be better |
-| 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15 | Living genomes beat a neutral shadow |
-| 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16 | Evolved bodies steer to light, also at finer time steps |
+| 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15, E21 | Living genomes beat a neutral shadow |
+| 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16, E22 | Evolved bodies steer to light, also at finer time steps |
 | 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
 | 9. Refine | Which biological details (spikes, delays, dendrites, cell types with one sign) change an earlier result? | Not run | Each detail is kept only if it changes an outcome |
 
@@ -158,7 +189,8 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 | Grown against listed wiring (G1, G3) | E02 | Listed wiring was better at 33 cells. Larger brains not tested |
 | Useless sense lost over generations (S7) | E05, E12 | Sensitivities are recorded, not yet analyzed for loss |
 | Learning when the world varies (R3) | E04, E14, E19 | Six rates of change are under test |
-| Activity under scarcity (P3), connection cost and modularity (R4), overproduction (V3), rest and clearance (Q2), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
+| Activity under scarcity (P3), connection cost and modularity (R4), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
+| Overproduction and pruning (V3), clearance (Q2) | E23, E24 | Under test, by removing pruning and waste |
 
 ## Proposed runs
 

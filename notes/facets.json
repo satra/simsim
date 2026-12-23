@@ -18,5 +18,9 @@
  "E17": {"world": ["Choice"], "growth": ["Mirrored"]},
  "E18": {"world": ["Choice"], "growth": ["Mirrored"]},
  "E19": {"world": ["Choice"], "growth": ["Mirrored"]},
- "E20": {"world": ["Choice"], "growth": ["Mirrored", "Transformer"]}
+ "E20": {"world": ["Choice"], "growth": ["Mirrored", "Transformer"]},
+ "E21": {"world": ["Ecology"], "growth": ["Mirrored"]},
+ "E22": {"world": ["3D"], "growth": ["Mirrored", "Shaped body"]},
+ "E23": {"world": ["Choice"], "growth": ["Mirrored"]},
+ "E24": {"world": ["Flat"], "growth": ["Mirrored"]}
 }
