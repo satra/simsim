@@ -73,13 +73,15 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09, E14 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15 | Living genomes beat a neutral shadow |
-| 7. Move | Can the same genome format control a 3D body? | E08, E10, E13 | Evolved bodies steer to light |
+| 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16 | Evolved bodies steer to light, also at finer time steps |
 | 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
 | 9. Refine | Which biological details (spikes, delays, dendrites, cell types with one sign) change an earlier result? | Not run | Each detail is kept only if it changes an outcome |
 
 ### Revisions
 
 - **December 23, 2026.** E02 met its criterion, but the grown brains gathered food by wandering and did not use light, while listed brains did. The rule for stage 2 therefore replaced the default wiring rule. Pilots of mirrored growth used light in 7 of 8 lineages. E11 to E15 test it in every world. E05 relied on ancestors that use light, and they did not, so E12 repeats it.
+
+- **December 23, 2026, later.** The strongest 3D bodies exploited the fixed time step (see the log). E03, E08, E10, and E13 are set aside. A result now needs to hold at finer time steps before it counts, and 3D evolution varies the step between worlds (E16).
 
 ### Search strategy
 
@@ -92,6 +94,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 - The unit of analysis is one independent evolutionary run (a seed), not a creature or a trial.
 - Champions are chosen on worlds that selection never used, and tested on another new set.
 - Each experiment has one primary comparison with a smallest effect that matters, fixed before the run. Intervals are 95% bootstrap intervals over seeds.
+- A result is *set aside* when a fault in the method is found afterward. It stays on the site with the reason.
 - *Supported*: the interval lies above zero and the mean reaches the smallest effect. *Not supported*: the interval lies below the smallest effect. *Unclear*: anything else.
 - Secondary comparisons are descriptive and are not corrected for multiplicity.
 - Pilot runs used different seeds. What they changed is listed in the log.

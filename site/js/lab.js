@@ -150,6 +150,8 @@ $("pop-world").addEventListener("pointerdown", (e) => {
   }
 });
 
+const STEPS = [0.02, 0.01, 0.005, 0.0025];
+
 // 3D body --------------------------------------------------------------------
 const bodyLab = {
   genome: null, world: null, paused: false, trace: [], yaw: -0.9, pitch: 0.42, trail: [], frames: 0,
@@ -157,19 +159,24 @@ const bodyLab = {
     const v = this.values;
     const off = [...document.querySelectorAll("#b-senses input")].filter((i) => !i.checked).map((i) => +i.value);
     this.world = new World3D(this.genome, new RNG(seed()), { phenotype: growBody(this.genome), gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off });
+    this.setStep(v.step);
     this.trace = [];
     this.trail = [];
     this.focus = this.world.c.slice();
     this.frames = 0;
   },
+  setStep(k) {
+    this.world.o.dt = STEPS[k];
+    this.world.o.substeps = Math.max(1, Math.round(STEPS[k] / 0.004));
+  },
   tick() {
     const w = this.world;
     if (!this.paused) {
-      for (let k = 0; k < 1; k++) w.step();
+      for (let k = 0; k < Math.round(0.02 / w.o.dt); k++) w.step();
       if (!Number.isFinite(w.c[0])) return this.start();
       this.trace.push(Array.from(w.act));
       if (this.trace.length > 300) this.trace.shift();
-      if (Math.round(w.t / w.o.dt) % 10 === 0) {
+      if (this.frames % 10 === 0) {
         this.trail.push([w.c[0], w.c[1]]);
         if (this.trail.length > 150) this.trail.shift();
       }
@@ -179,7 +186,7 @@ const bodyLab = {
     $("b-t").textContent = w.t.toFixed(1);
     $("b-e").textContent = w.eaten;
     $("b-d").textContent = w.dist.toFixed(1);
-    $("b-v").textContent = last ? (Math.hypot(w.c[0] - last[0], w.c[1] - last[1]) / (6 * 10 * w.o.dt)).toFixed(1) : "0.0";
+    $("b-v").textContent = last ? (Math.hypot(w.c[0] - last[0], w.c[1] - last[1]) / (6 * 10 * 0.02)).toFixed(1) : "0.0";
     $("b-u").textContent = w.spent.toFixed(1);
     if (this.frames++ % 25 === 0) drawMatrix($("body-brain"), w.brain.matrix(), w.ph.n, regions(w.ph.plan));
     const [c, W, H] = fit($("body-trace"));
@@ -327,7 +334,8 @@ bodyLab.values = sliders($("b-ctl"), [
   ["friction", "Ground friction", 0, 2, 0.05, 0.9],
   ["bumps", "Ground relief", 0, 0.3, 0.01, 0, (v) => `${v} m`],
   ["drag", "Thickness of the medium", 0, 2, 0.02, 0.02],
-], (k, v) => (bodyLab.world.o[k] = v));
+  ["step", "Time step of the brain", 0, 3, 1, 2, (v) => `${STEPS[v]} s`],
+], (k, v) => (k === "step" ? bodyLab.setStep(v) : (bodyLab.world.o[k] = v)));
 SENSES.forEach((s, k) => {
   const l = document.createElement("label");
   l.innerHTML = `<input type="checkbox" value="${k}" checked>${s[0].toUpperCase() + s.slice(1)}`;
@@ -336,12 +344,17 @@ SENSES.forEach((s, k) => {
 });
 const who = $("b-who");
 const options = [];
-const score = (c) => c.metrics.see ?? c.metrics.progress;
-for (const [id, name] of [["E13", "Mirrored"], ["E10", "Turner"], ["E08", "Walker"]]) {
-  for (const c of (champions[id] || []).filter((c) => c.cond !== "plain").sort((a, b) => score(b) - score(a)).slice(0, 4)) {
-    options.push([`${name} ${id}, seed ${c.seed} (gains ${score(c).toFixed(1)} m on the light in 8 s)`, Float64Array.from(c.genome)]);
-  }
-}
+const body = (id, seed, label, cond) => {
+  const c = (champions[id] || []).find((x) => x.seed === seed && (!cond || x.cond === cond));
+  if (c) options.push([label, Float64Array.from(c.genome), c]);
+};
+// Bodies recorded with varied, fine steps come first, best first.
+(champions.E16 || []).filter((c) => c.cond === "mirrored").sort((x, y) => y.metrics.progress - x.metrics.progress).slice(0, 5)
+  .forEach((c) => options.push([`Mirrored growth, E16 seed ${c.seed} (gains ${c.metrics.progress.toFixed(1)} m)`, Float64Array.from(c.genome)]));
+body("E13", 8, "Slow walker, E13 seed 8", "mirrored");
+body("E13", 3, "Slow walker, E13 seed 3", "mirrored");
+body("E13", 2, "Time-step cheat, E13 seed 2", "mirrored");
+body("E10", 6, "Time-step cheat, E10 seed 6");
 options.push(["Random genome", null]);
 options.forEach(([t], i) => who.add(new Option(t, i)));
 const choose = () => {
@@ -461,7 +474,7 @@ matrix.make();
 const panes = { pop, body: bodyLab, mat: matrix };
 let last = 0;
 function frame(t) {
-  // The body world advances 0.02 s a step, so it is capped at 50 steps a second.
+  // The body world advances 0.02 s a frame, so it is capped at 50 frames a second.
   if (active !== "body" || t - last >= 19) {
     last = t;
     if (!document.hidden) panes[active].tick();

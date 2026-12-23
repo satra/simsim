@@ -5,7 +5,7 @@ simsim evolves small nervous systems in simulated worlds. A genome grows a matri
 - [Plan](PLAN.md): stages, hypotheses, controls, and assumptions
 - [Principles](docs/principles.md): the biology it draws on, with sources and disputes
 - [Log](LOG.md): what worked and what did not
-- Site: results and a simulator that runs in the browser
+- [Site](https://satra.github.io/simsim/): results and a simulator that runs in the browser
 
 ## Run it
 
@@ -15,6 +15,7 @@ Node 22 or later runs the engine, and [uv](https://docs.astral.sh/uv/) runs the 
 npm test                        # engine tests
 node scripts/run.mjs --smoke    # a tiny version of every experiment
 node scripts/run.mjs E02        # one full experiment, writes results/E02.json
+node scripts/steps.mjs E11      # check stored champions at finer time steps
 uv run simsim-site              # analyze results and build the site into _site/
 python3 -m http.server -d _site # then open http://localhost:8000
 ```

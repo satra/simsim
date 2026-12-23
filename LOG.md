@@ -2,6 +2,17 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: evolution found the time step
+
+The best 3D bodies were not walking. Their motor cells changed sign on every 0.02 s step of the brain, a 25 Hz shiver, and the friction model turned the shiver into travel. Running the same genomes with steps of 0.005 s removed almost all of the gain. A shiver whose rate is set by the step is a property of the simulator, not of the creature.
+
+- **Set aside:** E03, E08, E10, and E13. Their verdicts should not be used. E05 is also set aside, because its ancestors were blind.
+- **Checked and kept:** E02, E04, E11, and E14. Champions perform about the same at steps of 0.05, 0.025, and 0.01 s.
+- **What held up in 3D:** a few slow walkers with large strides, two of which steer to light (E13, seeds 3 and 8).
+- **What changed:** `scripts/steps.mjs` runs any stored champion at finer steps, and the simulator page lets you change the step and watch the cheats stop. E16 repeats the 3D comparison with steps that vary between worlds, so that no single step can be exploited.
+
+The entry below was written before this check. Its statements about steering in 3D no longer stand.
+
 ## December 23, 2026: first fifteen experiments
 
 **What worked**

@@ -52,7 +52,7 @@ button:hover { border-color: var(--muted); }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .badge { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .badge b { width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 12px; display: grid; place-items: center; }
-.badge.good b { background: #0a8a1c; } .badge.bad b { background: var(--bad); } .badge.mid b { background: #8a6a00; }
+.badge.good b { background: #0a8a1c; } .badge.bad b { background: var(--bad); } .badge.mid b { background: #8a6a00; } .badge.aside b { background: #6b736d; }
 .verdict { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
 .verdict p { margin: 0; flex: 1 1 320px; }
 .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px; }

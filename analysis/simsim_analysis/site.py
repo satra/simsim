@@ -16,7 +16,7 @@ from .stats import analyze
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
 REPO = "https://github.com/satra/simsim"
-BADGE = {"supported": ("good", "✓", "Supported"), "not supported": ("bad", "✕", "Not supported"), "unclear": ("mid", "?", "Unclear")}
+BADGE = {"supported": ("good", "✓", "Supported"), "not supported": ("bad", "✕", "Not supported"), "unclear": ("mid", "?", "Unclear"), "set aside": ("aside", "!", "Set aside")}
 NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("principles.html", "Principles")]
 
 
@@ -68,17 +68,35 @@ def figure(spec: dict) -> str:
     return f'<figure data-chart><figcaption>{esc(spec["title"])}</figcaption>{note}<div class="plot"></div><script type="application/json">{data}</script></figure>'
 
 
-def note_for(res: dict) -> tuple[str, bool]:
-    """Hand-written reading of a result, and whether it was written for this version."""
+def note_for(res: dict) -> dict:
+    """Hand-written reading of a result.
+
+    The file starts with header lines: `source:` names the version of the
+    experiment it was written for, and `set-aside:` gives the reason when a
+    fault in the method means that the verdict should not be used.
+    """
     f = ROOT / "notes" / f"{res['id']}.md"
     if not f.exists():
-        return "", True
-    head, _, text = f.read_text(encoding="utf-8").partition("\n")
-    return text.strip(), head.strip() == f"source: {res['source']}"
+        return {"text": "", "current": True, "aside": None}
+    lines = f.read_text(encoding="utf-8").splitlines()
+    head = {}
+    while lines and re.match(r"^(source|set-aside): ", lines[0]):
+        k, _, v = lines.pop(0).partition(": ")
+        head[k] = v.strip()
+    return {"text": "\n".join(lines).strip(), "current": head.get("source") == res["source"], "aside": head.get("set-aside")}
+
+
+def standing(res: dict, an: dict) -> str:
+    """The verdict to show: the computed one, unless the result is set aside."""
+    note = note_for(res)
+    return "set aside" if note["aside"] and note["current"] else an["primary"]["verdict"]
 
 
 def experiment_page(res: dict, an: dict) -> None:
-    text, current = note_for(res)
+    note = note_for(res)
+    text, current = note["text"], note["current"]
+    status = standing(res, an)
+    aside = f"<p class='warn'><strong>Set aside.</strong> {esc(note['aside'])} The computed verdict was: {an['primary']['verdict']}.</p>" if status == "set aside" else ""
     warn = "" if current else '<p class="warn">This reading was written for an earlier run of the experiment. The numbers and charts below are newer.</p>'
     reading = f"<h2>Reading</h2>{warn}{md(text)}" if text else ""
     sec = "".join(f"<tr><td>{esc(s['label'])}</td><td>{n(s['a'])}</td><td>{n(s['b'])}</td><td>{n(s['mean'])}</td><td>{n(s['lo'])} to {n(s['hi'])}</td></tr>" for s in an["secondary"])
@@ -89,7 +107,7 @@ def experiment_page(res: dict, an: dict) -> None:
     body = f"""<p class="crumb"><a href="index.html">Results</a> / Stage {res['stage']}</p>
 <h1><span class="eid">{res['id']}</span> {esc(res['title'])}</h1>
 <p class="lead">{esc(res['question'])}</p>
-<section class="verdict">{badge(an['primary']['verdict'])}<p>{esc(sentence(an['primary']))}</p></section>
+<section class="verdict">{badge(status)}<p>{esc(sentence(an['primary']))}</p></section>{aside}
 {reading}
 <h2>Results</h2><div class="figs">{''.join(figure(f) for f in FIGURES[res['id']](res, an))}</div>
 {sec}
@@ -99,8 +117,8 @@ def experiment_page(res: dict, an: dict) -> None:
 
 
 def headline(res: dict) -> str:
-    text, current = note_for(res)
-    first = re.split(r"\n\s*\n", text)[0] if text and current else ""
+    note = note_for(res)
+    first = re.split(r"\n\s*\n", note["text"])[0] if note["current"] else ""
     return md(first) if first else ""
 
 
@@ -123,11 +141,11 @@ def build() -> dict:
     data.mkdir()
     champs = {r["id"]: [{"cond": x["cond"], "seed": x["seed"], "genome": x["genome"], "metrics": x["metrics"]} for x in r["rows"] if x.get("genome")] for r in results}
     (data / "champions.json").write_text(json.dumps({k: v for k, v in champs.items() if v}), encoding="utf-8")
-    summary = {r["id"]: {"title": r["title"], "source": r["source"], **analyses[r["id"]]} for r in results}
+    summary = {r["id"]: {"title": r["title"], "source": r["source"], "standing": standing(r, analyses[r["id"]]), **analyses[r["id"]]} for r in results}
     (data / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
-    counts = {v: sum(a["primary"]["verdict"] == v for a in analyses.values()) for v in BADGE}
-    cards = "".join(f"""<a class="card" href="{r['id'].lower()}.html"><div class="row"><span class="eid">{r['id']}</span>{badge(analyses[r['id']]['primary']['verdict'])}</div>
+    counts = {v: sum(standing(r, analyses[r["id"]]) == v for r in results) for v in BADGE}
+    cards = "".join(f"""<a class="card" href="{r['id'].lower()}.html"><div class="row"><span class="eid">{r['id']}</span>{badge(standing(r, analyses[r['id']]))}</div>
 <h3>{esc(r['title'])}</h3>{headline(r) or '<p>' + esc(r['question']) + '</p>'}</a>""" for r in results)
     score = "".join(f'<div class="stat">{badge(v)}<strong>{c}</strong></div>' for v, c in counts.items())
     page("index.html", "simsim: evolving small nervous systems", f"""
@@ -136,10 +154,10 @@ def build() -> dict:
 <p><a class="button" href="lab.html">Open the simulator</a></p></div>
 <div class="stage"><canvas id="hero" width="720" height="420" aria-label="A live population. Dots are food, and arrows are creatures."></canvas>
 <p class="note" id="hero-note">A live population, started from random genomes.</p></div></section>
-<h2>Hypotheses tested</h2><div class="stats">{score}</div>
+<h2>Hypotheses tested</h2><div class="stats">{score}</div><p class=note>Set aside means that a fault in the method was found afterward, so the verdict should not be used. The page of each experiment says why.</p>
 <h2>Experiments</h2><div class="cards">{cards or '<p>No results yet.</p>'}</div>""", '<script type="module" src="js/hero.js"></script>')
 
-    rows = "".join(f"<tr><td><a href='{r['id'].lower()}.html'>{r['id']}</a></td><td>{esc(r['title'])}</td><td>{badge(analyses[r['id']]['primary']['verdict'])}</td><td>{esc(sentence(analyses[r['id']]['primary']))}</td></tr>" for r in results)
+    rows = "".join(f"<tr><td><a href='{r['id'].lower()}.html'>{r['id']}</a></td><td>{esc(r['title'])}</td><td>{badge(standing(r, analyses[r['id']]))}</td><td>{esc(sentence(analyses[r['id']]['primary']))}</td></tr>" for r in results)
     log = (ROOT / "LOG.md").read_text(encoding="utf-8")
     table = f"<h2>Recorded experiments</h2><div class=scroll><table class=wide><thead><tr><th>ID</th><th>Experiment</th><th>Hypothesis</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>"
     page("log.html", "Log", f"<article class='doc'>{md(log).replace('</p>', '</p>' + table, 1)}</article>")
@@ -153,7 +171,7 @@ def build() -> dict:
 
 def main() -> None:
     for k, v in build().items():
-        print(f"{k} {v['primary']['verdict']:>14}  {v['title']}: {sentence(v['primary'])}")
+        print(f"{k} {v['standing']:>14}  {v['title']}: {sentence(v['primary'])}")
 
 
 if __name__ == "__main__":
