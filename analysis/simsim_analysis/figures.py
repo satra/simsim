@@ -174,4 +174,50 @@ def e10(res, _):
     ]
 
 
-FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10}
+MIRROR = [("both", "Mirrored cells and crossing rule"), ("fold", "Mirrored cells only"), ("crossing", "Crossing rule only"), ("neither", "Neither (as in E02)")]
+
+
+def e11(res, _):
+    rows = res["rows"]
+    g = []
+    for i, (c, name) in enumerate(MIRROR):
+        g += [group(name, col(rows, "evolved", c), i), group("  light removed", col(rows, "blind", c), 7)]
+    return [
+        strip("Items gathered per life", "items", g),
+        history(rows, [c for c, _ in MIRROR], "Best creature in each generation", "Energy gathered minus spent", [n for _, n in MIRROR]),
+        strip("Synapses in the champion", "synapses", [group(n, col(rows, "synapses", c), i) for i, (c, n) in enumerate(MIRROR)]),
+    ]
+
+
+def e12(res, an):
+    rows = res["rows"]
+    first = [r for r in rows if r["cond"] == rows[0]["cond"]]
+    return [strip("Ancestors in the light world", "items", [group("Intact", col(first, "ancestorLight")), group("Light removed", col(first, "ancestorBlind"), 7)])] + e05(res, an)
+
+
+def e13(res, _):
+    rows = res["rows"]
+    m = lambda k: col(rows, k, "mirrored")
+    return [
+        strip("Ground gained on the light in 8 s", "m", [
+            group("Mirrored growth", m("progress")), group("  light removed", m("progressBlind"), 7), group("  gravity sense removed", m("progressNoGravitySense"), 7),
+            group("  foot sense removed", m("progressNoFeet"), 7), group("  half gravity", m("progressHalfG"), 7), group("  double gravity", m("progressDoubleG"), 7),
+            group("Plain growth", col(rows, "progress", "plain"), 1), group("  light removed", col(rows, "progressBlind", "plain"), 7)]),
+        strip("Distance traveled in 8 s", "m", [group("Mirrored growth", m("path")), group("Plain growth", col(rows, "path", "plain"), 1)]),
+        history(rows, ["mirrored", "plain"], "Best creature in each generation", "Fitness", ["Mirrored growth", "Plain growth"]),
+    ]
+
+
+def e15(res, _):
+    rows = res["rows"]
+    t = [p["t"] for p in rows[0]["series"]]
+    s = lambda c, k: [[p[k] for p in x["series"]] for x in rows if x["cond"] == c]
+    return [
+        lines("Foraging ability over time", "Simulated seconds", "Items in a standard test", [line("Mirrored growth", t, s("mirrored", "living"), 0), line("Plain growth", t, s("plain", "living"), 1)]),
+        strip("Foraging ability at the end", "items", [
+            group("Mirrored growth", col(rows, "living", "mirrored")), group("  neutral shadow", col(rows, "shadow", "mirrored"), 7),
+            group("Plain growth", col(rows, "living", "plain"), 1), group("  neutral shadow", col(rows, "shadow", "plain"), 7)]),
+    ]
+
+
+FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15}

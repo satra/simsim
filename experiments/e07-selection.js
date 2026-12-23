@@ -3,10 +3,13 @@ import { PopulationWorld } from "../engine/population.js";
 import { flatLife } from "../engine/flat.js";
 import { mean, range, round } from "./common.js";
 
-function ability(genomes, tag, c) {
+export function ability(genomes, tag, c, grow = null) {
   const rng = new RNG(tag);
   const f = [];
-  for (let i = 0; i < c.sample; i++) f.push(flatLife(genomes[rng.int(genomes.length)], rng.fork(i)).gained);
+  for (let i = 0; i < c.sample; i++) {
+    const g = genomes[rng.int(genomes.length)];
+    f.push(flatLife(g, rng.fork(i), grow ? { phenotype: grow(g) } : {}).gained);
+  }
   return round(mean(f));
 }
 

@@ -39,6 +39,10 @@ The genome is a vector of 260 numbers. It does not list connections. It sets a s
 
 The remaining genes set the six sensitivities, their adaptation within life, and the shape of the 3D body. The wiring rule follows the genetic connectome model ([Barabási and Barabási 2020](https://doi.org/10.1016/j.neuron.2019.10.031)).
 
+### Mirrored growth
+
+Added after E02. Left and right cells read the same signals, so the two halves of the body grow alike, and connections across the midline follow a second wiring rule with its own 36 genes (V2). E11 separates the two changes.
+
 ### Simplifications
 
 - Output is a graded rate, not spikes. Cells may excite and inhibit (against Y4). Synapses have no delay (against N3).
@@ -64,14 +68,18 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | Stage | Question | Experiments | Move on when |
 | --- | --- | --- | --- |
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
-| 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02 | Evolved genomes beat shuffled ones by 2 items per life |
+| 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
-| 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09 | Learning evolves in at least half of the seeds |
-| 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05 | Descendants recover, or a fresh start is shown to be better |
-| 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07 | Living genomes beat a neutral shadow |
-| 7. Move | Can the same genome format control a 3D body? | E08, E10 | Evolved bodies steer to light |
+| 4. Learn | Does within-life learning evolve, and is it stored in synapses or in activity? | E04, E09, E14 | Learning evolves in at least half of the seeds |
+| 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12 | Descendants recover, or a fresh start is shown to be better |
+| 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15 | Living genomes beat a neutral shadow |
+| 7. Move | Can the same genome format control a 3D body? | E08, E10, E13 | Evolved bodies steer to light |
 | 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
 | 9. Refine | Which biological details (spikes, delays, dendrites, cell types with one sign) change an earlier result? | Not run | Each detail is kept only if it changes an outcome |
+
+### Revisions
+
+- **December 23, 2026.** E02 met its criterion, but the grown brains gathered food by wandering and did not use light, while listed brains did. The rule for stage 2 therefore replaced the default wiring rule. Pilots of mirrored growth used light in 7 of 8 lineages. E11 to E15 test it in every world. E05 relied on ancestors that use light, and they did not, so E12 repeats it.
 
 ### Search strategy
 

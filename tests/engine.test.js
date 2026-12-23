@@ -10,6 +10,7 @@ import { Receptors, fieldStrength } from "../engine/senses.js";
 import { eigenvalues, lyapunov, memoryCapacity, randomMatrix, spectralRadius } from "../engine/dynamics.js";
 import { PopulationWorld, gini } from "../engine/population.js";
 import { World3D, life3d } from "../engine/world3d.js";
+import { MIRROR_SIZE, developMirror, randomMirror } from "../engine/mirror.js";
 import { evolve, priceAt } from "../engine/evolve.js";
 
 const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ""} ${a} vs ${b}`);
@@ -259,4 +260,23 @@ test("selection improves a simple objective, and the price schedule is monotonic
   assert.ok(res.history.at(-1).best > 0.1 * res.history[0].best);
   assert.equal(priceAt(0, 100), 0);
   assert.equal(priceAt(99, 100), 1);
+});
+
+test("mirrored development wires both halves alike", () => {
+  const g = randomMirror(new RNG(15));
+  assert.equal(g.length, MIRROR_SIZE);
+  const ph = developMirror(g, FLAT_PLAN);
+  const n = ph.n;
+  const twin = FLAT_PLAN.cells.map((c) => FLAT_PLAN.cells.findIndex((d) => d.cls === c.cls && d.pos[0] === c.pos[0] && d.pos[1] === -c.pos[1] && d.pos[2] === c.pos[2]));
+  const W = new Map();
+  for (let i = 0; i < n; i++) for (let k = ph.ptr[i]; k < ph.ptr[i + 1]; k++) W.set(`${i},${ph.src[k]}`, ph.w[k]);
+  assert.ok(W.size > 0);
+  for (const [key, v] of W) {
+    const [i, j] = key.split(",").map(Number);
+    close(W.get(`${twin[i]},${twin[j]}`), v, 1e-12);
+  }
+  // Without folding or a crossing rule it is ordinary development.
+  const plain = developMirror(g, FLAT_PLAN, { fold: false, crossing: false });
+  const base = develop(g.slice(0, GENOME_SIZE), FLAT_PLAN);
+  assert.deepEqual([...plain.w].sort(), [...base.w].sort());
 });

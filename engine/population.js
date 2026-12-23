@@ -35,6 +35,8 @@ export const DEFAULT_POP = {
   gainScale: null,
   brain: {},
   sense: 7, // sensing radius
+  grow: (g) => develop(g, FLAT_PLAN), // genome to nervous system
+  newcomer: randomGenome, // genomes that arrive from outside
 };
 
 export class PopulationWorld {
@@ -52,7 +54,7 @@ export class PopulationWorld {
     this.shadow = this.o.shadow ? [] : null;
     for (let i = 0; i < Math.min(this.o.foodMax, this.o.foodRate * 15); i++) this.dropFood();
     for (let i = 0; i < this.o.start; i++) {
-      const g = founders ? founders[i % founders.length] : randomGenome(rng);
+      const g = founders ? founders[i % founders.length] : this.o.newcomer(rng);
       this.add(g, rng.uniform(0, this.o.size), rng.uniform(0, this.o.size), this.o.birthEnergy, null);
     }
   }
@@ -60,7 +62,7 @@ export class PopulationWorld {
     this.food.push([this.rng.uniform(0, this.o.size), this.rng.uniform(0, this.o.size), 0]);
   }
   add(genome, x, y, energy, parent) {
-    const ph = develop(genome, FLAT_PLAN);
+    const ph = this.o.grow(genome);
     const id = this.nextId++;
     const a = {
       id, genome, ph, x, y,
@@ -209,7 +211,7 @@ export class PopulationWorld {
       this.births++;
     }
     while (this.agents.length < o.floor) {
-      this.add(randomGenome(rng), rng.uniform(0, L), rng.uniform(0, L), o.birthEnergy, null);
+      this.add(this.o.newcomer(rng), rng.uniform(0, L), rng.uniform(0, L), o.birthEnergy, null);
     }
     this.t += dt;
   }

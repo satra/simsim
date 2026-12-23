@@ -2,11 +2,16 @@ import { RNG } from "../engine/rng.js";
 import { SENSES, mutate, randomGenome } from "../engine/genome.js";
 import { FLAT_PLAN } from "../engine/flat.js";
 import { DEFAULT_POP, PopulationWorld } from "../engine/population.js";
-import { World3D } from "../engine/world3d.js";
+import { BODY_PLAN, World3D } from "../engine/world3d.js";
+import { MIRROR_SIZE, developMirror, randomMirror } from "../engine/mirror.js";
+import { develop } from "../engine/develop.js";
 import { FAMILIES, eigenvalues, lyapunov, memoryCapacity, randomMatrix } from "../engine/dynamics.js";
 import { css, drawMatrix, drawPopulation, fit, plot } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
+const growFor = (plan) => (g) => (g.length === MIRROR_SIZE ? developMirror(g, plan) : develop(g, plan));
+const growFlat = growFor(FLAT_PLAN);
+const growBody = growFor(BODY_PLAN);
 const seed = () => String(Math.floor(Math.random() * 1e9));
 const champions = await fetch("data/champions.json").then((r) => r.json()).catch(() => ({}));
 let active = "pop";
@@ -54,7 +59,7 @@ const pop = {
   values: null,
   start(founders) {
     const v = this.values;
-    this.world = new PopulationWorld(new RNG(seed()), { ...this.options(v), floor: founders ? 0 : 30 }, founders);
+    this.world = new PopulationWorld(new RNG(seed()), { ...this.options(v), floor: founders ? 0 : 30, grow: growFlat, newcomer: $("p-growth").value === "plain" ? randomGenome : randomMirror }, founders);
     this.picked = null;
     this.chosen = false;
     this.counts = [];
@@ -112,8 +117,12 @@ pop.values = sliders($("p-ctl"), [
 ], (k) => pop.change(k));
 pop.start(null);
 $("p-random").onclick = () => pop.start(null);
-$("p-evolved").disabled = !champions.E02;
-$("p-evolved").onclick = () => pop.start(champions.E02.map((c) => Float64Array.from(c.genome)));
+const foragers = () => {
+  const list = $("p-growth").value === "plain" ? champions.E02 : (champions.E11 || []).filter((c) => c.cond === "both");
+  return (list || []).map((c) => Float64Array.from(c.genome));
+};
+$("p-evolved").onclick = () => pop.start(foragers().length ? foragers() : null);
+$("p-growth").onchange = () => pop.start(null);
 $("p-pause").onclick = (e) => {
   pop.paused = !pop.paused;
   e.target.textContent = pop.paused ? "Continue" : "Pause";
@@ -147,7 +156,7 @@ const bodyLab = {
   start() {
     const v = this.values;
     const off = [...document.querySelectorAll("#b-senses input")].filter((i) => !i.checked).map((i) => +i.value);
-    this.world = new World3D(this.genome, new RNG(seed()), { gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off });
+    this.world = new World3D(this.genome, new RNG(seed()), { phenotype: growBody(this.genome), gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off });
     this.trace = [];
     this.trail = [];
     this.focus = this.world.c.slice();
@@ -327,16 +336,16 @@ SENSES.forEach((s, k) => {
 });
 const who = $("b-who");
 const options = [];
-const score = (c) => c.metrics.see ?? c.metrics.path;
-for (const [id, name] of [["E10", "Turner"], ["E08", "Walker"], ["E03", "Walker"]]) {
-  for (const c of (champions[id] || []).filter((c) => c.cond !== "early").sort((a, b) => score(b) - score(a)).slice(0, 4)) {
-    options.push([`${name} ${id}, seed ${c.seed} (${id === "E10" ? `gains ${c.metrics.see.toFixed(1)} m on the light` : `walks ${c.metrics.path.toFixed(1)} m`} in 8 s)`, Float64Array.from(c.genome)]);
+const score = (c) => c.metrics.see ?? c.metrics.progress;
+for (const [id, name] of [["E13", "Mirrored"], ["E10", "Turner"], ["E08", "Walker"]]) {
+  for (const c of (champions[id] || []).filter((c) => c.cond !== "plain").sort((a, b) => score(b) - score(a)).slice(0, 4)) {
+    options.push([`${name} ${id}, seed ${c.seed} (gains ${score(c).toFixed(1)} m on the light in 8 s)`, Float64Array.from(c.genome)]);
   }
 }
 options.push(["Random genome", null]);
 options.forEach(([t], i) => who.add(new Option(t, i)));
 const choose = () => {
-  bodyLab.genome = options[who.value][1] || randomGenome(new RNG(seed()));
+  bodyLab.genome = options[who.value][1] || randomMirror(new RNG(seed()));
   bodyLab.start();
 };
 who.onchange = choose;

@@ -2,6 +2,20 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: blind foragers, and mirrored growth
+
+E02 passed its test and still showed a problem. Grown brains beat shuffled ones, but removing their light receptors cost them nothing. They had shrunk to a few synapses that kept them moving, and they met food by accident. Brains with every connection listed used about four times the energy and gathered about three times the food.
+
+The same fault undermines E05. Its ancestors were meant to be light foragers and were blind wanderers, so its result says little about retuning a sense.
+
+| Tried in pilots | Outcome | What changed |
+| --- | --- | --- |
+| Energy price from halfway in the flat world (4 seeds) | Worked in part. Two of four lineages used light | Not adopted alone |
+| Scarcer food, so that wandering pays less (4 seeds, early and late price) | Worked in part. Three of eight lineages used light | Not adopted |
+| Mirrored growth: both halves of the body grow alike, and connections across the midline have their own rule (8 seeds) | Worked in 7 of 8. Those lineages gathered 7 to 14 items and fell to about 1 or fewer without light | E11 tests each part of the change |
+| Mirrored growth in the 3D body (4 seeds) | Worked in 3 of 4. Those bodies gained 10 to 13 m on the light in 8 s, and moved away from it on average when light was removed | E13 |
+| Mirrored growth in the choice world (4 runs) | Learning evolved in all four within 50 generations, with fixed synapses in one of them | E14 |
+
 ## December 23, 2026: a numerical failure in the first CI run
 
 The first CI run stopped in E07. In one of twelve seeds, evolution found brains with many strong gap junctions, and the explicit update for that term overshot and grew without limit. The update now moves each cell toward a weighted mean, which cannot overshoot at any time step. A test covers the case, the NumPy check was changed separately, and every experiment that uses the brain runs again. Results from the stopped run were discarded.
