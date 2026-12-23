@@ -17,6 +17,14 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
 REPO = "https://github.com/satra/simsim"
 BADGE = {"supported": ("good", "✓", "Supported"), "not supported": ("bad", "✕", "Not supported"), "unclear": ("mid", "?", "Unclear"), "set aside": ("aside", "!", "Set aside")}
+STAGES = {1: "Regimes", 2: "Forage", 3: "Price", 4: "Learn and remember", 5: "Sense", 6: "Compete", 7: "Move"}
+STATES = {
+    "agrees": ("good", "✓", "Agrees", "An experiment varied it, and the result agrees."),
+    "partial": ("mid", "±", "Partial", "Only part of it was tested, or results point both ways."),
+    "disagrees": ("bad", "✕", "Disagrees", "An experiment varied it, and the result does not agree."),
+    "built in": ("aside", "=", "Built in", "The model assumes it, so no result speaks for or against it."),
+    "not tested": ("none", "–", "Not tested", "The model leaves it out, or no experiment measured it."),
+}
 NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("principles.html", "Principles")]
 
 
@@ -116,6 +124,57 @@ def experiment_page(res: dict, an: dict) -> None:
     page(f"{res['id'].lower()}.html", f"{res['id']} {res['title']}", body, '<script type="module" src="js/charts.js"></script>')
 
 
+def facets(res: dict, status: str) -> dict:
+    """Values that a visitor can filter by. World and growth rule are in notes/facets.json."""
+    own = json.loads((ROOT / "notes" / "facets.json").read_text(encoding="utf-8")).get(res["id"], {})
+    return {"verdict": [status], "stage": [f"{res['stage']}. {STAGES[res['stage']]}"], "world": own.get("world", []), "growth": own.get("growth", []), "principle": res["principles"]}
+
+
+def principle_names() -> dict:
+    text = (ROOT / "docs" / "principles.md").read_text(encoding="utf-8")
+    return dict(re.findall(r"^### ([A-Z]\d+)\. (.+)$", text, flags=re.M))
+
+
+def filters(items: list[dict], counts: dict) -> str:
+    """Verdict buttons and facet menus. A small script makes them work."""
+    names = principle_names()
+    score = "".join(f'<button type="button" class="stat" data-facet="verdict" data-value="{v}" aria-pressed="false">{badge(v)}<strong>{c}</strong></button>' for v, c in counts.items())
+    menus = ""
+    for key, label in (("stage", "Stage"), ("world", "World"), ("growth", "Growth rule"), ("principle", "Principle")):
+        values = sorted({v for i in items for v in i[key]})
+        if key == "principle":
+            values.sort(key=list(names).index)
+        opts = "".join(f'<option value="{esc(v)}">{esc(f"{v}. {names[v]}" if key == "principle" else v)}</option>' for v in values)
+        menus += f'<label>{label}<select data-facet="{key}"><option value="">All</option>{opts}</select></label>'
+    return f"""<div class="stats" role="group" aria-label="Verdict">{score}</div>
+<div class="menus" hidden>{menus}<button type="button" id="clear">Clear</button></div>
+<p class="note" id="shown" role="status"></p>"""
+
+
+def evidence(standings: dict) -> str:
+    """Table of all principles, with the state of the evidence from simsim."""
+    data = json.loads((ROOT / "notes" / "evidence.json").read_text(encoding="utf-8"))
+    names = principle_names()
+    counts = {k: sum(d["state"] == k for d in data.values()) for k in STATES}
+    key = "".join(f'<button type="button" class="stat" data-facet="state" data-value="{k}" aria-pressed="false">{mark(k)}<strong>{c}</strong></button>' for k, c in counts.items())
+    rows = ""
+    for i, name in names.items():
+        d = data[i]
+        by = ", ".join(f'<a href="{e.lower()}.html">{e}</a>' for e in d.get("by", [])) or "None"
+        item = {"state": [d["state"]], "group": [i[0]]}
+        rows += f"<tr data-facets='{esc(json.dumps(item))}'><td><a href='#{i.lower()}'>{i}</a></td><td>{esc(name)}</td><td>{mark(d['state'])}</td><td>{esc(d['text'])}</td><td>{by}</td></tr>"
+    lines = "".join(f"<li><strong>{v[2]}.</strong> {v[3]}</li>" for v in STATES.values())
+    return f"""<h1>Principles</h1><p class="lead">The state of each of the {len(names)} principles after {len(standings)} experiments. A small model can agree with a principle without showing that real nervous systems follow it.</p>
+<div class="stats" role="group" aria-label="State">{key}</div><p class="note" id="shown" role="status"></p>
+<ul class="note">{lines}</ul>
+<div class="scroll"><table class="wide" id="items"><thead><tr><th>ID</th><th>Principle</th><th>State</th><th>Finding</th><th>Experiments</th></tr></thead><tbody>{rows}</tbody></table></div>"""
+
+
+def mark(state: str) -> str:
+    cls, icon, text, _ = STATES[state]
+    return f'<span class="badge {cls}"><b aria-hidden="true">{icon}</b>{text}</span>'
+
+
 def headline(res: dict) -> str:
     note = note_for(res)
     first = re.split(r"\n\s*\n", note["text"])[0] if note["current"] else ""
@@ -145,17 +204,17 @@ def build() -> dict:
     (data / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
     counts = {v: sum(standing(r, analyses[r["id"]]) == v for r in results) for v in BADGE}
-    cards = "".join(f"""<a class="card" href="{r['id'].lower()}.html"><div class="row"><span class="eid">{r['id']}</span>{badge(standing(r, analyses[r['id']]))}</div>
+    items = {r["id"]: facets(r, standing(r, analyses[r["id"]])) for r in results}
+    cards = "".join(f"""<a class="card" data-facets='{esc(json.dumps(items[r['id']]))}' href="{r['id'].lower()}.html"><div class="row"><span class="eid">{r['id']}</span>{badge(standing(r, analyses[r['id']]))}</div>
 <h3>{esc(r['title'])}</h3>{headline(r) or '<p>' + esc(r['question']) + '</p>'}</a>""" for r in results)
-    score = "".join(f'<div class="stat">{badge(v)}<strong>{c}</strong></div>' for v, c in counts.items())
     page("index.html", "simsim: evolving small nervous systems", f"""
 <section class="hero"><div><h1>Evolving small nervous systems</h1>
 <p>A genome grows a matrix of connections. A body senses and moves. Energy, competition, and chance decide who persists.</p>
 <p><a class="button" href="lab.html">Open the simulator</a></p></div>
 <div class="stage"><canvas id="hero" width="720" height="420" aria-label="A live population. Dots are food, and arrows are creatures."></canvas>
 <p class="note" id="hero-note">A live population, started from random genomes.</p></div></section>
-<h2>Hypotheses tested</h2><div class="stats">{score}</div><p class=note>Set aside means that a fault in the method was found afterward, so the verdict should not be used. The page of each experiment says why.</p>
-<h2>Experiments</h2><div class="cards">{cards or '<p>No results yet.</p>'}</div>""", '<script type="module" src="js/hero.js"></script>')
+<h2>Hypotheses tested</h2>{filters(list(items.values()), counts)}<p class=note>Set aside means that a fault in the method was found afterward, so the verdict should not be used. The page of each experiment says why.</p>
+<h2>Experiments</h2><div class="cards" id="items">{cards or '<p>No results yet.</p>'}</div>""", '<script type="module" src="js/hero.js"></script><script type="module" src="js/filter.js"></script>')
 
     rows = "".join(f"<tr><td><a href='{r['id'].lower()}.html'>{r['id']}</a></td><td>{esc(r['title'])}</td><td>{badge(standing(r, analyses[r['id']]))}</td><td>{esc(sentence(analyses[r['id']]['primary']))}</td></tr>" for r in results)
     log = (ROOT / "LOG.md").read_text(encoding="utf-8")
@@ -164,7 +223,8 @@ def build() -> dict:
     page("plan.html", "Plan", f"<article class='doc'>{md((ROOT / 'PLAN.md').read_text(encoding='utf-8'))}</article>")
     principles = md((ROOT / "docs" / "principles.md").read_text(encoding="utf-8"))
     principles = re.sub(r'<h3 id="[^"]*">([A-Z]\d+)\.', lambda m: f'<h3 id="{m[1].lower()}">{m[1]}.', principles)
-    page("principles.html", "Principles", f"<article class='doc'>{principles}</article>")
+    table = evidence({r["id"]: standing(r, analyses[r["id"]]) for r in results})
+    page("principles.html", "Principles", f"{table}<article class='doc'><h2>Reference</h2>{principles.replace('<h1', '<h3', 1).replace('</h1>', '</h3>', 1)}</article>", '<script type="module" src="js/filter.js"></script>')
     page("lab.html", "Simulator", (ROOT / "site" / "lab.html").read_text(encoding="utf-8"), '<script type="module" src="js/lab.js"></script>')
     return summary
 

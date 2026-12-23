@@ -71,6 +71,20 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
       const bad = problems.length || !state || state.over > 0 || state.empty || state.blank.length || !state.live;
       if (bad) failed++;
       console.log(`${bad ? "FAIL" : "ok  "} ${w} ${p} ${tab} ${JSON.stringify(state)} ${problems.slice(0, 3).join(" | ")}`);
+      if (p === "index.html" || p === "principles.html") {
+        // Press one button and expect as many visible items as its number says.
+        const f = await run(`(() => {
+          const b = [...document.querySelectorAll('button[data-facet]')].find((e) => +e.querySelector('strong').textContent > 0);
+          const n = +b.querySelector('strong').textContent;
+          b.click();
+          const seen = document.querySelectorAll('#items [data-facets]:not([hidden])').length;
+          b.click();
+          return { n, seen, all: document.querySelectorAll('#items [data-facets]:not([hidden])').length, total: document.querySelectorAll('#items [data-facets]').length };
+        })()`);
+        const wrong = !f || f.n !== f.seen || f.all !== f.total;
+        if (wrong) failed++;
+        console.log(`${wrong ? "FAIL" : "ok  "} ${w} ${p} filter ${JSON.stringify(f)}`);
+      }
       if (shots) {
         const full = !["principles.html", "plan.html"].includes(p);
         const size = (await send("Page.getLayoutMetrics")).cssContentSize;
