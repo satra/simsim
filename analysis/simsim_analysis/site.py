@@ -26,7 +26,8 @@ STATES = {
     "built in": ("aside", "=", "Built in", "The model assumes it, so no result speaks for or against it."),
     "not tested": ("none", "–", "Not tested", "The model leaves it out, or no experiment measured it."),
 }
-LAB = ("E02", "E10", "E11", "E13", "E16", "E21", "E22", "E26")  # champions that the simulator offers
+LAB = ("E02", "E10", "E11", "E13", "E16", "E21", "E22", "E26", "E27", "E31")  # champions that the simulator offers
+LAB_PART = {"E27": ("beside, without", 54), "E31": ("growing body", None)}  # only these groups, and only the first genes
 NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("principles.html", "Principles")]
 
 
@@ -200,7 +201,7 @@ def build() -> dict:
 
     data = OUT / "data"
     data.mkdir()
-    champs = {r["id"]: [{**({"kind": x["kind"]} if "kind" in x else {}), "cond": x["cond"], "seed": x["seed"], "genome": x["genome"], "metrics": x["metrics"]} for x in r["rows"] if x.get("genome")] for r in results if r["id"] in LAB}
+    champs = {r["id"]: [{**({"kind": x["kind"]} if "kind" in x else {}), "cond": x["cond"], "seed": x["seed"], "genome": x["genome"][: LAB_PART.get(r["id"], ("", None))[1]], "metrics": x["metrics"]} for x in r["rows"] if x.get("genome") and x["cond"].startswith(LAB_PART.get(r["id"], ("",))[0])] for r in results if r["id"] in LAB}
     (data / "champions.json").write_text(json.dumps({k: v for k, v in champs.items() if v}), encoding="utf-8")
     summary = {r["id"]: {"title": r["title"], "source": r["source"], "standing": standing(r, analyses[r["id"]]), **analyses[r["id"]]} for r in results}
     (data / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")

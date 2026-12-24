@@ -53,7 +53,7 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme }] });
   for (const p of pages) {
-    const tabs = p === "lab.html" ? ["pop", "eco", "body", "mat"] : [""];
+    const tabs = p === "lab.html" ? ["pop", "eco", "cell", "body", "mat"] : [""];
     problems = [];
     await send("Page.navigate", { url: `http://127.0.0.1:8765/${p}` });
     await sleep(p === "lab.html" ? 2500 : 900);
@@ -66,7 +66,7 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         empty: [...document.querySelectorAll('figure[data-chart] .plot')].filter((e) => !e.querySelector('svg, table')).length,
         blank: [...document.querySelectorAll('canvas')].filter((c) => c.clientWidth && !c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v)).map((c) => c.id),
-        live: ${tab ? `${JSON.stringify(tab)} === 'pop' ? simsim.pop.world.t : ${JSON.stringify(tab)} === 'eco' ? simsim.eco.world.t && simsim.eco.world.agents.length : ${JSON.stringify(tab)} === 'body' ? simsim.body.world.t : simsim.mat.trace.length` : 1},
+        live: ${tab ? `${JSON.stringify(tab)} === 'pop' ? simsim.pop.world.t : ${JSON.stringify(tab)} === 'eco' ? simsim.eco.world.t && simsim.eco.world.agents.length : ${JSON.stringify(tab)} === 'cell' ? simsim.cell.world.time : ${JSON.stringify(tab)} === 'body' ? simsim.body.world.t : simsim.mat.trace.length` : 1},
       })`);
       const bad = problems.length || !state || state.over > 0 || state.empty || state.blank.length || !state.live;
       if (bad) failed++;

@@ -3,6 +3,7 @@
 <div class="tabs" role="tablist" aria-label="Worlds">
 <button role="tab" aria-selected="true" data-tab="pop">Population</button>
 <button role="tab" aria-selected="false" data-tab="eco">Migration</button>
+<button role="tab" aria-selected="false" data-tab="cell">First neuron</button>
 <button role="tab" aria-selected="false" data-tab="body">3D body</button>
 <button role="tab" aria-selected="false" data-tab="mat">Matrix</button>
 </div>
@@ -35,6 +36,21 @@
 <div class="panel">
 <h3>Start</h3><div class="btns"><button class="main" id="e-evolved">Evolved creatures</button><button id="e-random">Random genomes</button><button id="e-pause">Pause</button></div>
 <h3>World</h3><div id="e-ctl"></div>
+</div>
+</section>
+
+<section id="cell" class="lab" role="tabpanel" aria-label="First neuron" hidden>
+<div>
+<canvas id="cell-world" width="900" height="560" aria-label="A creature made of eight cells, its path, and its food"></canvas>
+<div class="read"><span>Time <b id="c-t">0</b> s</span><span>Items <b id="c-n">0</b></span><span>Items per life of 40 s <b id="c-r">0</b></span><span>Energy used <b id="c-u">0</b></span></div>
+<p class="note">This creature has no brain. It is a sheet of eight cells that exchange three substances. Cells with a dark outline move the body. Make a short body longer and it loses its way, because the difference between left and right fades as substances spread. A process, drawn as a line beside the cells, carries a signal from the front to the back. Creatures that evolved one lose their way when you shorten it.</p>
+</div>
+<div class="panel">
+<h3>Creature</h3><div class="ctl"><label for="c-who">Genome</label><span></span><select id="c-who"></select></div>
+<div class="btns"><button class="main" id="c-restart">Restart</button><button id="c-pause">Pause</button></div>
+<div class="checks"><label><input type="checkbox" id="c-light" checked>Light receptors</label></div>
+<h3>Body</h3><div id="c-ctl"></div>
+<h3>Cells</h3><canvas id="cell-sheet" width="280" height="330" aria-label="Substances in each of the eight cells, front at the top"></canvas>
 </div>
 </section>
 
