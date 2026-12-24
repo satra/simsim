@@ -96,57 +96,72 @@ export class ProcessSheet {
   }
 }
 
-export function processLife(ph, rng, opts = {}) {
-  const o = { reach: ROWS - 1, arena: 20, dt: 0.05, life: 40, nItems: 10, cue: LIGHT, costMove: 0.01, lesion: null, cut: false, ...opts };
-  const sheet = new ProcessSheet(ph, o);
-  const rec = new Receptors(ph, { lesion: o.lesion });
-  const L = o.arena;
-  let x = L / 2;
-  let y = L / 2;
-  let th = rng.uniform(0, 2 * Math.PI);
-  const items = new Float64Array(3 * o.nItems);
-  const near = (i, d2) => (items[3 * i] - x) ** 2 + (items[3 * i + 1] - y) ** 2 < d2;
-  const place = (i) => {
-    do {
-      items[3 * i] = rng.uniform(0.8, L - 0.8);
-      items[3 * i + 1] = rng.uniform(0.8, L - 0.8);
-    } while (near(i, 9));
-  };
-  for (let i = 0; i < o.nItems; i++) place(i);
-  const s = new Float64Array(2 * NS);
-  const r = new Float64Array(2 * NS);
-  const wall = (a) => {
-    const px = x + 0.5 * Math.cos(th + a);
-    const py = y + 0.5 * Math.sin(th + a);
-    return Math.exp(-Math.max(0, Math.min(px, py, L - px, L - py)) / 0.4);
-  };
-  let taste = 0;
-  let hunger = 1;
-  let gained = 0;
-  let spent = 0;
-  for (let t = Math.round(o.life / o.dt), time = 0; t > 0; t--, time += o.dt) {
-    s.fill(0);
-    sensesFromItems(items, o.nItems, null, [o.cue], x, y, th, time, s, 1);
-    if (x < 1 || x > L - 1 || y < 1 || y > L - 1) {
-      s[2 * PRESSURE] += wall(Math.PI / 4);
-      s[2 * PRESSURE + 1] += wall(-Math.PI / 4);
-    }
-    spent += rec.sense(s, r, o.dt, rng) + sheet.step(o.dt, r, taste, hunger);
-    const [ml, mr] = sheet.output(o.reach).map(Math.tanh);
-    const v = 1.5 * (ml + mr);
-    th += 2.5 * (mr - ml) * o.dt;
-    x = Math.min(L - 0.3, Math.max(0.3, x + v * Math.cos(th) * o.dt));
-    y = Math.min(L - 0.3, Math.max(0.3, y + v * Math.sin(th) * o.dt));
-    spent += o.costMove * (ml * ml + mr * mr) * o.dt;
-    taste *= 1 - o.dt / 0.5;
-    hunger += (1 - hunger) * (o.dt / 10);
-    for (let i = 0; i < o.nItems; i++)
-      if (near(i, 0.49)) {
-        gained++;
-        taste = 1;
-        hunger = Math.max(-1, hunger - 0.7);
-        place(i);
-      }
+const LIFE = { reach: ROWS - 1, arena: 20, dt: 0.05, life: 40, nItems: 10, cue: LIGHT, costMove: 0.01, lesion: null, cut: false };
+
+// One creature and its food. The page steps it live, and experiments run it to
+// the end of a life.
+export class ProcessWorld {
+  constructor(ph, rng, opts = {}) {
+    this.o = { ...LIFE, ...opts };
+    this.rng = rng;
+    this.sheet = new ProcessSheet(ph, this.o);
+    this.rec = new Receptors(ph, { lesion: this.o.lesion });
+    this.x = this.y = this.o.arena / 2;
+    this.th = rng.uniform(0, 2 * Math.PI);
+    this.items = new Float64Array(3 * this.o.nItems);
+    this.s = new Float64Array(2 * NS);
+    this.r = new Float64Array(2 * NS);
+    this.hunger = 1;
+    this.taste = this.gained = this.spent = this.time = 0;
+    for (let i = 0; i < this.o.nItems; i++) this.place(i);
   }
-  return { fitness: gained - spent, gained, spent };
+  near(i, d2) {
+    return (this.items[3 * i] - this.x) ** 2 + (this.items[3 * i + 1] - this.y) ** 2 < d2;
+  }
+  place(i) {
+    do {
+      this.items[3 * i] = this.rng.uniform(0.8, this.o.arena - 0.8);
+      this.items[3 * i + 1] = this.rng.uniform(0.8, this.o.arena - 0.8);
+    } while (this.near(i, 9));
+  }
+  wall(a) {
+    const L = this.o.arena;
+    const px = this.x + 0.5 * Math.cos(this.th + a);
+    const py = this.y + 0.5 * Math.sin(this.th + a);
+    return Math.exp(-Math.max(0, Math.min(px, py, L - px, L - py)) / 0.4);
+  }
+  step() {
+    const { o, s, r } = this;
+    const { dt, arena: L } = o;
+    const { x, y } = this;
+    s.fill(0);
+    sensesFromItems(this.items, o.nItems, null, [o.cue], x, y, this.th, this.time, s, 1);
+    if (x < 1 || x > L - 1 || y < 1 || y > L - 1) {
+      s[2 * PRESSURE] += this.wall(Math.PI / 4);
+      s[2 * PRESSURE + 1] += this.wall(-Math.PI / 4);
+    }
+    this.spent += this.rec.sense(s, r, dt, this.rng) + this.sheet.step(dt, r, this.taste, this.hunger);
+    const [ml, mr] = this.sheet.output(o.reach).map(Math.tanh);
+    const v = 1.5 * (ml + mr);
+    this.th += 2.5 * (mr - ml) * dt;
+    this.x = Math.min(L - 0.3, Math.max(0.3, x + v * Math.cos(this.th) * dt));
+    this.y = Math.min(L - 0.3, Math.max(0.3, y + v * Math.sin(this.th) * dt));
+    this.spent += o.costMove * (ml * ml + mr * mr) * dt;
+    this.taste *= 1 - dt / 0.5;
+    this.hunger += (1 - this.hunger) * (dt / 10);
+    for (let i = 0; i < o.nItems; i++)
+      if (this.near(i, 0.49)) {
+        this.gained++;
+        this.taste = 1;
+        this.hunger = Math.max(-1, this.hunger - 0.7);
+        this.place(i);
+      }
+    this.time += dt;
+  }
+}
+
+export function processLife(ph, rng, opts = {}) {
+  const w = new ProcessWorld(ph, rng, opts);
+  for (let t = Math.round(w.o.life / w.o.dt); t > 0; t--) w.step();
+  return { fitness: w.gained - w.spent, gained: w.gained, spent: w.spent };
 }
