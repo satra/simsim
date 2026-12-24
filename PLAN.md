@@ -20,7 +20,7 @@ Set on December 23, 2026. The order below is the order of work.
 
 | 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28, E29 | E27 and E28 recorded. It can forage, hold a cue, and learn. Neurons pay once signals must travel. E29 repeats the learning at finer time steps |
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Recorded. They keep the useful sensor, and lose the rest slowly or not at all |
-| 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Next. Three meanings to keep at once instead of one |
+| 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Running. Three meanings to keep at once instead of one |
 | 11 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 and E30 |
 
 ### Control before neurons

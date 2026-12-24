@@ -2,6 +2,16 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: trial runs with three meanings
+
+One to two seeds each, not evidence. They set up E30.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Three meanings from the first generation (3 runs, 100 generations) | Mostly failed. One brain with changeable synapses reached 0.12, and the others stayed near zero | Lineages meet one meaning first, then two, then three |
+| Meanings drawn at random in every life | Lucky draws hid the first signs of learning | Each genome lives twice, with opposite meanings |
+| One, then two, then three meanings (4 runs, 140 generations) | Worked in part. Two brains with changeable synapses scored 0.73 and 0.26, a fixed brain 0.16, and a body without neurons 0.12 | Settings for E30 |
+
 ## December 23, 2026: bodies without neurons, moved memories, and chosen sensors
 
 - **Surprise.** A sheet of eight cells with three substances learned what a cue means, in every lineage, and did so earlier in evolution than brains did (E28, E29). At finer time steps half of the first learners failed. With steps that vary during evolution, nine of ten held.
