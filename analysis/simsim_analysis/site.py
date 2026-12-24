@@ -26,7 +26,7 @@ STATES = {
     "built in": ("aside", "=", "Built in", "The model assumes it, so no result speaks for or against it."),
     "not tested": ("none", "–", "Not tested", "The model leaves it out, or no experiment measured it."),
 }
-LAB = ("E02", "E10", "E11", "E13", "E16", "E21", "E22")  # champions that the simulator offers
+LAB = ("E02", "E10", "E11", "E13", "E16", "E21", "E22", "E26")  # champions that the simulator offers
 NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("principles.html", "Principles")]
 
 

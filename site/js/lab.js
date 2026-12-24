@@ -7,6 +7,7 @@ import { MIRROR_SIZE, developMirror, randomMirror } from "../engine/mirror.js";
 import { develop } from "../engine/develop.js";
 import { FAMILIES, eigenvalues, lyapunov, memoryCapacity, randomMatrix } from "../engine/dynamics.js";
 import { SHAPE, SHAPED_SIZE, ShapedWorld, developShaped, randomShaped } from "../engine/shape.js";
+import { SENSED_SIZE, SensedWorld, developSensed, randomSensed } from "../engine/sensors.js";
 import { ecology } from "./ecology.js";
 import { css, drawMatrix, drawPopulation, fit, plot } from "./draw.js";
 
@@ -152,6 +153,8 @@ $("pop-world").addEventListener("pointerdown", (e) => {
   }
 });
 
+// Light, sound, heat, pressure, touch, gravity
+const SENSOR_COLORS = ["--s3", "--s4", "--bad", "--s2", "--s5", "--ink"];
 const STEPS = [0.02, 0.01, 0.005, 0.0025];
 
 // 3D body --------------------------------------------------------------------
@@ -161,12 +164,19 @@ const bodyLab = {
     const v = this.values;
     const off = [...document.querySelectorAll("#b-senses input")].filter((i) => !i.checked).map((i) => +i.value);
     const o = { gravity: v.gravity, friction: v.friction, bumps: v.bumps, drag: v.drag, foodAngle: 1.8, lesion: off };
-    const shaped = this.genome.length === SHAPED_SIZE;
-    this.world = shaped ? new ShapedWorld(developShaped(this.genome), new RNG(seed()), o) : new World3D(this.genome, new RNG(seed()), { ...o, phenotype: growBody(this.genome) });
+    const sensed = this.genome.length === SENSED_SIZE;
+    const shaped = sensed || this.genome.length === SHAPED_SIZE;
+    if (sensed) o.cue = this.cue ?? 0;
+    this.world = sensed ? new SensedWorld(developSensed(this.genome), new RNG(seed()), o) : shaped ? new ShapedWorld(developShaped(this.genome), new RNG(seed()), o) : new World3D(this.genome, new RNG(seed()), { ...o, phenotype: growBody(this.genome) });
     // Muscle commands to plot: swing of every leg first, then lift.
     const motors = this.world.body.feet.map((ft, l) => ft.motor ?? 2 * l);
     this.order = [...motors, ...motors.map((m) => m + 1)];
     $("b-shape").hidden = !shaped;
+    $("b-key").hidden = !sensed;
+    if (sensed) {
+      const have = [...new Set(this.world.ph.sensors.map((q) => q.sense))];
+      $("b-key").innerHTML = have.length ? have.map((k) => `<span><i style="background: var(${SENSOR_COLORS[k]})"></i>${SENSES[k][0].toUpperCase() + SENSES[k].slice(1)} sensor</span>`).join("") : "This body has no sensors.";
+    }
     this.setStep(v.step);
     this.trace = [];
     this.trail = [];
@@ -309,9 +319,23 @@ const bodyLab = {
       const b = this.project(node(ft.f));
       parts.push({ d: (a[2] + b[2]) / 2 - 0.05, leg: [a, b], act: w.act[ft.motor ?? 2 * l], load: w.load[l] });
     });
+    // Sensors, where the genome put them
+    for (const q of w.ph.sensors || [])
+      for (let side = 0; side < 2; side++) {
+        const at = this.project(w.place(q, side));
+        parts.push({ d: at[2] - 0.3, sensor: at, color: SENSOR_COLORS[q.sense] });
+      }
     parts.sort((a, b) => b.d - a.d);
     for (const p of parts) {
-      if (p.face) {
+      if (p.sensor) {
+        c.fillStyle = css(p.color);
+        c.strokeStyle = css("--surface");
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(p.sensor[0], p.sensor[1], Math.max(4, 0.055 * p.sensor[3]), 0, 7);
+        c.fill();
+        c.stroke();
+      } else if (p.face) {
         c.fillStyle = css(p.front ? "--s1" : "--s0");
         c.strokeStyle = css("--surface");
         c.lineWidth = 1.5;
@@ -347,7 +371,12 @@ bodyLab.values = sliders($("b-ctl"), [
 SENSES.forEach((s, k) => {
   const l = document.createElement("label");
   l.innerHTML = `<input type="checkbox" value="${k}" checked>${s[0].toUpperCase() + s.slice(1)}`;
-  l.querySelector("input").addEventListener("change", (e) => (bodyLab.world.rec.g[k] = e.target.checked ? bodyLab.world.ph.gains[k] : 0));
+  l.querySelector("input").addEventListener("change", (e) => {
+    const { rec, ph } = bodyLab.world;
+    const on = [...document.querySelectorAll("#b-senses input")].map((i) => i.checked);
+    if (ph.sensors) rec.list = ph.sensors.filter((q) => on[q.sense]);
+    else rec.g[k] = e.target.checked ? ph.gains[k] : 0;
+  });
   $("b-senses").appendChild(l);
 });
 const who = $("b-who");
@@ -365,11 +394,14 @@ body("E13", 2, "Time-step cheat, E13 seed 2", "mirrored");
 body("E10", 6, "Time-step cheat, E10 seed 6");
 (champions.E22 || []).filter((c) => c.cond === "body and brain").sort((x, y) => y.metrics.progress - x.metrics.progress).slice(0, 5)
   .forEach((c) => options.push([`Evolved body and brain, E22 seed ${c.seed} (gains ${c.metrics.progress.toFixed(1)} m)`, Float64Array.from(c.genome)]));
+(champions.E26 || []).filter((c) => c.cond === "light" || c.cond === "heat").sort((x, y) => y.metrics.progress - x.metrics.progress).slice(0, 6)
+  .forEach((c) => options.push([`Evolved sensors, food gives off ${c.cond}, E26 seed ${c.seed} (gains ${c.metrics.progress.toFixed(1)} m)`, Float64Array.from(c.genome), c]));
+options.push(["Random body, brain, and sensors", "sensed"]);
 options.push(["Random body and brain", "shaped"]);
 options.push(["Random brain, standard body", null]);
 options.forEach(([t], i) => who.add(new Option(t, i)));
 const showGenes = () => {
-  const shaped = bodyLab.genome.length === SHAPED_SIZE;
+  const shaped = bodyLab.genome.length >= SHAPED_SIZE;
   $("b-genes").replaceChildren();
   if (!shaped) return;
   const first = SHAPED_SIZE - SHAPE.length;
@@ -381,7 +413,8 @@ const showGenes = () => {
 };
 const choose = () => {
   const g = options[who.value][1];
-  bodyLab.genome = g === "shaped" ? randomShaped(new RNG(seed())) : g || randomMirror(new RNG(seed()));
+  bodyLab.cue = options[who.value][2]?.cond === "heat" ? 2 : 0;
+  bodyLab.genome = g === "sensed" ? randomSensed(new RNG(seed())) : g === "shaped" ? randomShaped(new RNG(seed())) : g || randomMirror(new RNG(seed()));
   bodyLab.start();
   showGenes();
 };
