@@ -437,6 +437,20 @@ def e30(res, _):
     ]
 
 
+def e31(res, _):
+    rows = res["rows"]
+    kinds = [("growing body, without", "Body that lengthens, no process"), ("growing body, may grow", "Body that lengthens, process may grow"), ("long body, may grow", "Long body, process may grow"), ("long body, long at first", "Long body, long process at first"), ("short body, may grow", "Short body, process may grow")]
+    g = []
+    for i, (c, n) in enumerate(kinds):
+        g += [group(n, col(rows, "items", c), i), group("  process cut", col(rows, "cut", c), 7)]
+    gens = len(rows[0]["lengths"])
+    shown = [kinds[1], kinds[2], kinds[3], kinds[4]]
+    return [
+        strip("Items gathered per life", "items", g, "Tested at a step of 0.0125 s, which evolution never used."),
+        lines("Length of the process over generations", "Generation", "Rows of cells", [line(n, range(gens), [x["lengths"] for x in rows if x["cond"] == c], i + 1) for i, (c, n) in enumerate(shown)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31}

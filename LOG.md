@@ -2,6 +2,16 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: trial runs on the first neurons
+
+One or two seeds each, not evidence. They set up E31.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| A process that can grow by small steps, in a body that is long from the start (2 runs) | Failed. Length stayed at zero. No signal reaches the back, so there is nothing to improve | The body starts short and becomes longer over generations |
+| The same in a body that becomes longer (2 runs) | Worked in 1 of 2. The process kept pace with the body up to its full length. That creature gathered 12.4 items, and 0.3 with the process cut | Hypothesis of E31 |
+| No process, in a body that becomes longer (1 run) | Better than expected, with 5.0 items. Bodies that lengthen slowly keep some use of diffusion | Main comparison of E31 |
+
 ## December 23, 2026: trial runs with three meanings
 
 One to two seeds each, not evidence. They set up E30.
