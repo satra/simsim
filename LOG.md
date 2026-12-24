@@ -2,6 +2,17 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: bodies without neurons, moved memories, and chosen sensors
+
+- **Surprise.** A sheet of eight cells with three substances learned what a cue means, in every lineage, and did so earlier in evolution than brains did (E28, E29). At finer time steps half of the first learners failed. With steps that vary during evolution, nine of ten held.
+- **Worked.** Neurons paid for themselves once a signal had to cross three rows of cells: 11.3 items against 0.9 (E27).
+- **Failed.** Neurons never arose. Lineages that could switch on a whole brain at once did not keep it (E27).
+- **Worked.** Synapses that were moved to another brain took the learned meaning with them after a silence of 8 s (E25). Right after learning, the difference from activity is just short of clear.
+- **Worked.** Bodies steered in 3D by light and, for the first time, by heat, with sensors that their genes chose and placed (E26).
+- **Not settled.** Genes kept the useful sense in 13 of 16 lineages, but also kept the useless one in 8 of 16 (E26).
+- **Flaw found.** Some learners alternate between a guess and a correct choice. A memory score taken on one fixed trial misreads them, so that comparison in E29 should not be used.
+- **Too easy.** One good trial is all there is to learn in the choice task. More cues are needed before it can show what a larger brain adds.
+
 ## December 23, 2026: moving food, shaped bodies, and missing parts
 
 - **Worked.** Creatures migrate with their food when it moves at 0.4 units per second, with no reward for migration (E21).

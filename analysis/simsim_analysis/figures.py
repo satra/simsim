@@ -424,6 +424,19 @@ def e29(res, _):
     ]
 
 
+def e30(res, _):
+    rows = res["rows"]
+    kinds = [("no neurons", "No neurons"), ("fixed brain", "Brain, nothing changes"), ("brain", "Brain with changeable synapses")]
+    g = [group(f"{n}, {load} meaning{'s' if load == 'three' else ''}", col(rows, "intact", f"{load}, {c}"), i) for load in ("one", "three") for i, (c, n) in enumerate(kinds)]
+    h = [group(n, col(rows, "another", f"three, {c}"), i) for i, (c, n) in enumerate(kinds)]
+    gens = len(rows[0]["curve"])
+    return [
+        strip("Score per life", "score", g, "Tested at a step of 0.0125 s, which evolution never used."),
+        strip("Score after a different pair of cues, three meanings", "score", h, "Remembering only the last result earns nothing here."),
+        lines("Best fitness with three meanings", "Generation", "Score less energy cost", [line(n, range(gens), [x["curve"] for x in rows if x["cond"] == f"three, {c}"], i) for i, (c, n) in enumerate(kinds)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30}
