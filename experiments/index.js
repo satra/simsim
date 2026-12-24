@@ -22,6 +22,7 @@ import e21 from "./e21-seasons.js";
 import e22 from "./e22-shape.js";
 import e23 from "./e23-parts-learning.js";
 import e24 from "./e24-parts-foraging.js";
+import e25 from "./e25-transplants.js";
 
-export const EXPERIMENTS = [e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19, e20, e21, e22, e23, e24];
+export const EXPERIMENTS = [e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19, e20, e21, e22, e23, e24, e25];
 export const byId = Object.fromEntries(EXPERIMENTS.map((e) => [e.id, e]));

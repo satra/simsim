@@ -22,5 +22,6 @@
  "E21": {"world": ["Ecology"], "growth": ["Mirrored"]},
  "E22": {"world": ["3D"], "growth": ["Mirrored", "Shaped body"]},
  "E23": {"world": ["Choice"], "growth": ["Mirrored"]},
- "E24": {"world": ["Flat"], "growth": ["Mirrored"]}
+ "E24": {"world": ["Flat"], "growth": ["Mirrored"]},
+ "E25": {"world": ["Choice"], "growth": ["Mirrored"]}
 }

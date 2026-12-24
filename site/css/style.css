@@ -44,7 +44,7 @@ button:hover { border-color: var(--muted); }
 .stats { display: flex; flex-wrap: wrap; gap: 14px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; display: flex; gap: 16px; align-items: center; }
 button.stat { font: inherit; color: inherit; text-align: left; } button.stat[aria-pressed=true] { border-color: var(--s0); box-shadow: 0 0 0 1px var(--s0); background: var(--wash); }
-.menus { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-top: 14px; } .menus label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); min-width: 0; }
+.menus { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-top: 14px; } .menus label { display: grid; gap: 4px; max-width: 300px; font-size: 14px; color: var(--muted); min-width: 0; }
 .menus select { font: inherit; font-size: 15px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: min(100%, 300px); min-width: 130px; }
 .stat strong { font-size: 28px; line-height: 1; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
@@ -95,6 +95,6 @@ details { margin-top: 12px; } summary { cursor: pointer; color: var(--muted); fo
 .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; } .minis p { margin: 0 0 4px; font-size: 14px; color: var(--muted); }
 [hidden] { display: none !important; }
 @media (max-width: 860px) {
-  .menus label { flex: 1 1 140px; } .menus select { width: 100%; max-width: none; } .stats { gap: 8px; } .stat { padding: 9px 12px; gap: 10px; } .stat strong { font-size: 22px; }
+  .menus label { flex: 1 1 140px; max-width: none; } .menus select { width: 100%; max-width: none; } .stats { gap: 8px; } .stat { padding: 9px 12px; gap: 10px; } .stat strong { font-size: 22px; }
   main { padding: 20px 16px 48px; } .hero, .lab { grid-template-columns: minmax(0, 1fr); gap: 20px; } .design { grid-template-columns: 1fr; gap: 0; } .design dd { margin-bottom: 12px; } .minis { grid-template-columns: 1fr; }
 }

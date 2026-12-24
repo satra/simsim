@@ -11,12 +11,15 @@ Set on December 23, 2026. The order below is the order of work.
 | Order | Question | Experiments | State |
 | --- | --- | --- | --- |
 | 1 | Which of the 60 principles hold in these models? | All. The [Principles](docs/principles.md) page lists the state of each one | Updated after every experiment |
-| 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18 | Running |
-| 3 | How fast must the world change before learning pays? | E19 | Running |
-| 4 | Can such networks learn with much less energy than transformers? | E20 | Running |
+| 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18, E25 | E17 and E18 recorded. Holding a cue is there from the start, and learning takes about 40 generations |
+| 3 | How fast must the world change before learning pays? | E19 | Recorded. Between every 3 generations and once per life |
+| 4 | Can such networks learn with much less energy than transformers? | E20 | Recorded. Not on this task. Brains took five times more operations and scored lower |
 | 5 | What do creatures do when food moves and runs out, and when two species compete for it? | E21 | Running |
 | 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Running |
 | 7 | Which parts of the brain can be removed without loss? | E23, E24 | Running. They turn principles that were built in into tested ones |
+
+| 8 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Next |
+| 9 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 |
 
 ### Memory
 
@@ -81,7 +84,14 @@ The first 3D body had five shape genes: length, width, leg length, stiffness, an
 | Stance, and swing against lift | Stability to the side, and clearance of the foot |
 | Eye angle | A wide angle tells left from right, and a narrow one looks ahead |
 
-The body and the brain are inherited together, but the shape genes do not pass through the regulatory network yet. Linking them, so that one gene can change a leg and the cells that move it, is a later step.
+**Next step, sensors.** So far every body gets the same six pairs of sensors, and genes set only how sensitive they are and how far apart the eyes look. E26 will let genes decide which sensors are built, how many pairs of each, where they sit, and which way they face.
+
+- **Physics.** The place of a sensor changes what reaches it. An eye sees in the direction it faces, an ear or a heat receptor responds to its own distance from the source, and a load or touch receptor responds to the feet near it.
+- **Wiring.** A sensory cell grows at the place of its sensor, so the cost of distance applies to its connections.
+- **Energy.** Each sensor has a price for existing and a price for its sensitivity. Each pair of legs and each unit of body mass has upkeep too, so a complex body costs more even at rest.
+- **Test.** Two worlds in which food gives off only light or only sound. Useless senses should be lost and useful ones kept, each in its own world.
+
+The body and the brain are inherited together, but the shape genes do not pass through the regulatory network yet. Linking them, so that one gene can change a leg and the cells that move it, is a later step. It waits until E26 shows what separate genes can do, because changing both at once would hide the cause.
 
 ## Model
 
@@ -188,7 +198,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 | Gradient climbing with few neurons (S8) | E02, E11 | Failed with plain growth. Mirrored growth is under test |
 | Grown against listed wiring (G1, G3) | E02 | Listed wiring was better at 33 cells. Larger brains not tested |
 | Useless sense lost over generations (S7) | E05, E12 | Sensitivities are recorded, not yet analyzed for loss |
-| Learning when the world varies (R3) | E04, E14, E19 | Six rates of change are under test |
+| Learning when the world varies (R3) | E04, E14, E19 | Passed for rate of change: learning evolved in part of the range. Reliability of cues not tested |
 | Activity under scarcity (P3), connection cost and modularity (R4), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
 | Overproduction and pruning (V3), clearance (Q2) | E23, E24 | Under test, by removing pruning and waste |
 

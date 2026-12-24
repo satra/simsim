@@ -2,6 +2,16 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: memory, rates of change, and energy
+
+Four experiments on the new questions were recorded.
+
+- **Worked.** Learning evolved in 68 of the 76 lineages that could gain from it across E17, E18, and E19, and it evolved with no lasting store at all in eight of ten.
+- **Worked.** The rate of change decides who adapts. Genes followed change every 3 generations, and learning took over when change came in each life (E19).
+- **Surprise.** Holding a cue for 4 s took no evolution. Some random brains can do it (E18).
+- **Failed.** Evolved brains used about five times more operations per life than a small transformer and scored lower (E20). Most of the cost is updating cells on every time step, whether or not anything happens.
+- **Not settled.** Whether synapses matter more than activity when every store is available (E17). E25 asks again with transplants, which is a cleaner test than erasure.
+
 ## December 23, 2026: new goals
 
 Two questions now direct the work: which principles hold, and whether networks like these can learn with much less energy than current transformers. Others follow from them: when memory starts in evolution and what stores it, what changes when the world itself changes at different rates, which types of behavior appear, and what genes gain by shaping the body along with the brain. The plan was revised for these goals.
