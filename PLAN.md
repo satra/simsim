@@ -18,7 +18,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Recorded. No clear gain in 80 generations, but body and brain come to depend on each other |
 | 7 | Which parts of the brain can be removed without loss? | E23, E24 | Recorded. No part was needed for these tasks, so harder tasks have to come before finer detail |
 
-| 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28, E29 | E27 and E28 recorded. It can forage, hold a cue, and learn. Neurons pay once signals must travel. E29 repeats the learning at finer time steps |
+| 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28, E29 | Recorded. It can forage, hold a cue, and learn, also at finer time steps. Neurons pay once signals must travel |
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Recorded. They keep the useful sensor, and lose the rest slowly or not at all |
 | 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Running. Three meanings to keep at once instead of one |
 | 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Running. Cells may grow a process by small steps while the body becomes longer |
