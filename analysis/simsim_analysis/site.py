@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -41,6 +42,24 @@ def md(text: str) -> str:
     for src, dst in {"PLAN.md": "plan.html", "LOG.md": "log.html", "docs/principles.md": "principles.html"}.items():
         out = out.replace(f'href="{src}"', f'href="{dst}"')
     return out
+
+
+def stamp() -> None:
+    """Put a mark of the content on every script, style, and data address.
+
+    Browsers keep files for some minutes. Without the mark, a returning visitor
+    could get a new page with an old script.
+    """
+    files = sorted(f for d in ("js", "css", "engine", "data") for f in (OUT / d).rglob("*") if f.is_file())
+    v = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:10]
+    for f in [*files, *OUT.glob("*.html")]:
+        if f.suffix not in (".js", ".html"):
+            continue
+        text = f.read_text(encoding="utf-8")
+        text = re.sub(r'((?:from|import) "\.{1,2}/[\w./-]+\.js|fetch\("data/[\w-]+\.json)(?=")', rf"\1?v={v}", text)
+        if f.suffix == ".html":
+            text = re.sub(r'((?:src="js|href="css)/[\w-]+\.(?:js|css))(?=")', rf"\1?v={v}", text)
+        f.write_text(text, encoding="utf-8")
 
 
 def page(name: str, title: str, body: str, script: str = "") -> None:
@@ -229,6 +248,7 @@ def build() -> dict:
     table = evidence({r["id"]: standing(r, analyses[r["id"]]) for r in results})
     page("principles.html", "Principles", f"{table}<article class='doc'><h2>Reference</h2>{principles.replace('<h1', '<h3', 1).replace('</h1>', '</h3>', 1)}</article>", '<script type="module" src="js/filter.js"></script>')
     page("lab.html", "Simulator", (ROOT / "site" / "lab.html").read_text(encoding="utf-8"), '<script type="module" src="js/lab.js"></script>')
+    stamp()
     return summary
 
 
