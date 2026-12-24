@@ -2,6 +2,14 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: the first neurons
+
+- **Worked.** Cells with a long process evolved in six of ten lineages, step by step, as their bodies became longer (E31). They gathered 9 to 22 items per life, and almost nothing when the process was cut.
+- **Failed, as a control should.** In bodies that were long from the start, no lineage of ten grew one (E31). The same cells were just as useful there when given at the start. The history of the body decides whether they can evolve.
+- **Worked.** Changeable synapses finally had something to do. With three meanings to learn, brains that had them scored 0.38, and fixed brains 0.07 (E30).
+- **Close call.** Brains beat bodies without neurons on three meanings by 0.13, with an interval that starts at zero (E30).
+- **Not reached.** No lineage kept all three meanings. The best kept about two (E30).
+
 ## December 23, 2026: trial runs on the first neurons
 
 One or two seeds each, not evidence. They set up E31.

@@ -20,8 +20,8 @@ Set on December 23, 2026. The order below is the order of work.
 
 | 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28, E29 | Recorded. It can forage, hold a cue, and learn, also at finer time steps. Neurons pay once signals must travel |
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Recorded. They keep the useful sensor, and lose the rest slowly or not at all |
-| 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Running. Three meanings to keep at once instead of one |
-| 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Running. Cells may grow a process by small steps while the body becomes longer |
+| 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Recorded. Changeable synapses pay with three meanings to learn. Without them, brains learned almost nothing. No lineage kept all three |
+| 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Recorded. A cell that grows longer, in a body that becomes longer. Six of ten lineages got there, and none did in bodies that were long from the start |
 | 12 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 and E30 |
 
 ### Control before neurons
@@ -33,7 +33,7 @@ The body is a sheet of eight cells, two across and four from front to back. Each
 - **What varies.** The distance between receptors and effectors: beside each other, one row apart, or three rows apart. Diffusion over a longer distance is slower and weaker, which stands in for a larger body.
 - **Neurons as an addition.** Lineages start without neurons. One gene builds them and sets how strongly they act, and they pay the usual price of a brain. A group that has neurons from the start shows what they are worth where evolution does not find them.
 - **Questions for the results.** Where neurons pay, whether they take over or add to the older control, and whether bodies without them can hold a cue or learn what it means.
-- **Gradual origin (E31).** In E27 one gene built a whole brain, and no lineage kept it. In E31 the front cells can grow a process, one signal that acts on cells farther back. Length is a single gene that starts at zero and costs energy for every row. The body also becomes longer over generations, so that a slightly longer process helps at every point on the way.
+- **Gradual origin (E31).** In E27 one gene built a whole brain, and no lineage kept it. In E31 the front cells can grow a process, one signal that acts on cells farther back. Length is a single gene that starts at zero and costs energy for every row. The body also becomes longer over generations, so that a slightly longer process helps at every point on the way. Six of ten lineages evolved one. Next, such cells need synapses that can change, and more than one signal, to become a network.
 - **Left out.** Growth, metabolism beyond one energy store, contact between cells through springs, and slow gene state. These follow if the simple sheet falls short.
 
 ### Memory

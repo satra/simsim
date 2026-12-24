@@ -16,7 +16,7 @@
  "C2": {"state": "agrees", "by": ["E01", "E18"], "text": "Memory of past input was largest between silence and irregular activity in all six kinds of matrix. Some random brains could hold a cue for 4 s before any selection."},
  "C3": {"state": "not tested", "text": "Lineages reach similar scores with different numbers of synapses, but their parameters were not compared."},
  "C4": {"state": "not tested", "text": "No run compared the same wiring under different cell properties."},
- "L1": {"state": "agrees", "by": ["E25", "E18", "E04", "E14", "E17", "E28", "E29"], "text": "Where synapses could change, they carried most of what was learned, and it moved with them to another brain. Learning without synaptic change also evolved, with and without neurons."},
+ "L1": {"state": "agrees", "by": ["E30", "E25", "E18", "E04", "E14", "E17", "E28", "E29"], "text": "With three meanings to learn, brains with changeable synapses did best and fixed brains learned almost nothing. With one meaning, learning also evolved without synaptic change, with and without neurons."},
  "L2": {"state": "partial", "by": ["E04", "E14", "E23"], "text": "Learning failed when taste was scrambled, so the signal matters. A separate gate did not: lineages in which learning is always on scored the same."},
  "L3": {"state": "not needed", "by": ["E23"], "text": "Without the drift back to inherited values, learning evolved as well. Weights were still limited in size."},
  "L4": {"state": "not tested", "text": "No task so far needs credit to pass through several layers."},
@@ -53,11 +53,11 @@
  "S6": {"state": "partial", "by": ["E12"], "text": "Gravity was the easiest sense to take up after light."},
  "S7": {"state": "partial", "by": ["E26"], "text": "Bodies that paid for sensors carried fewer. Useless sensors were still kept by half of the lineages after 80 generations."},
  "S8": {"state": "agrees", "by": ["E11", "E24", "E21", "E02"], "text": "Small brains climbed gradients in all ten lineages with mirrored growth, also without interneurons and without a stated goal. With plain growth most lineages did not."},
- "R1": {"state": "partial", "by": ["E27"], "text": "Neurons paid for themselves once receptors and effectors were apart. Adding a whole brain at once was never kept, so their origin is not explained."},
+ "R1": {"state": "agrees", "by": ["E31", "E27"], "text": "Cells that could already sense and secrete grew long processes when bodies became longer by small steps. A whole brain at once, or a body long from the start, never led there."},
  "R2": {"state": "agrees", "by": ["E07", "E21"], "text": "Behavior improved in populations with no stated goal, and did not in a shadow with random births and deaths. Food tracking rose to about 60% of the time."},
  "R3": {"state": "agrees", "by": ["E19", "E04", "E14", "E28", "E29"], "text": "Learning evolved when meanings changed in each life or within it. With slower change genes followed instead, and with change on every trial nothing was learned."},
  "R4": {"state": "not tested", "text": "Modularity was not measured."},
  "R5": {"state": "partial", "by": ["E07", "E06"], "text": "Random births and deaths alone gave no improvement. The effect of population size on selection was not measured."},
  "R6": {"state": "partial", "by": ["E21"], "text": "Populations moved with their food as a group. Creatures sense each other only at close range, and no signaling evolved or was measured."},
- "R7": {"state": "agrees", "by": ["E27", "E28", "E29"], "text": "Bodies without neurons steered to food by light, held a cue for seconds, and learned what a cue means. Control over a distance failed without neurons."}
+ "R7": {"state": "agrees", "by": ["E27", "E28", "E29", "E30"], "text": "Bodies without neurons steered to food by light, held a cue for seconds, and learned what a cue means. Control over a distance failed without neurons."}
 }
