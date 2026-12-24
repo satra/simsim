@@ -1,8 +1,8 @@
 # Principles of nervous systems for simsim
 
-Version 1.0, reviewed December 23, 2026.
+Version 1.1, reviewed December 23, 2026. This version adds R7 and revises R1.
 
-This document is the reference that simsim draws on. It lists 60 principles of nervous systems, bodies, development, and evolution, each with a confidence rating, sources, and modeling choices ordered from simple to detailed. Quantities, limits, and disputes are given where they affect a model. Every entry is the current state of knowledge and may change. Principle IDs are stable, so code, experiments, and issues can cite them.
+This document is the reference that simsim draws on. It lists 61 principles of nervous systems, bodies, development, and evolution, each with a confidence rating, sources, and modeling choices ordered from simple to detailed. Quantities, limits, and disputes are given where they affect a model. Every entry is the current state of knowledge and may change. Principle IDs are stable, so code, experiments, and issues can cite them.
 
 ## How to read an entry
 
@@ -32,7 +32,7 @@ This document is the reference that simsim draws on. It lists 60 principles of n
 | Criticality (C2) | Power laws appear in brains, and also in models that are not critical | Measure distance from instability. Do not select for power laws. |
 | Function from wiring (C4) | Anatomy predicts measured signaling poorly in *C. elegans* | Do not expect a connectome-like W to produce behavior without tuned dynamics |
 | Genome to wiring (G1, G3) | The need for compression is clear. The actual rules are known for few circuits. | Compare several decoders |
-| Origin of nervous systems (R1) | One or more independent origins are both argued | Allow synapse-only, gap-only, and mixed starting points |
+| Origin of nervous systems (R1) | One or more independent origins are both argued. The first networks may have been synaptic or chemical. | Allow neuron-free, synapse-only, gap-only, and mixed starting points |
 
 ## Formulation
 
@@ -777,15 +777,16 @@ The request did not list chemical sensing. It is included because a gradient aro
 
 ## Evolution and populations
 
-### R1. Nervous systems arose from simple excitable cells
+### R1. Nervous systems arose from cells that could already sense, secrete, and contract
 
-- **Evidence.** One hypothesis holds that coupling of membrane depolarization to contraction and secretion began as a response to membrane damage in single cells. Division of labor then gave sensory cells, neurons, and muscle ([Brunet and Arendt 2016](https://doi.org/10.1098/rstb.2015.0043)).
-- **Confidence.** Disputed for the number of origins and the first architecture.
-- **Disputes.** Genome data from comb jellies were used to argue for a separate origin of their neural systems ([Moroz et al. 2014](https://doi.org/10.1038/nature13400)). Part of a comb jelly nerve net is a continuous syncytium rather than separate cells joined by synapses ([Burkhardt et al. 2023](https://doi.org/10.1126/science.ade5645)).
+- **Evidence.** One hypothesis holds that coupling of membrane depolarization to contraction and secretion began as a response to membrane damage in single cells. Division of labor then gave sensory cells, neurons, and muscle ([Brunet and Arendt 2016](https://doi.org/10.1098/rstb.2015.0043)). Another holds that networks of peptide-secreting cells came first and synapses came later ([Jékely 2021](https://doi.org/10.1098/rstb.2019.0761)). Placozoans have no neurons, but they have 14 types of peptide-secreting cells that express parts of the presynaptic machinery. These cells derive from progenitors with gene expression typical of neuron formation ([Najle et al. 2023](https://doi.org/10.1016/j.cell.2023.08.027)).
+- **Confidence.** Supported for the reuse of older machinery (R7). Disputed for the number of origins and the first architecture.
+- **Disputes.** Genome data from comb jellies were used to argue for a separate origin of their neural systems ([Moroz et al. 2014](https://doi.org/10.1038/nature13400)). Part of a comb jelly nerve net is a continuous syncytium rather than separate cells joined by synapses ([Burkhardt et al. 2023](https://doi.org/10.1126/science.ade5645)). Gene order on chromosomes places comb jellies as the sister group of all other animals ([Schultz et al. 2023](https://doi.org/10.1038/s41586-023-05936-6)). Neurons would then have arisen more than once, or been lost in sponges and placozoans. Filtered sequence data gave mixed results, with a shift toward sponges as the sister group ([McCarthy et al. 2023](https://doi.org/10.1093/molbev/msac276)). A 2025 analysis that favored sponges was retracted in 2026 and is not used here ([Thorp 2026](https://doi.org/10.1126/science.aef5589)).
 - **Models.**
-    1. Begin with sensors wired directly to muscles.
-    2. Add interneurons by duplication.
-    3. Compare lineages that begin with only W, only G, or both.
+    1. Begin with a controller from R7 and no W.
+    2. Wire sensors directly to muscles.
+    3. Add interneurons by duplication.
+    4. Compare lineages that begin with only W, only G, or only a shared chemical signal.
 
 ### R2. Selection acts through energy, survival, and reproduction
 
@@ -843,6 +844,39 @@ Statistical physics describes how local interactions and noise give rise to orde
     4. Imitation or shared learning.
 - **For simsim.** Useful order parameters are alignment of movement, clustering in space, inequality of energy, and correlation of choices. Record them from the first multi-agent world.
 
+### R7. Control and memory existed before neurons
+
+Single cells, plants, and animals without neurons sense, move, coordinate, and retain recent events. Genes supply the channels, receptors, secreted signals, and regulatory networks. Neurons were added to bodies that already had working control.
+
+| Capacity | Organism | Mechanism | Scale | Source |
+| --- | --- | --- | --- | --- |
+| Compare the present with the recent past | *E. coli* | Receptor methylation | About 4 s of history | [Segall et al. 1986](https://doi.org/10.1073/pnas.83.23.8987) |
+| Escape an obstacle | *Paramecium* | Calcium action potential reverses the cilia | One cell, swimming at about 1 mm/s | [Brette 2021](https://doi.org/10.1523/ENEURO.0018-21.2021) |
+| Contract as a group | Choanoflagellate colonies | Light receptor with cGMP in one species, voltage-gated calcium channels in another | Whole colony | [Brunet et al. 2019](https://doi.org/10.1126/science.aay2346); [Colgren and Burkhardt 2025](https://doi.org/10.1126/sciadv.adr7434) |
+| Stop the water current | Glass sponge | All-or-none electrical impulse through fused tissue | 0.27 cm/s, refractory for 29 s | [Leys et al. 1999](https://doi.org/10.1242/jeb.202.9.1139) |
+| Pause to feed | *Trichoplax* | Secreted peptides, probably amplified by further release | Whole animal, from about 4% of ventral cells | [Senatore et al. 2017](https://doi.org/10.1242/jeb.162396) |
+| Coordinate metabolism | *B. subtilis* biofilm | Potassium channels relay a wave of depolarization | Amplitude does not fall with distance | [Prindle et al. 2015](https://doi.org/10.1038/nature15709) |
+| Count two touches | Venus flytrap | Calcium adds up toward a threshold | About 30 s | [Suda et al. 2020](https://doi.org/10.1038/s41477-020-00773-1) |
+| Ignore a repeated touch | *Stentor* | Receptor changes and calcium signaling (proposed) | Recovery within 15 min in one study, and 2 to 6 h in earlier work | [Rajan et al. 2023](https://doi.org/10.1016/j.cub.2022.11.010); [Rajan et al. 2026](https://doi.org/10.1016/j.cub.2026.03.080) |
+| Hold an imposed pattern | *B. subtilis* biofilm | Membrane potential, set by potassium channels | Hours | [Yang et al. 2020](https://doi.org/10.1016/j.cels.2020.04.002) |
+| Record where food was | *Physarum* | Diameter of the body's tubes | Whole body | [Kramar and Alim 2021](https://doi.org/10.1073/pnas.2007815118) |
+| Keep daily time | Cyanobacteria | Three proteins and ATP, without transcription | About a day, stable across temperature | [Nakajima et al. 2005](https://doi.org/10.1126/science.1108451) |
+| Prepare for the next condition | *E. coli* and yeast | Order of events built into gene regulation | Set by evolution, not within a life | [Mitchell et al. 2009](https://doi.org/10.1038/nature08112) |
+
+- **Where memory is held.** In these cases, memory lies in receptor chemistry, ion levels, membrane potential, body structure, or gene regulation. None requires a stored synaptic weight. Human neuroblastoma and kidney cell lines also respond more to spaced than to massed chemical pulses, as animals do in training ([Kukushkin et al. 2024](https://doi.org/10.1038/s41467-024-53922-x)).
+- **What neurons reused.** A relative of animal sodium channels exists in a single-celled choanoflagellate ([Liebeskind et al. 2011](https://doi.org/10.1073/pnas.1106363108)). So do a protein complex used in vesicle release ([Burkhardt et al. 2011](https://doi.org/10.1073/pnas.1106189108)) and precursors of two neuropeptides ([Yañez-Guerra et al. 2022](https://doi.org/10.1093/molbev/msac051)). A sponge genome has relatives of nearly all postsynaptic proteins, but no ionotropic glutamate receptors ([Sakarya et al. 2007](https://doi.org/10.1371/journal.pone.0000506)). Sponges also have secretory cells that contact feeding cells and use modules later found in synapses ([Musser et al. 2021](https://doi.org/10.1126/science.abj2949)).
+- **Limits.** *Trichoplax* crawls at about 5 µm/s. Across animals of 0.2 to 2 mm, larger ones moved in a less ordered way ([Davidescu et al. 2023](https://doi.org/10.1073/pnas.2206163120)). Diffusion also restricts chemical coordination to small bodies ([Jékely 2021](https://doi.org/10.1098/rstb.2019.0761)). Both limits are proposed reasons for long cell projections and nervous systems.
+- **Confidence.** Established for sensing, movement, and coordination without neurons, and for the age of many synaptic proteins. Supported for habituation in *Stentor* and *Physarum* ([Boisseau et al. 2016](https://doi.org/10.1098/rspb.2016.0446)). Disputed for associative learning in single cells.
+- **Disputes.** Early reports of conditioning in *Paramecium* have been defended ([Gershman et al. 2021](https://doi.org/10.7554/eLife.61907)). A later review argues that food may have strengthened feeding behavior in general rather than an association with a cue ([Brette 2021](https://doi.org/10.1523/ENEURO.0018-21.2021)). In *Stentor*, blocking protein synthesis sped up habituation and prolonged retention, contrary to its effect in animals ([Rajan et al. 2026](https://doi.org/10.1016/j.cub.2026.03.080)). Living sponges and placozoans are not ancestors, and they may have lost features.
+- **Models.**
+    1. Reflex: a = S u, with S set by the genome and each sensor driving a nearby effector. No W. In a model of *Trichoplax*, many such cells joined mechanically move toward food without chemical signals between cells ([Smith et al. 2019](https://doi.org/10.1073/pnas.1815655116)).
+    2. Adaptation: y = f(u - m), dm/dt = k (y - y_0). Exact adaptation that tolerates parameter changes needs integral feedback of this kind ([Yi et al. 2000](https://doi.org/10.1073/pnas.97.9.4649)).
+    3. Local memory: a counter that rises with each event and leaks, or a receptor number that falls with use.
+    4. Shared chemical signal over the body: ds/dt = D_s laplacian(s) - s/tau_s + release(y), with optional release triggered by s.
+    5. Local coupling: effectors joined to neighbors by springs ([Davidescu et al. 2023](https://doi.org/10.1073/pnas.2206163120)), or by G with a threshold and a refractory period.
+    6. Slow gene state: expression that changes with conditions and biases levels 1 to 5.
+- **For simsim.** Give each body a controller from levels 1 to 3 before it has neurons, at the same energy prices. Let neurons evolve against that baseline while body size and required response speed vary. The hypothesis is that neurons repay their cost only above some size or speed. For memory, test whether behavior that depends on the past appears before any W exists.
+
 ## Stand-ins for glia and other support cells
 
 Glia are not model elements in simsim. Several functions depend on them, and each can be represented by a simple term.
@@ -860,6 +894,7 @@ Glia are not model elements in simsim. Several functions depend on them, and eac
 
 | Stage | Entries | Question |
 | --- | --- | --- |
+| 0. React | R7, S1, S8 | What can a body do before it has neurons? |
 | 1. Survive | N1, N4, Y1, P1, P2, S1, S8, R2, R5 | Can random W evolve into agents that find food? |
 | 2. Encode | G1, G2, G3, C1, D3, R4 | Which genome-to-matrix rule evolves best per parameter? |
 | 3. Couple | Y3, C2, C3 | What do gap junctions and dynamical regime contribute? |
@@ -886,6 +921,7 @@ Each test names a result that would be evidence against the principle or its imp
 | Overproduction and pruning (V3) | Favored with short genomes or variable worlds | Never repays its cost |
 | Rest with free clearance values (Q2) | No prediction | None, so report either result |
 | Gap junctions alone (Y3, R1) | Coordinates movement but limits separate responses | Equals or exceeds chemical synapses |
+| Neuron-free controller across body sizes (R7) | Neurons repay their cost only above some size or speed | Neurons win at every size, or at none |
 | Branched neuron against point neurons at equal cost (D2) | Better on tasks that combine inputs | No difference |
 
 ## Methods and limits of this review
@@ -898,7 +934,7 @@ Each test names a result that would be evidence against the principle or its imp
 
 ## References
 
-The last words of each entry give the depth of reading: abstract, full-text passages, or web page.
+The last words of each entry give the depth of reading: abstract, full-text passages, web page, or PubMed notice.
 
 - Abbott LF, Regehr WG. Synaptic computation. Nature 2004;431:796-803. [Link](https://doi.org/10.1038/nature03010). Read: abstract.
 - Abraira VE, Ginty DD. The sensory neurons of touch. Neuron 2013;79:618-39. [Link](https://doi.org/10.1016/j.neuron.2013.07.051). Read: abstract.
@@ -915,10 +951,14 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Beniaguev D, Segev I, London M. Single cortical neurons as deep artificial neural networks. Neuron 2021;109:2727-2739. [Link](https://doi.org/10.1016/j.neuron.2021.07.002). Read: abstract.
 - Bi GQ, Poo MM. Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. J Neurosci 1998;18:10464-72. [Link](https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998). Read: abstract.
 - Bittner KC, Milstein AD, Grienberger C, Romani S, Magee JC. Behavioral time scale synaptic plasticity underlies CA1 place fields. Science 2017;357:1033-6. [Link](https://doi.org/10.1126/science.aan3846). Read: abstract.
+- Boisseau RP, Vogel D, Dussutour A. Habituation in non-neural organisms: evidence from slime moulds. Proc R Soc B 2016;283:20160446. [Link](https://doi.org/10.1098/rspb.2016.0446). Read: abstract.
 - Boldrini M et al. Human hippocampal neurogenesis persists throughout aging. Cell Stem Cell 2018;22:589-599. [Link](https://doi.org/10.1016/j.stem.2018.03.015). Read: abstract.
 - Borst JGG. The low synaptic release probability in vivo. Trends Neurosci 2010;33:259-66. [Link](https://doi.org/10.1016/j.tins.2010.03.003). Read: abstract.
+- Brette R. Integrative neuroscience of Paramecium, a "swimming neuron". eNeuro 2021;8:ENEURO.0018-21.2021. [Link](https://doi.org/10.1523/ENEURO.0018-21.2021). Read: full-text passages.
+- Brunet T et al. Light-regulated collective contractility in a multicellular choanoflagellate. Science 2019;366:326-34. [Link](https://doi.org/10.1126/science.aay2346). Read: abstract.
 - Brunet T, Arendt D. From damage response to action potentials: early evolution of neural and contractile modules in stem eukaryotes. Philos Trans R Soc Lond B 2016;371:20150043. [Link](https://doi.org/10.1098/rstb.2015.0043). Read: abstract.
 - Bullmore E, Sporns O. The economy of brain network organization. Nat Rev Neurosci 2012;13:336-49. [Link](https://doi.org/10.1038/nrn3214). Read: abstract.
+- Burkhardt P et al. Primordial neurosecretory apparatus identified in the choanoflagellate Monosiga brevicollis. Proc Natl Acad Sci USA 2011;108:15264-9. [Link](https://doi.org/10.1073/pnas.1106189108). Read: abstract.
 - Burkhardt P et al. Syncytial nerve net in a ctenophore adds insights on the evolution of nervous systems. Science 2023;380:293-7. [Link](https://doi.org/10.1126/science.ade5645). Read: abstract.
 - Buss RR, Sun W, Oppenheim RW. Adaptive roles of programmed cell death during nervous system development. Annu Rev Neurosci 2006;29:1-35. [Link](https://doi.org/10.1146/annurev.neuro.29.051605.112800). Read: abstract.
 - Buzsáki G, Mizuseki K. The log-dynamic brain: how skewed distributions affect network operations. Nat Rev Neurosci 2014;15:264-78. [Link](https://doi.org/10.1038/nrn3687). Read: abstract.
@@ -929,11 +969,13 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Chklovskii DB, Schikorski T, Stevens CF. Wiring optimization in cortical circuits. Neuron 2002;34:341-7. [Link](https://doi.org/10.1016/s0896-6273(02)00679-7). Read: abstract.
 - Cho G et al. Measuring solute clearance across brain states: methods and the sleep-brain-drain debate. J Cereb Blood Flow Metab 2026. [Link](https://doi.org/10.1177/0271678X261498576). Read: abstract.
 - Clune J, Mouret JB, Lipson H. The evolutionary origins of modularity. Proc Biol Sci 2013;280:20122863. [Link](https://doi.org/10.1098/rspb.2012.2863). Read: abstract.
+- Colgren J, Burkhardt P. Electrical signaling and coordinated behavior in the closest relative of animals. Sci Adv 2025;11:eadr7434. [Link](https://doi.org/10.1126/sciadv.adr7434). Read: full-text passages.
 - Connors BW, Long MA. Electrical synapses in the mammalian brain. Annu Rev Neurosci 2004;27:393-418. [Link](https://doi.org/10.1146/annurev.neuro.26.041002.131128). Read: abstract.
 - Cook SJ et al. Whole-animal connectomes of both Caenorhabditis elegans sexes. Nature 2019;571:63-71. [Link](https://doi.org/10.1038/s41586-019-1352-7). Read: full-text passages.
 - Coste B et al. Piezo1 and Piezo2 are essential components of distinct mechanically activated cation channels. Science 2010;330:55-60. [Link](https://doi.org/10.1126/science.1193270). Read: abstract.
 - Cuntz H, Forstner F, Borst A, Häusser M. One rule to grow them all: a general theory of neuronal branching and its practical application. PLoS Comput Biol 2010;6:e1000877. [Link](https://doi.org/10.1371/journal.pcbi.1000877). Read: abstract.
 - Danbolt NC. Glutamate uptake. Prog Neurobiol 2001;65:1-105. [Link](https://doi.org/10.1016/s0301-0082(00)00067-8). Read: abstract.
+- Davidescu MR, Romanczuk P, Gregor T, Couzin ID. Growth produces coordination trade-offs in Trichoplax adhaerens, an animal lacking a central nervous system. Proc Natl Acad Sci USA 2023;120:e2206163120. [Link](https://doi.org/10.1073/pnas.2206163120). Read: full-text passages.
 - Dickinson MH et al. How animals move: an integrative view. Science 2000;288:100-6. [Link](https://doi.org/10.1126/science.288.5463.100). Read: abstract.
 - Dienel GA. Brain glucose metabolism: integration of energetics with function. Physiol Rev 2019;99:949-1045. [Link](https://doi.org/10.1152/physrev.00062.2017). Read: abstract.
 - Dorkenwald S et al. Neuronal wiring diagram of an adult brain. Nature 2024;634:124-38. [Link](https://doi.org/10.1038/s41586-024-07558-y). Read: abstract.
@@ -948,6 +990,7 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Fonseca-Azevedo K, Herculano-Houzel S. Metabolic constraint imposes tradeoff between body size and number of brain neurons in human evolution. Proc Natl Acad Sci USA 2012;109:18571-6. [Link](https://doi.org/10.1073/pnas.1206390109). Read: abstract.
 - Fornasiero EF et al. Precisely measured protein lifetimes in the mouse brain reveal differences across tissues and subcellular fractions. Nat Commun 2018;9:4230. [Link](https://doi.org/10.1038/s41467-018-06519-0). Read: abstract.
 - Frémaux N, Gerstner W. Neuromodulated spike-timing-dependent plasticity, and theory of three-factor learning rules. Front Neural Circuits 2016;9:85. [Link](https://doi.org/10.3389/fncir.2015.00085). Read: abstract.
+- Gershman SJ, Balbi PE, Gallistel CR, Gunawardena J. Reconsidering the evidence for learning in single cells. eLife 2021;10:e61907. [Link](https://doi.org/10.7554/eLife.61907). Read: full-text passages.
 - Gerstner W, Kistler WM, Naud R, Paninski L. Neuronal Dynamics, section 3.1, Synapses. Cambridge University Press; 2014. [Link](https://neuronaldynamics.epfl.ch/online/Ch3.S1.html). Read: web page.
 - Gerstner W, Lehmann M, Liakoni V, Corneil D, Brea J. Eligibility traces and plasticity on behavioral time scales. Front Neural Circuits 2018;12:53. [Link](https://doi.org/10.3389/fncir.2018.00053). Read: full-text passages.
 - Gidon A et al. Dendritic action potentials and computation in human layer 2/3 cortical neurons. Science 2020;367:83-7. [Link](https://doi.org/10.1126/science.aax6239). Read: abstract.
@@ -975,17 +1018,22 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Izhikevich EM. Simple model of spiking neurons. IEEE Trans Neural Netw 2003;14:1569-72. [Link](https://doi.org/10.1109/TNN.2003.820440). Read: abstract.
 - Izhikevich EM. Which model to use for cortical spiking neurons? IEEE Trans Neural Netw 2004;15:1063-70. [Link](https://doi.org/10.1109/TNN.2004.832719). Read: abstract.
 - Izquierdo EJ, Lockery SR. Evolution and analysis of minimal neural circuits for klinotaxis in Caenorhabditis elegans. J Neurosci 2010;30:12908-17. [Link](https://doi.org/10.1523/JNEUROSCI.2606-10.2010). Read: abstract.
+- Jékely G. The chemical brain hypothesis for the origin of nervous systems. Philos Trans R Soc Lond B 2021;376:20190761. [Link](https://doi.org/10.1098/rstb.2019.0761). Read: full-text passages.
 - Jeong H et al. Mesolimbic dopamine release conveys causal associations. Science 2022;378:eabq6740. [Link](https://doi.org/10.1126/science.abq6740). Read: abstract.
 - Johansson RS, Flanagan JR. Coding and use of tactile signals from the fingertips in object manipulation tasks. Nat Rev Neurosci 2009;10:345-59. [Link](https://doi.org/10.1038/nrn2621). Read: abstract.
 - Katz LC, Shatz CJ. Synaptic activity and the construction of cortical circuits. Science 1996;274:1133-8. [Link](https://doi.org/10.1126/science.274.5290.1133). Read: abstract.
 - Kiehn O. Decoding the organization of spinal circuits that control locomotion. Nat Rev Neurosci 2016;17:224-38. [Link](https://doi.org/10.1038/nrn.2016.9). Read: abstract.
 - Kofuji P, Newman EA. Potassium buffering in the central nervous system. Neuroscience 2004;129:1045-56. [Link](https://doi.org/10.1016/j.neuroscience.2004.06.008). Read: abstract.
 - Kotrschal A et al. Artificial selection on relative brain size in the guppy reveals costs and benefits of evolving a larger brain. Curr Biol 2013;23:168-71. [Link](https://doi.org/10.1016/j.cub.2012.11.058). Read: abstract.
+- Kramar M, Alim K. Encoding memory in tube diameter hierarchy of living flow network. Proc Natl Acad Sci USA 2021;118:e2007815118. [Link](https://doi.org/10.1073/pnas.2007815118). Read: abstract.
+- Kukushkin NV, Carney RE, Tabassum T, Carew TJ. The massed-spaced learning effect in non-neural human cells. Nat Commun 2024;15:9635. [Link](https://doi.org/10.1038/s41467-024-53922-x). Read: full-text passages.
 - Laughlin S. A simple coding procedure enhances a neuron's information capacity. Z Naturforsch C 1981;36:910-2. [Link](https://pubmed.ncbi.nlm.nih.gov/7303823/). Read: abstract.
 - Laughlin SB, de Ruyter van Steveninck RR, Anderson JC. The metabolic cost of neural information. Nat Neurosci 1998;1:36-41. [Link](https://doi.org/10.1038/236). Read: abstract.
 - Lehman J, Stanley KO. Abandoning objectives: evolution through the search for novelty alone. Evol Comput 2011;19:189-223. [Link](https://doi.org/10.1162/EVCO_a_00025). Read: abstract.
 - Lennie P. The cost of cortical computation. Curr Biol 2003;13:493-7. [Link](https://doi.org/10.1016/s0960-9822(03)00135-0). Read: abstract.
 - Levy WB, Calvert VG. Communication consumes 35 times more energy than computation in the human cortex, but both costs are needed to predict synapse number. Proc Natl Acad Sci USA 2021;118:e2008173118. [Link](https://doi.org/10.1073/pnas.2008173118). Read: full-text passages.
+- Leys SP, Mackie GO, Meech RW. Impulse conduction in a sponge. J Exp Biol 1999;202:1139-50. [Link](https://doi.org/10.1242/jeb.202.9.1139). Read: abstract.
+- Liebeskind BJ, Hillis DM, Zakon HH. Evolution of sodium channels predates the origin of nervous systems in animals. Proc Natl Acad Sci USA 2011;108:9154-9. [Link](https://doi.org/10.1073/pnas.1106363108). Read: abstract.
 - Lillicrap TP, Santoro A, Marris L, Akerman CJ, Hinton G. Backpropagation and the brain. Nat Rev Neurosci 2020;21:335-46. [Link](https://doi.org/10.1038/s41583-020-0277-3). Read: abstract.
 - Liu Q, Kidd PB, Dobosiewicz M, Bargmann CI. C. elegans AWA olfactory neurons fire calcium-mediated all-or-none action potentials. Cell 2018;175:57-70. [Link](https://doi.org/10.1016/j.cell.2018.08.018). Read: abstract.
 - London M, Häusser M. Dendritic computation. Annu Rev Neurosci 2005;28:503-32. [Link](https://doi.org/10.1146/annurev.neuro.28.061604.135703). Read: abstract.
@@ -998,6 +1046,7 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Marder E, Bucher D. Central pattern generators and the control of rhythmic movements. Curr Biol 2001;11:R986-96. [Link](https://doi.org/10.1016/s0960-9822(01)00581-4). Read: abstract.
 - Marder E, Goaillard JM. Variability, compensation and homeostasis in neuron and network function. Nat Rev Neurosci 2006;7:563-74. [Link](https://doi.org/10.1038/nrn1949). Read: abstract.
 - Marder E. Neuromodulation of neuronal circuits: back to the future. Neuron 2012;76:1-11. [Link](https://doi.org/10.1016/j.neuron.2012.09.010). Read: abstract.
+- McCarthy CGP et al. Improving orthologous signal and model fit in datasets addressing the root of the animal phylogeny. Mol Biol Evol 2023;40:msac276. [Link](https://doi.org/10.1093/molbev/msac276). Read: abstract.
 - McLaughlin T, O'Leary DDM. Molecular gradients and development of retinotopic maps. Annu Rev Neurosci 2005;28:327-55. [Link](https://doi.org/10.1146/annurev.neuro.28.061604.135714). Read: abstract.
 - Meister M, Wong ROL, Baylor DA, Shatz CJ. Synchronous bursts of action potentials in ganglion cells of the developing mammalian retina. Science 1991;252:939-43. [Link](https://doi.org/10.1126/science.2035024). Read: abstract.
 - Mery F, Kawecki TJ. A cost of long-term memory in Drosophila. Science 2005;308:1148. [Link](https://doi.org/10.1126/science.1111331). Read: abstract.
@@ -1005,9 +1054,13 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Mestre H et al. Aquaporin-4-dependent glymphatic solute transport in the rodent brain. eLife 2018;7:e40070. [Link](https://doi.org/10.7554/eLife.40070). Read: abstract.
 - Miao A et al. Brain clearance is reduced during sleep and anesthesia. Nat Neurosci 2024;27:1046-50. [Link](https://doi.org/10.1038/s41593-024-01638-y). Read: abstract.
 - Millard M, Uchida T, Seth A, Delp SL. Flexing computational muscle: modeling and simulation of musculotendon dynamics. J Biomech Eng 2013;135:021005. [Link](https://doi.org/10.1115/1.4023390). Read: full-text passages.
+- Mitchell A et al. Adaptive prediction of environmental changes by microorganisms. Nature 2009;460:220-4. [Link](https://doi.org/10.1038/nature08112). Read: abstract.
 - More HL et al. Scaling of sensorimotor control in terrestrial mammals. Proc Biol Sci 2010;277:3563-8. [Link](https://doi.org/10.1098/rspb.2010.0898). Read: full-text passages.
 - Moreno-Jiménez EP et al. Adult hippocampal neurogenesis is abundant in neurologically healthy subjects and drops sharply in patients with Alzheimer's disease. Nat Med 2019;25:554-60. [Link](https://doi.org/10.1038/s41591-019-0375-9). Read: abstract.
 - Moroz LL et al. The ctenophore genome and the evolutionary origins of neural systems. Nature 2014;510:109-14. [Link](https://doi.org/10.1038/nature13400). Read: abstract.
+- Musser JM et al. Profiling cellular diversity in sponges informs animal cell type and nervous system evolution. Science 2021;374:717-23. [Link](https://doi.org/10.1126/science.abj2949). Read: full-text passages.
+- Najle SR et al. Stepwise emergence of the neuronal gene expression program in early animal evolution. Cell 2023;186:4676-93. [Link](https://doi.org/10.1016/j.cell.2023.08.027). Read: abstract.
+- Nakajima M et al. Reconstitution of circadian oscillation of cyanobacterial KaiC phosphorylation in vitro. Science 2005;308:414-5. [Link](https://doi.org/10.1126/science.1108451). Read: abstract.
 - Niven JE, Anderson JC, Laughlin SB. Fly photoreceptors demonstrate energy-information trade-offs in neural coding. PLoS Biol 2007;5:e116. [Link](https://doi.org/10.1371/journal.pbio.0050116). Read: full-text passages.
 - Niven JE, Laughlin SB. Energy limitation as a selective pressure on the evolution of sensory systems. J Exp Biol 2008;211:1792-804. [Link](https://doi.org/10.1242/jeb.017574). Read: abstract.
 - Ohsawa S, Miura M. Programmed cell death in the nervous system. Brain Nerve 2008;60:343-50. In Japanese, English abstract. [Link](https://pubmed.ncbi.nlm.nih.gov/18421976/). Read: abstract.
@@ -1017,32 +1070,42 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Pilz GA et al. Amplification of progenitors in the mammalian telencephalon includes a new radial glial cell type. Nat Commun 2013;4:2125. [Link](https://doi.org/10.1038/ncomms3125). Read: abstract.
 - Plaçais PY, Preat T. To favor survival under food shortage, the brain disables costly memory. Science 2013;339:440-2. [Link](https://doi.org/10.1126/science.1226018). Read: abstract.
 - Poirazi P, Brannon T, Mel BW. Pyramidal neuron as two-layer neural network. Neuron 2003;37:989-99. [Link](https://doi.org/10.1016/s0896-6273(03)00149-1). Read: abstract.
+- Prindle A et al. Ion channels enable electrical communication in bacterial communities. Nature 2015;527:59-63. [Link](https://doi.org/10.1038/nature15709). Read: full-text passages.
 - Prinz AA, Bucher D, Marder E. Similar network activity from disparate circuit parameters. Nat Neurosci 2004;7:1345-52. [Link](https://doi.org/10.1038/nn1352). Read: abstract.
 - Proske U, Gandevia SC. The proprioceptive senses: their roles in signaling body shape, body position and movement, and muscle force. Physiol Rev 2012;92:1651-97. [Link](https://doi.org/10.1152/physrev.00048.2011). Read: abstract.
 - Purves D et al., eds. Increased conduction velocity as a result of myelination. In: Neuroscience, 2nd ed. Sinauer; 2001. [Link](https://www.ncbi.nlm.nih.gov/books/NBK10921/). Read: web page.
+- Rajan D et al. Single-cell analysis of habituation in Stentor coeruleus. Curr Biol 2023;33:241-51. [Link](https://doi.org/10.1016/j.cub.2022.11.010). Read: full-text passages.
+- Rajan DH et al. Molecular pathways for learning in the single-cell Stentor coeruleus. Curr Biol 2026;36:2367-81. [Link](https://doi.org/10.1016/j.cub.2026.03.080). Read: full-text passages.
 - Rakic P. Specification of cerebral cortical areas. Science 1988;241:170-6. [Link](https://doi.org/10.1126/science.3291116). Read: abstract.
 - Ramot D, MacInnis BL, Goodman MB. Bidirectional temperature-sensing by a single thermosensory neuron in C. elegans. Nat Neurosci 2008;11:908-15. [Link](https://doi.org/10.1038/nn.2157). Read: abstract.
 - Randi F, Sharma AK, Dvali S, Leifer AM. Neural signal propagation atlas of Caenorhabditis elegans. Nature 2023;623:406-14. [Link](https://doi.org/10.1038/s41586-023-06683-4). Read: full-text passages.
 - Rasch B, Born J. About sleep's role in memory. Physiol Rev 2013;93:681-766. [Link](https://doi.org/10.1152/physrev.00032.2012). Read: abstract.
 - Reilly MB, Cros C, Varol E, Yemini E, Hobert O. Unique homeobox codes delineate all the neuron classes of C. elegans. Nature 2020;584:595-601. [Link](https://doi.org/10.1038/s41586-020-2618-9). Read: abstract.
 - Ripoll-Sánchez L et al. The neuropeptidergic connectome of C. elegans. Neuron 2023;111:3570-3589. [Link](https://doi.org/10.1016/j.neuron.2023.09.043). Read: abstract.
+- Sakarya O et al. A post-synaptic scaffold at the origin of the animal kingdom. PLoS One 2007;2:e506. [Link](https://doi.org/10.1371/journal.pone.0000506). Read: abstract.
 - Sanes JR, Zipursky SL. Synaptic specificity, recognition molecules, and assembly of neural circuits. Cell 2020;181:536-56. [Link](https://doi.org/10.1016/j.cell.2020.04.008). Read: abstract.
 - Schafer DP et al. Microglia sculpt postnatal neural circuits in an activity and complement-dependent manner. Neuron 2012;74:691-705. [Link](https://doi.org/10.1016/j.neuron.2012.03.026). Read: abstract.
+- Schultz DT et al. Ancient gene linkages support ctenophores as sister to other animals. Nature 2023;618:110-7. [Link](https://doi.org/10.1038/s41586-023-05936-6). Read: abstract.
 - Schultz W, Dayan P, Montague PR. A neural substrate of prediction and reward. Science 1997;275:1593-9. [Link](https://doi.org/10.1126/science.275.5306.1593). Read: abstract.
+- Segall JE, Block SM, Berg HC. Temporal comparisons in bacterial chemotaxis. Proc Natl Acad Sci USA 1986;83:8987-91. [Link](https://doi.org/10.1073/pnas.83.23.8987). Read: abstract.
+- Senatore A, Reese TS, Smith CL. Neuropeptidergic integration of behavior in Trichoplax adhaerens, an animal without synapses. J Exp Biol 2017;220:3381-90. [Link](https://doi.org/10.1242/jeb.162396). Read: full-text passages.
 - Shuvaev S, Lachi D, Koulakov A, Zador A. Encoding innate ability through a genomic bottleneck. Proc Natl Acad Sci USA 2024;121:e2409160121. [Link](https://doi.org/10.1073/pnas.2409160121). Read: abstract.
 - Silbereis JC, Pochareddy S, Zhu Y, Li M, Sestan N. The cellular and molecular landscapes of the developing human central nervous system. Neuron 2016;89:248-68. [Link](https://doi.org/10.1016/j.neuron.2015.12.008). Read: abstract.
 - Siletti K et al. Transcriptomic diversity of cell types across the adult human brain. Science 2023;382:eadd7046. [Link](https://doi.org/10.1126/science.add7046). Read: abstract.
 - Smith AJ, Yao X, Dix JA, Jin BJ, Verkman AS. Test of the glymphatic hypothesis demonstrates diffusive and aquaporin-4-independent solute transport in rodent brain parenchyma. eLife 2017;6:e27679. [Link](https://doi.org/10.7554/eLife.27679). Read: abstract.
+- Smith CL, Reese TS, Govezensky T, Barrio RA. Coherent directed movement toward food modeled in Trichoplax, a ciliated animal lacking a nervous system. Proc Natl Acad Sci USA 2019;116:8901-8. [Link](https://doi.org/10.1073/pnas.1815655116). Read: abstract.
 - Soltoggio A, Stanley KO, Risi S. Born to learn: the inspiration, progress, and future of evolved plastic artificial neural networks. Neural Netw 2018;108:48-67. [Link](https://doi.org/10.1016/j.neunet.2018.07.013). Read: abstract.
 - Sompolinsky H, Crisanti A, Sommers HJ. Chaos in random neural networks. Phys Rev Lett 1988;61:259-62. [Link](https://doi.org/10.1103/PhysRevLett.61.259). Read: abstract.
 - Song S, Miller KD, Abbott LF. Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. Nat Neurosci 2000;3:919-26. [Link](https://doi.org/10.1038/78829). Read: abstract.
 - Song S, Sjöström PJ, Reigl M, Nelson S, Chklovskii DB. Highly nonrandom features of synaptic connectivity in local cortical circuits. PLoS Biol 2005;3:e68. [Link](https://doi.org/10.1371/journal.pbio.0030068). Read: full-text passages.
 - Sorrells SF et al. Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults. Nature 2018;555:377-81. [Link](https://doi.org/10.1038/nature25975). Read: abstract.
 - Stanley KO, D'Ambrosio DB, Gauci J. A hypercube-based encoding for evolving large-scale neural networks. Artif Life 2009;15:185-212. [Link](https://doi.org/10.1162/artl.2009.15.2.15202). Read: abstract.
+- Suda H et al. Calcium dynamics during trap closure visualized in transgenic Venus flytrap. Nat Plants 2020;6:1219-24. [Link](https://doi.org/10.1038/s41477-020-00773-1). Read: abstract.
 - Sulston JE, Schierenberg E, White JG, Thomson JN. The embryonic cell lineage of the nematode Caenorhabditis elegans. Dev Biol 1983;100:64-119. [Link](https://doi.org/10.1016/0012-1606(83)90201-4). Read: abstract.
 - Tang LS et al. Precise temperature compensation of phase in a rhythmic motor pattern. PLoS Biol 2010;8:e1000469. [Link](https://doi.org/10.1371/journal.pbio.1000469). Read: abstract.
 - Tessier-Lavigne M, Goodman CS. The molecular biology of axon guidance. Science 1996;274:1123-33. [Link](https://doi.org/10.1126/science.274.5290.1123). Read: abstract.
 - The Brain from Top to Bottom. Chemical and electrical synapses. McGill University. [Link](https://thebrain.lecerveau.ca/flash/d/d_01/d_01_m/d_01_m_ana/d_01_m_ana.html). Read: web page.
+- Thorp HH. Retraction of research article "Integrative phylogenomics positions sponges at the root of the animal tree". Science 2026;391:564. [Link](https://doi.org/10.1126/science.aef5589). Read: notice in PubMed.
 - Tononi G, Cirelli C. Sleep and the price of plasticity: from synaptic and cellular homeostasis to memory consolidation and integration. Neuron 2014;81:12-34. [Link](https://doi.org/10.1016/j.neuron.2013.12.025). Read: abstract.
 - Touboul J, Destexhe A. Power-law statistics and universal scaling in the absence of criticality. Phys Rev E 2017;95:012413. [Link](https://doi.org/10.1103/PhysRevE.95.012413). Read: abstract.
 - Tsodyks MV, Markram H. The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability. Proc Natl Acad Sci USA 1997;94:719-23. [Link](https://doi.org/10.1073/pnas.94.2.719). Read: abstract.
@@ -1063,7 +1126,10 @@ The last words of each entry give the depth of reading: abstract, full-text pass
 - Witvliet D et al. Connectomes across development reveal principles of brain maturation. Nature 2021;596:257-61. [Link](https://doi.org/10.1038/s41586-021-03778-8). Read: abstract.
 - Wolpert DM, Diedrichsen J, Flanagan JR. Principles of sensorimotor learning. Nat Rev Neurosci 2011;12:739-51. [Link](https://doi.org/10.1038/nrn3112). Read: abstract.
 - Xie L et al. Sleep drives metabolite clearance from the adult brain. Science 2013;342:373-7. [Link](https://doi.org/10.1126/science.1241224). Read: abstract.
+- Yañez-Guerra LA, Thiel D, Jékely G. Premetazoan origin of neuropeptide signaling. Mol Biol Evol 2022;39:msac051. [Link](https://doi.org/10.1093/molbev/msac051). Read: abstract.
+- Yang CY et al. Encoding membrane-potential-based memory within a microbial community. Cell Syst 2020;10:417-23. [Link](https://doi.org/10.1016/j.cels.2020.04.002). Read: abstract.
 - Yap EL, Greenberg ME. Activity-regulated transcription: bridging the gap between neural activity and behavior. Neuron 2018;100:330-48. [Link](https://doi.org/10.1016/j.neuron.2018.10.013). Read: abstract.
+- Yi TM, Huang Y, Simon MI, Doyle J. Robust perfect adaptation in bacterial chemotaxis through integral feedback control. Proc Natl Acad Sci USA 2000;97:4649-53. [Link](https://doi.org/10.1073/pnas.97.9.4649). Read: abstract.
 - Zador AM. A critique of pure learning and what artificial neural networks can learn from animal brains. Nat Commun 2019;10:3770. [Link](https://doi.org/10.1038/s41467-019-11786-6). Read: full-text passages.
 - Zajac FE. Muscle and tendon: properties, models, scaling, and application to biomechanics and motor control. Crit Rev Biomed Eng 1989;17:359-411. [Link](https://pubmed.ncbi.nlm.nih.gov/2676342/). Read: abstract.
 - Zenke F, Gerstner W, Ganguli S. The temporal paradox of Hebbian learning and homeostatic plasticity. Curr Opin Neurobiol 2017;43:166-76. [Link](https://doi.org/10.1016/j.conb.2017.03.015). Read: abstract.

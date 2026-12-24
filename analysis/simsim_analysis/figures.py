@@ -343,5 +343,72 @@ def parts(metric, title, unit):
     return draw
 
 
+MOVED = [("activity", "Activity"), ("fatigue", "Fatigue"), ("cells", "Change in cells"), ("synapses", "Synaptic change")]
+
+
+def e25(res, _):
+    rows = res["rows"]
+    conds = list(dict.fromkeys(x["cond"] for x in rows))
+    titles = {"learn": "Meaning of a cue", "after 8 s": "Meaning of a cue, after 8 s of silence", "hold 1 s": "Side of a cue, held for 1 s", "hold 4 s": "Side of a cue, held for 4 s"}
+    arms = {"all stores": "every store available", "synapses": "synapses only", "cells": "cells only", "neither": "no lasting store"}
+
+    def name(c):
+        head, _, arm = c.partition(", ")
+        return titles[head] + (f": {arms[arm]}" if arm else "")
+    return [strip(name(c), "shift", [group("Every store moved", col(rows, "memory", c))] + [group(n, col(rows, k, c), 7) for k, n in MOVED],
+                  "How far the next choice moves from the host's past to the donor's. At 1, every choice moves." if i == 0 else "") for i, c in enumerate(conds)]
+
+
+SENSED = [("light", "Food gives off light"), ("heat", "Food gives off heat"), ("light, sensors free", "Light, sensors cost nothing"), ("light, fixed places", "Light, places fixed")]
+
+
+def e26(res, _):
+    rows = res["rows"]
+    senses = ["light", "sound", "heat", "pressure", "touch", "gravity"]
+    conds = [c for c, _ in SENSED]
+    return [
+        {"type": "heat", "title": "Pairs of sensors per body at the end", "xs": [s.capitalize() for s in senses], "ys": [n for _, n in SENSED],
+         "values": [[r(np.mean(col(rows, s, c)), 2) for s in senses] for c in conds], "xlabel": "", "ylabel": "World", "unit": "pairs", "note": "Bodies start with one pair of each sense on average, and two at most."},
+        strip("Pairs of light sensors", "pairs", [group(n, col(rows, "light", c), i) for i, (c, n) in enumerate(SENSED)]),
+        strip("Ground gained on the food in 8 s", "m", [g for i, (c, n) in enumerate(SENSED) for g in (group(n, col(rows, "progress", c), i), group("  that sense removed", col(rows, "progressBlind", c), 7))]),
+        history(rows, conds, "Best creature in each generation", "Fitness", [n for _, n in SENSED]),
+    ]
+
+
+REACHES = [("beside", "Receptors beside effectors"), ("one row", "One row of cells between"), ("three rows", "Three rows of cells between")]
+
+
+def e27(res, _):
+    rows = res["rows"]
+    g = []
+    for c, name in REACHES:
+        g += [group(name + ", no neurons", col(rows, "items", f"{c}, without")), group("  with neurons", col(rows, "items", f"{c}, with"), 1),
+              group("  neurons may be added", col(rows, "items", f"{c}, may add"), 2)]
+    gens = len(rows[0]["share"])
+    return [
+        strip("Items gathered per life", "items", g, "Tested at a step of 0.0125 s, which evolution never used."),
+        strip("Items gathered with light removed, no neurons", "items", [group(n, col(rows, "blind", f"{c}, without"), 7) for c, n in REACHES]),
+        lines("Share of bodies with neurons, where they may be added", "Generation", "Share of the population",
+              [line(n, range(gens), [x["share"] for x in rows if x["cond"] == f"{c}, may add"], i) for i, (c, n) in enumerate(REACHES)],
+              "Neurons act and cost energy from generation 30 on.", [{"x": res["config"]["calm"] - 0.5, "label": "Neurons work"}]),
+    ]
+
+
+def e28(res, _):
+    rows = res["rows"]
+    tasks = TASKS[:4]
+    gens = len(rows[0]["probe"])
+    g = []
+    for i, (c, n) in enumerate(tasks):
+        g += [group(n, col(rows, "intact", c), i)] + ([group("  substances cleared halfway", col(rows, "cleared", c), 7)] if c.startswith("hold") else [])
+        g += [group("  taste scrambled", col(rows, "scrambled", c), 7)] if c == "learn" else []
+    return [
+        strip("Score per life, bodies without neurons", "score", g),
+        strip("Generation in which the memory first appears", "generation", [group(n, col(rows, "onset", c), i) for i, (c, n) in enumerate(tasks)], f"Lineages that never get there are placed at {res['config']['gens']}."),
+        lines("Score of the best genome on new lives", "Generation", "Score", [line(n, range(gens), [x["probe"] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(tasks)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
-    "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items")}
+    "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28}

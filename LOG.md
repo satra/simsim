@@ -2,6 +2,20 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: control before neurons, and sensors with a price
+
+A question was added to the plan: how much can a body do before it has neurons? Every earlier creature started with a nervous system, so nothing here had shown what neurons add.
+
+**Trial runs** (one to three seeds each, not evidence):
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| A sheet of cells without neurons, with receptors at the front and effectors at the back | Failed. Nothing steered, because the two sides mixed before the signal arrived | Effectors can sit beside the receptors, one row away, or three |
+| The same with receptors beside effectors | Surprise. It gathered 9 to 12 items per life by light, about as many as the best brains so far | E27 has groups without neurons at every distance |
+| Fast diffusion with steps of 0.05 s | Not reliable. One champion lost most of its food at a finer step | Diffusion is slower, and evolution alternates between two steps |
+| One gene that builds a whole random brain at once | Failed. No lineage kept it | The gene also sets how strongly neurons act, so they can start weak |
+| Sensors in 3D that genes choose and place, with a low price for each | Worked in part. Two bodies gained 2.8 and 4.1 m by light, more than any earlier honest walker, and kept some sensors that their world never used | At three times the price a useless pair still stayed in one body, so E26 uses five times |
+
 ## December 23, 2026: memory, rates of change, and energy
 
 Four experiments on the new questions were recorded.

@@ -53,10 +53,11 @@
  "S6": {"state": "partial", "by": ["E12"], "text": "Gravity was the easiest sense to take up after light."},
  "S7": {"state": "not tested", "text": "Receptors cost energy. Loss of a useless sense was not measured."},
  "S8": {"state": "agrees", "by": ["E11", "E02"], "text": "Small brains climbed gradients in all ten lineages with mirrored growth. With plain growth most lineages did not."},
- "R1": {"state": "not tested", "text": "Every lineage starts with cells of all types."},
+ "R1": {"state": "not tested", "text": "Every recorded lineage started with neurons of all types."},
  "R2": {"state": "agrees", "by": ["E07"], "text": "Behavior improved in a population with no stated goal, and did not in a shadow with random births and deaths."},
  "R3": {"state": "agrees", "by": ["E19", "E04", "E14"], "text": "Learning evolved when meanings changed in each life or within it. With slower change genes followed instead, and with change on every trial nothing was learned."},
  "R4": {"state": "not tested", "text": "Modularity was not measured."},
  "R5": {"state": "partial", "by": ["E07", "E06"], "text": "Random births and deaths alone gave no improvement. The effect of population size on selection was not measured."},
- "R6": {"state": "not tested", "text": "Creatures compete for food but do not signal, and no collective pattern was measured."}
+ "R6": {"state": "not tested", "text": "Creatures compete for food but do not signal, and no collective pattern was measured."},
+ "R7": {"state": "not tested", "text": "Bodies controlled by receptors, effectors, and diffusing substances are built, and their first two experiments are waiting to run."}
 }

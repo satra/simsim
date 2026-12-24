@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "_site"
 REPO = "https://github.com/satra/simsim"
 BADGE = {"supported": ("good", "✓", "Supported"), "not supported": ("bad", "✕", "Not supported"), "unclear": ("mid", "?", "Unclear"), "set aside": ("aside", "!", "Set aside")}
-STAGES = {1: "Regimes", 2: "Forage", 3: "Price", 4: "Learn and remember", 5: "Sense", 6: "Compete", 7: "Move"}
+STAGES = {0: "Before neurons", 1: "Regimes", 2: "Forage", 3: "Price", 4: "Learn and remember", 5: "Sense", 6: "Compete", 7: "Move"}
 STATES = {
     "agrees": ("good", "✓", "Agrees", "An experiment varied it, and the result agrees."),
     "partial": ("mid", "±", "Partial", "Only part of it was tested, or results point both ways."),

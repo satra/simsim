@@ -10,7 +10,7 @@ Set on December 23, 2026. The order below is the order of work.
 
 | Order | Question | Experiments | State |
 | --- | --- | --- | --- |
-| 1 | Which of the 60 principles hold in these models? | All. The [Principles](docs/principles.md) page lists the state of each one | Updated after every experiment |
+| 1 | Which of the 61 principles hold in these models? | All. The [Principles](docs/principles.md) page lists the state of each one | Updated after every experiment |
 | 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18, E25 | E17 and E18 recorded. Holding a cue is there from the start, and learning takes about 40 generations |
 | 3 | How fast must the world change before learning pays? | E19 | Recorded. Between every 3 generations and once per life |
 | 4 | Can such networks learn with much less energy than transformers? | E20 | Recorded. Not on this task. Brains took five times more operations and scored lower |
@@ -18,8 +18,20 @@ Set on December 23, 2026. The order below is the order of work.
 | 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Running |
 | 7 | Which parts of the brain can be removed without loss? | E23, E24 | Running. They turn principles that were built in into tested ones |
 
-| 8 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Next |
-| 9 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 |
+| 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28 | Next |
+| 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Next |
+| 10 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 |
+
+### Control before neurons
+
+Single cells, plants, and animals without neurons sense, move, and retain recent events (R7). Until now every creature in simsim started with a nervous system, so all control was credited to neurons. That may be wrong, and it also affects the question of when memory starts. This question therefore comes before the work on sensors in 3D and long lives, and it runs in the small worlds, where it is cheap.
+
+The body is a sheet of eight cells, two across and four from front to back. Each cell runs the same reactions among three substances, set by genes, and each substance leaks into neighboring cells. Receptors act on the cells at the front. Effectors respond to the substances around them. Making a substance costs energy at the same rate as the output of a neuron.
+
+- **What varies.** The distance between receptors and effectors: beside each other, one row apart, or three rows apart. Diffusion over a longer distance is slower and weaker, which stands in for a larger body.
+- **Neurons as an addition.** Lineages start without neurons. One gene builds them and sets how strongly they act, and they pay the usual price of a brain. A group that has neurons from the start shows what they are worth where evolution does not find them.
+- **Questions for the results.** Where neurons pay, whether they take over or add to the older control, and whether bodies without them can hold a cue or learn what it means.
+- **Left out.** Growth, metabolism beyond one energy store, contact between cells through springs, and slow gene state. These follow if the simple sheet falls short.
 
 ### Memory
 
@@ -157,11 +169,12 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 
 | Stage | Question | Experiments | Move on when |
 | --- | --- | --- | --- |
+| 0. Before neurons | What can a body do and remember without neurons, and when do neurons pay? | E27, E28 | The worth of neurons is known for each distance between receptor and effector |
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
 | 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11, E24 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
 | 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23 | Learning evolves in at least half of the seeds |
-| 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12 | Descendants recover, or a fresh start is shown to be better |
+| 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12, E26 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15, E21 | Living genomes beat a neutral shadow |
 | 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16, E22 | Evolved bodies steer to light, also at finer time steps |
 | 8. Combine | Do learning and retuned senses survive in a 3D population? | Not run | Stages 4 to 7 succeed |
@@ -197,9 +210,10 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 | --- | --- | --- |
 | Gradient climbing with few neurons (S8) | E02, E11 | Failed with plain growth. Mirrored growth is under test |
 | Grown against listed wiring (G1, G3) | E02 | Listed wiring was better at 33 cells. Larger brains not tested |
-| Useless sense lost over generations (S7) | E05, E12 | Sensitivities are recorded, not yet analyzed for loss |
+| Useless sense lost over generations (S7) | E26 | Under test, with a price for each sensor |
 | Learning when the world varies (R3) | E04, E14, E19 | Passed for rate of change: learning evolved in part of the range. Reliability of cues not tested |
 | Activity under scarcity (P3), connection cost and modularity (R4), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
+| Control without neurons across body sizes (R7) | E27 | Distance between receptor and effector stands in for size |
 | Overproduction and pruning (V3), clearance (Q2) | E23, E24 | Under test, by removing pruning and waste |
 
 ## Proposed runs
