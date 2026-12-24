@@ -80,6 +80,7 @@ export const cells = {
     const ox = (W - s * w.o.arena) / 2;
     c.strokeStyle = css("--line");
     c.strokeRect(ox + 0.5, 0.5, s * w.o.arena - 1, H - 1);
+    c.strokeStyle = css("--s7");
     c.lineWidth = 1.5;
     c.beginPath();
     this.trail.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](ox + x * s, y * s));
@@ -121,7 +122,8 @@ export const cells = {
           const v = sheet.c[(2 * row + side) * M + k];
           const bar = (v * size) / 2.6;
           c.fillStyle = css(COLORS[k]);
-          c.fillRect(x + (size * (k + 0.75)) / (M + 0.5), cy(row) - Math.max(0, bar), size / (M + 2), Math.max(1, Math.abs(bar)));
+          const wide = size / (M + 2);
+          c.fillRect(x + (size * (k + 1)) / (M + 1) - wide / 2, cy(row) - Math.max(0, bar), wide, Math.max(1, Math.abs(bar)));
         }
       }
     const long = this.values.length;
