@@ -18,7 +18,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Recorded. No clear gain in 80 generations, but body and brain come to depend on each other |
 | 7 | Which parts of the brain can be removed without loss? | E23, E24 | Recorded. No part was needed for these tasks, so harder tasks have to come before finer detail |
 
-| 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28 | Next |
+| 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28, E29 | Running |
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Next |
 | 10 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 |
 
@@ -169,7 +169,7 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 
 | Stage | Question | Experiments | Move on when |
 | --- | --- | --- | --- |
-| 0. Before neurons | What can a body do and remember without neurons, and when do neurons pay? | E27, E28 | The worth of neurons is known for each distance between receptor and effector |
+| 0. Before neurons | What can a body do and remember without neurons, and when do neurons pay? | E27 to E29 | The worth of neurons is known for each distance between receptor and effector |
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
 | 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11, E24 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |

@@ -409,6 +409,21 @@ def e28(res, _):
     ]
 
 
+def e29(res, _):
+    rows = res["rows"]
+    kinds = [("no neurons", "No neurons"), ("brain", "Brain")]
+    gens = len(rows[0]["probe"])
+    g = []
+    for i, (c, n) in enumerate(kinds):
+        g += [group(n, col(rows, "intact", c), i), group("  taste scrambled", col(rows, "scrambled", c), 7), group("  step of 0.05 s", col(rows, "coarse", c), 7)]
+    keep = [line(n, [0, 2, 8], [[x["metrics"][k] for k in ("kept0", "kept2", "kept8")] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(kinds)]
+    return [
+        strip("Score per life", "score", g, "Tested at a step of 0.0125 s, which evolution never used, unless noted."),
+        lines("What is left after a silent period", "Seconds of silence", "Size of the mean score on the next trial", keep),
+        lines("Score of the best genome on new lives", "Generation", "Score", [line(n, range(gens), [x["probe"] for x in rows if x["cond"] == c], i) for i, (c, n) in enumerate(kinds)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29}

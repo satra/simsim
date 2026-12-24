@@ -26,5 +26,6 @@
  "E25": {"world": ["Choice"], "growth": ["Mirrored"]},
  "E26": {"world": ["3D"], "growth": ["Mirrored", "Shaped body"]},
  "E27": {"world": ["Flat"], "growth": ["No neurons", "Mirrored"]},
- "E28": {"world": ["Choice"], "growth": ["No neurons"]}
+ "E28": {"world": ["Choice"], "growth": ["No neurons"]},
+ "E29": {"world": ["Choice"], "growth": ["No neurons", "Mirrored"]}
 }
