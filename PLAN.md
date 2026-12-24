@@ -14,9 +14,9 @@ Set on December 23, 2026. The order below is the order of work.
 | 2 | When does memory start in evolution, and is it kept in activity with stable points, in weights, inside cells, or elsewhere? | E17, E18, E25 | E17 and E18 recorded. Holding a cue is there from the start, and learning takes about 40 generations |
 | 3 | How fast must the world change before learning pays? | E19 | Recorded. Between every 3 generations and once per life |
 | 4 | Can such networks learn with much less energy than transformers? | E20 | Recorded. Not on this task. Brains took five times more operations and scored lower |
-| 5 | What do creatures do when food moves and runs out, and when two species compete for it? | E21 | Running |
-| 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Running |
-| 7 | Which parts of the brain can be removed without loss? | E23, E24 | Running. They turn principles that were built in into tested ones |
+| 5 | What do creatures do when food moves and runs out, and when two species compete for it? | E21 | Recorded. They migrate with food of moderate speed, and lose food that is fast or patchy |
+| 6 | Does evolution find better bodies when genes shape the body along with the brain? | E22 | Recorded. No clear gain in 80 generations, but body and brain come to depend on each other |
+| 7 | Which parts of the brain can be removed without loss? | E23, E24 | Recorded. No part was needed for these tasks, so harder tasks have to come before finer detail |
 
 | 8 | What can a body do before it has neurons, does it already remember, and when do neurons pay for themselves? | E27, E28 | Next |
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Next |
@@ -214,7 +214,7 @@ Learning efficiency is separated from evolved performance in three ways: the mea
 | Learning when the world varies (R3) | E04, E14, E19 | Passed for rate of change: learning evolved in part of the range. Reliability of cues not tested |
 | Activity under scarcity (P3), connection cost and modularity (R4), gap junctions alone (Y3), branched neurons (D2) | None | Not started |
 | Control without neurons across body sizes (R7) | E27 | Distance between receptor and effector stands in for size |
-| Overproduction and pruning (V3), clearance (Q2) | E23, E24 | Under test, by removing pruning and waste |
+| Overproduction and pruning (V3), clearance (Q2) | E23, E24 | Failed at this size. Lineages without pruning or waste did as well or better |
 
 ## Proposed runs
 

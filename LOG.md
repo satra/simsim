@@ -2,6 +2,15 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 23, 2026: moving food, shaped bodies, and missing parts
+
+- **Worked.** Creatures migrate with their food when it moves at 0.4 units per second, with no reward for migration (E21).
+- **Worked.** A 3D body gained 9.2 m in 8 s by steering to light, and lost it when light was removed (E22). It is the best honest walker so far.
+- **Failed.** Food that moves in patches, or goes around in 100 s, was more than evolution could follow (E21).
+- **Failed.** Shape genes gave no clear advantage in 80 generations (E22).
+- **Humbling.** Eleven parts of the brain were removed one at a time, and none was missed (E23, E24). For tasks this small, brains without interneurons, waste, gap junctions, or a gate on learning do as well. The tasks have to become harder before such details can matter.
+- **Also noted.** Two bodies still exploited the coarser time steps of evolution. The finer test step exposed them.
+
 ## December 23, 2026: control before neurons, and sensors with a price
 
 A question was added to the plan: how much can a body do before it has neurons? Every earlier creature started with a nervous system, so nothing here had shown what neurons add.

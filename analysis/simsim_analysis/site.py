@@ -22,6 +22,7 @@ STATES = {
     "agrees": ("good", "✓", "Agrees", "An experiment varied it, and the result agrees."),
     "partial": ("mid", "±", "Partial", "Only part of it was tested, or results point both ways."),
     "disagrees": ("bad", "✕", "Disagrees", "An experiment varied it, and the result does not agree."),
+    "not needed": ("mid", "0", "Not needed", "Lineages that evolved without it did as well, so these worlds give it no work."),
     "built in": ("aside", "=", "Built in", "The model assumes it, so no result speaks for or against it."),
     "not tested": ("none", "–", "Not tested", "The model leaves it out, or no experiment measured it."),
 }
