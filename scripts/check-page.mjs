@@ -65,10 +65,11 @@ for (const [w, h, scheme] of [[1280, 900, "light"], [390, 800, "dark"]]) {
       const state = await run(`({
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         empty: [...document.querySelectorAll('figure[data-chart] .plot')].filter((e) => !e.querySelector('svg, table')).length,
+        shown: ${tab ? `!document.getElementById(${JSON.stringify(tab)}).hidden` : true},
         blank: [...document.querySelectorAll('canvas')].filter((c) => c.clientWidth && !c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v)).map((c) => c.id),
         live: ${tab ? `${JSON.stringify(tab)} === 'pop' ? simsim.pop.world.t : ${JSON.stringify(tab)} === 'eco' ? simsim.eco.world.t && simsim.eco.world.agents.length : ${JSON.stringify(tab)} === 'cell' ? simsim.cell.world.time : ${JSON.stringify(tab)} === 'body' ? simsim.body.world.t : simsim.mat.trace.length` : 1},
       })`);
-      const bad = problems.length || !state || state.over > 0 || state.empty || state.blank.length || !state.live;
+      const bad = problems.length || !state || state.over > 0 || state.empty || state.blank.length || !state.live || !state.shown;
       if (bad) failed++;
       console.log(`${bad ? "FAIL" : "ok  "} ${w} ${p} ${tab} ${JSON.stringify(state)} ${problems.slice(0, 3).join(" | ")}`);
       if (tab === "body") {

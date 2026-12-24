@@ -24,7 +24,7 @@ document.querySelectorAll("[data-tab]").forEach((b) =>
   b.addEventListener("click", () => {
     active = b.dataset.tab;
     document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
-    for (const id of ["pop", "eco", "body", "mat"]) $(id).hidden = id !== active;
+    document.querySelectorAll("[role=tabpanel]").forEach((x) => (x.hidden = x.id !== active));
     if (active === "mat") matrix.draw();
   }),
 );
