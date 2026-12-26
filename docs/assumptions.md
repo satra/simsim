@@ -30,6 +30,7 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 
 | Question | Assumptions compared |
 | --- | --- |
-| Bodies with joints, many legs, or wings | One kind of part, with gravity, friction, air of different thickness, and strength and cost set by size |
+| Bodies with joints and any number of limbs (E36, running) | One kind of part, with gravity and friction, with and without a beat in the muscles, and with and without joints in the limbs |
+| Gliding and flight | The same parts in air of different thickness, with strength and cost set by size |
 | Several ways of living (E34, running) | One source of energy against several that differ in richness, place, and renewal, with a strong or a weak trade-off in using them |
 | Attention (E35, running) | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited activity with room for more cells, and combinations, each with a price |

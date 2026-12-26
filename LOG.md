@@ -28,6 +28,7 @@ One to four lineages per setting, not evidence. The bodies grow from one kind of
 | Brain cells alone drive the joints | Bodies barely moved after 80 generations | Muscles get a beat of their own, which the brain can change |
 | A beat in the muscles, with random phases | Walking within 30 generations. Fast gaits lost their speed with finer time steps | The physics was checked |
 | Feet on the ground | Fault. For one time step a resting foot could grip with far more than its friction, and evolution used it | Each step is solved again until every foot stays within its friction. Gaits now agree from 4 to 80 steps |
+| Pressure and touch read at the last moment of each brain step | Fault. Some gaits depended on the time step through what the feet felt | Receptors now feel the mean load over a step |
 | Muscles with full force at any speed | Limbs overshot | Force falls as a muscle shortens faster |
 
 ## December 26, 2026: center-surround wiring

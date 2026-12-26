@@ -24,7 +24,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Recorded. A cell that grows longer, in a body that becomes longer. Six of ten lineages got there, and none did in bodies that were long from the start |
 | 12 | Do brains become cheaper than transformers when early lessons have to last for a long life? | E32 | Recorded. Yes for one lesson, at about 1/60 of the operations per gain of a transformer with its whole life in view. With three lessons, brains scored 0.20 against 0.84 |
 | 13 | Which wiring patterns appear again and again, what causes them, and do they carry over to new tasks? | E33 | First case recorded. Center-surround wiring evolved in 18 of 20 lineages when activity and long wires both cost energy, and in none by chance |
-| 14 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
+| 14 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | E36 | Running, on land first. Then thicker media, where flat parts can carry a body, and a price for growth |
 | 15 | Does one world with several sources of energy split into different bodies and ways of living? | E34 | Running, in the flat world first. Genes divide one body between leaves, two kinds of gut, and teeth |
 | 16 | Which assumptions does attention need, and does evolution find it in neurons? | E35 | Running. Bare neurons, fast synapses, gating, competition with room for more cells, and combinations, each with a price |
 
@@ -59,6 +59,21 @@ Fast Hebbian changes of connections are formally the same as a linear form of at
 E35 uses networks of five small areas. One area gets a cue and one gets what came with it. Two are free, and one gives the answer. Genes set rules for each pair of areas and not single connections, as in the growing brains. Each network sees 4 to 16 new pairs once and then answers for each cue. Fast connections change by the product of activity on both of their sides and fade within a life.
 
 A linear form of attention needs one fast connection, from cue to answer. The form in most transformers also makes past events compete, which in neurons would take a separate cell or group for each event. E35 gives some networks the cells and the competition for that. It does not include astrocytes.
+
+### Bodies from one kind of part
+
+The first 3D body has four legs because the design says so. In E36 no gene says leg, trunk, or wing. A body is a set of boxes with joints. One small set of rules is read again and again. It turns the state of a part into the state of the part at its tip and of the pair at its sides. A repeated trunk, a row of similar legs, and limbs with several joints all come from the same rules.
+
+What a shape costs and does follows from physics.
+
+| Property | Where it comes from |
+| --- | --- |
+| Weight, upkeep, and the price of growth | Volume |
+| Strength | Cross-section of a part and its share of muscle |
+| Force at speed | Falls as a muscle shortens faster |
+| Lift and drag | Area, density of the medium, and speed squared |
+
+A small animal in air moves as a larger one does in a thicker medium. Thicker media therefore stand in for small size, where flight is easiest. Flat parts are not told to be wings. They pay only if the medium can carry them.
 
 ### Sources of energy
 

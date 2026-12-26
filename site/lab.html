@@ -6,6 +6,7 @@
 <button role="tab" aria-selected="false" data-tab="living">Ways of living</button>
 <button role="tab" aria-selected="false" data-tab="cell">First neuron</button>
 <button role="tab" aria-selected="false" data-tab="body">3D body</button>
+<button role="tab" aria-selected="false" data-tab="grown">Grown bodies</button>
 <button role="tab" aria-selected="false" data-tab="mat">Matrix</button>
 </div>
 
@@ -84,6 +85,21 @@
 <h3>Physics</h3><div id="b-ctl"></div>
 <h3>Senses</h3><div class="checks" id="b-senses"></div>
 <details id="b-shape" hidden><summary>Genes that shape the body</summary><p class="note">Zero is the standard body. The brain keeps its own genes.</p><div id="b-genes"></div></details>
+</div>
+</section>
+
+<section id="grown" class="lab" role="tabpanel" aria-label="Grown bodies" hidden>
+<div>
+<canvas id="grown-world" width="900" height="600" aria-label="A jointed body made of boxes. Drag to turn the view."></canvas>
+<div class="read"><span>Time <b id="g-t">0</b> s</span><span>Food reached <b id="g-e">0</b></span><span>Distance to food <b id="g-d">0</b> m</span><span>Speed <b id="g-v">0</b> m/s</span><span>Energy used <b id="g-u">0</b></span></div>
+<p class="note">Every part is a box with a joint, grown from the same few rules. The first part is orange, the rest of the trunk blue, and the limbs green. No gene says leg or wing. Drag to turn the view.</p>
+</div>
+<div class="panel">
+<h3>Creature</h3><div class="ctl"><label for="g-who">Genome</label><span></span><select id="g-who"></select></div>
+<div class="btns"><button class="main" id="g-restart">Restart</button><button id="g-mutate">Mutate</button><button id="g-pause">Pause</button></div>
+<p class="note" id="g-form"></p>
+<div class="checks"><label><input type="checkbox" id="g-light" checked>Light sense</label><label><input type="checkbox" id="g-beat" checked>Muscles have a beat of their own</label></div>
+<h3>Physics</h3><div id="g-ctl"></div>
 </div>
 </section>
 
