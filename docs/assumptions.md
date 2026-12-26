@@ -37,4 +37,4 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | --- | --- |
 | Bodies with joints and any number of limbs (E36, running) | One kind of part, with gravity and friction, with and without a beat in the muscles, and with and without joints in the limbs |
 | Gliding and flight | The same parts in air of different thickness, with strength and cost set by size |
-| Several lessons in one life | The growing brains of E30 and E32, with and without connections that change within seconds |
+| Three lessons in one long life (E37, running) | Small areas of cells with and without connections that change within seconds, against transformers |

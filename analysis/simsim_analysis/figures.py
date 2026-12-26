@@ -534,6 +534,21 @@ def e36(res, _):
     ]
 
 
+def e37(res, _):
+    rows = res["rows"]
+    kinds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c[0].upper() + c[1:]
+    size = [32, 100, 320, 1000]
+    x = [round(math.log10(n), 1) for n in size]
+    pick = lambda get: [line(name(c), x, [[get(r["metrics"], k) for k in size] for r in rows if r["cond"] == c], i) for i, c in enumerate(kinds)]
+    axis = "Trials without taste (log10: 2 is 100, 3 is 1,000)"
+    return [
+        lines("Score by length of life, three lessons", axis, "Score", pick(lambda m, k: m[f"score{k}"]), "1 means that every choice is right, and 0 is chance."),
+        lines("Operations per trial by length of life", axis, "Operations (log10)", pick(lambda m, k: math.log10(m[f"ops{k}"])), "Each step of one is a factor of ten."),
+        strip("Operations for each correct choice gained, 1,000 trials", "log10", [group(name(c), col(rows, "logPerGain", c), i) for i, c in enumerate(kinds)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34, "E35": e35, "E36": e36}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34, "E35": e35, "E36": e36, "E37": e37}

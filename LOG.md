@@ -8,6 +8,16 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with three lessons and fast connections
+
+Two lineages per setting, 80 generations, not evidence. They set the price in E37.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Networks of areas with fast connections, almost no price | Kept three lessons for 1,000 trials with scores of 0.86 to 0.99, at 8,000 to 11,000 operations per event | A price on operations |
+| The same with a price that starts at 40% of the run | Scores of 0.95 and higher in four of five, at 3,700 to 8,600 operations. One lineage learned but lost its lessons after 320 trials | Settings for E37, with more generations |
+| No fast connections | Nothing learned | Comparison |
+
 ## December 26, 2026: attention and sources of energy
 
 - **Worked.** Attention evolved in all 32 lineages with connections that change within seconds, and in none of 24 without them (E35). In form it is the linear kind.
