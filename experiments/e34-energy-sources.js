@@ -38,15 +38,16 @@ export default {
     const draw = new RNG(`E34/organs/${seed}`);
     const founders = range(96).map((k) => {
       const g = randomForager(draw);
-      g.set(first.population[k % 16]);
+      g.set(first.population[k % Math.min(16, first.population.length)]);
       return g;
     });
     const { fade, ...o } = ARMS[cond];
     const w = new SourceWorld(new RNG(`E34/${cond}/${seed}`), { ...o, fade: fade ? { source: "sun", from: 0.6 * c.T, to: 0.8 * c.T } : null }, founders);
     const series = [];
+    const every = Math.min(c.every, c.T / 10);
     for (let t = 1; t <= c.T * 10; t++) {
       w.step();
-      if (t % (c.every * 10)) continue;
+      if (t % (every * 10)) continue;
       const l = livings(w.agents);
       const fast = l.speed.map((v, k) => (k && v !== null ? [v, l.share[k]] : [0, 0]));
       const others = fast.reduce((s, [, n]) => s + n, 0);

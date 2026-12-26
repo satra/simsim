@@ -10,6 +10,7 @@ import { SHAPE, SHAPED_SIZE, ShapedWorld, developShaped, randomShaped } from "..
 import { SENSED_SIZE, SensedWorld, developSensed, randomSensed } from "../engine/sensors.js";
 import { cells } from "./cells.js";
 import { ecology } from "./ecology.js";
+import { living } from "./living.js";
 import { css, drawMatrix, drawPopulation, fit, plot } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
@@ -531,8 +532,9 @@ $("m-kick").onclick = () => {
 matrix.make();
 
 ecology.setup(sliders, champions, seed);
+living.setup(sliders, champions, seed);
 cells.setup(sliders, champions, seed);
-const panes = { pop, eco: ecology, cell: cells, body: bodyLab, mat: matrix };
+const panes = { pop, eco: ecology, living, cell: cells, body: bodyLab, mat: matrix };
 let last = 0;
 function frame(t) {
   // The body world advances 0.02 s a frame, so it is capped at 50 frames a second.

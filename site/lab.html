@@ -3,6 +3,7 @@
 <div class="tabs" role="tablist" aria-label="Worlds">
 <button role="tab" aria-selected="true" data-tab="pop">Population</button>
 <button role="tab" aria-selected="false" data-tab="eco">Migration</button>
+<button role="tab" aria-selected="false" data-tab="living">Ways of living</button>
 <button role="tab" aria-selected="false" data-tab="cell">First neuron</button>
 <button role="tab" aria-selected="false" data-tab="body">3D body</button>
 <button role="tab" aria-selected="false" data-tab="mat">Matrix</button>
@@ -36,6 +37,20 @@
 <div class="panel">
 <h3>Start</h3><div class="btns"><button class="main" id="e-evolved">Evolved creatures</button><button id="e-random">Random genomes</button><button id="e-pause">Pause</button></div>
 <h3>World</h3><div id="e-ctl"></div>
+</div>
+</section>
+
+<section id="living" class="lab" role="tabpanel" aria-label="Ways of living" hidden>
+<div>
+<canvas id="living-world" width="900" height="640" aria-label="A world with sunlight, plants, rich patches, and creatures that can eat each other"></canvas>
+<div class="legend" id="living-key"></div>
+<div class="read"><span>Time <b id="l-t">0</b> s</span><span>Creatures <b id="l-n">0</b></span><span>Different diets <b id="l-k">0</b></span><span>Speed on sunlight <b id="l-s">0</b></span><span>Speed on food <b id="l-m">0</b></span></div>
+<p class="note">Each body is divided between leaves, two kinds of gut, and teeth. A pale disk shows how much of a body is leaf. Leaves gather light and slow the body down. Lower the sunlight, or make a bit of everything best, and see who is left.</p>
+<div class="minis"><div><p>Share of creatures by main source of energy, over time</p><canvas id="living-share" width="420" height="150" aria-label="Shares of creatures by source of energy over time"></canvas></div></div>
+</div>
+<div class="panel">
+<h3>Start</h3><div class="btns"><button class="main" id="l-evolved">Evolved creatures</button><button id="l-mixed">Foragers with random organs</button><button id="l-pause">Pause</button></div>
+<h3>World</h3><div id="l-ctl"></div>
 </div>
 </section>
 

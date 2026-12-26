@@ -32,5 +32,6 @@
  "E31": {"world": ["Flat"], "growth": ["No neurons"]},
  "E32": {"world": ["Choice"], "growth": ["Mirrored"]},
  "E33": {"world": ["Scenes"], "growth": ["Shared rule"]},
- "E34": {"world": ["Ecology"], "growth": ["Mirrored"]}
+ "E34": {"world": ["Ecology"], "growth": ["Mirrored"]},
+ "E35": {"world": ["Recall"], "growth": ["Areas"]}
 }

@@ -26,7 +26,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 13 | Which wiring patterns appear again and again, what causes them, and do they carry over to new tasks? | E33 | First case recorded. Center-surround wiring evolved in 18 of 20 lineages when activity and long wires both cost energy, and in none by chance |
 | 14 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
 | 15 | Does one world with several sources of energy split into different bodies and ways of living? | E34 | Running, in the flat world first. Genes divide one body between leaves, two kinds of gut, and teeth |
-| 16 | Which assumptions does attention need, and does evolution find it in neurons? | Planned | Bare neurons, fast synapses, gating, competition, and all of these, each with a price |
+| 16 | Which assumptions does attention need, and does evolution find it in neurons? | E35 | Running. Bare neurons, fast synapses, gating, competition with room for more cells, and combinations, each with a price |
 
 ### Control before neurons
 
@@ -55,6 +55,10 @@ Center-surround wiring comes first, because much is known about it. Networks tra
 A network has attention when what it takes from the past depends on how well the past matches the present cue. The test looks only at behavior, so it is the same for a brain and a transformer. One past event is changed, and later choices should shift only when the cue matches that event.
 
 Fast Hebbian changes of connections are formally the same as a linear form of attention ([Schlag and colleagues 2021](https://arxiv.org/abs/2102.11174)). Designed models can also build attention from short-term synapses ([Ellwood 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10849393)) or from neurons and astrocytes ([Kozachkov and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10450673)). Whether evolution finds it is open.
+
+E35 uses networks of five small areas. One area gets a cue and one gets what came with it. Two are free, and one gives the answer. Genes set rules for each pair of areas and not single connections, as in the growing brains. Each network sees 4 to 16 new pairs once and then answers for each cue. Fast connections change by the product of activity on both of their sides and fade within a life.
+
+A linear form of attention needs one fast connection, from cue to answer. The form in most transformers also makes past events compete, which in neurons would take a separate cell or group for each event. E35 gives some networks the cells and the competition for that. It does not include astrocytes.
 
 ### Sources of energy
 

@@ -8,6 +8,28 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with attention
+
+One or two lineages per setting, not evidence. They set the loads and the price in E35.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Bare neurons, gating, or competition | Every answer was the average of all contents. Changing one event moved all answers alike | Kept as comparisons |
+| Fast connections | Within 60 generations each answer followed the matching event and hardly any other | Main condition |
+| Competition added to fast connections, areas of equal size | No better | Room for four times as many cells |
+| A price that made the larger area cost more than it could gain | Never used | Lower price |
+
+## December 26, 2026: trial runs with jointed bodies
+
+One to four lineages per setting, not evidence. The bodies grow from one kind of part.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Brain cells alone drive the joints | Bodies barely moved after 80 generations | Muscles get a beat of their own, which the brain can change |
+| A beat in the muscles, with random phases | Walking within 30 generations. Fast gaits lost their speed with finer time steps | The physics was checked |
+| Feet on the ground | Fault. For one time step a resting foot could grip with far more than its friction, and evolution used it | Each step is solved again until every foot stays within its friction. Gaits now agree from 4 to 80 steps |
+| Muscles with full force at any speed | Limbs overshot | Force falls as a muscle shortens faster |
+
 ## December 26, 2026: center-surround wiring
 
 - **Worked.** Center-surround wiring evolved in 18 of 20 lineages when activity and long wires both cost energy, and in none of 20 without selection (E33).

@@ -221,6 +221,7 @@ def build() -> dict:
     data = OUT / "data"
     data.mkdir()
     champs = {r["id"]: [{**({"kind": x["kind"]} if "kind" in x else {}), "cond": x["cond"], "seed": x["seed"], "genome": x["genome"][: LAB_PART.get(r["id"], ("", None))[1]], "metrics": x["metrics"]} for x in r["rows"] if x.get("genome") and x["cond"].startswith(LAB_PART.get(r["id"], ("",))[0])] for r in results if r["id"] in LAB}
+    champs["E34"] = [{"cond": x["cond"], "seed": x["seed"], **e} for r in results if r["id"] == "E34" for x in r["rows"] for e in x["examples"] if e]
     (data / "champions.json").write_text(json.dumps({k: v for k, v in champs.items() if v}), encoding="utf-8")
     summary = {r["id"]: {"title": r["title"], "source": r["source"], "standing": standing(r, analyses[r["id"]]), **analyses[r["id"]]} for r in results}
     (data / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")

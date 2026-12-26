@@ -32,4 +32,4 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | --- | --- |
 | Bodies with joints, many legs, or wings | One kind of part, with gravity, friction, air of different thickness, and strength and cost set by size |
 | Several ways of living (E34, running) | One source of energy against several that differ in richness, place, and renewal, with a strong or a weak trade-off in using them |
-| Attention | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited total activity, and all of these, each with a price |
+| Attention (E35, running) | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited activity with room for more cells, and combinations, each with a price |

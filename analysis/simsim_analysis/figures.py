@@ -502,6 +502,21 @@ def e34(res, _):
     ]
 
 
+def e35(res, _):
+    rows = res["rows"]
+    kinds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c[0].upper() + c[1:]
+    moved = []
+    for i, c in enumerate(kinds):
+        moved += [group(f"{name(c)}: matching cue", col(rows, "match", c), i), group("  other cues", col(rows, "rest", c), 7)]
+    size = [2, 4, 8, 16, 32]
+    return [
+        strip("How far answers move when one past event is changed", "change", moved, "0 means no change, and 1 means that the new answer has nothing in common with the old one."),
+        lines("Score by number of pairs to keep", "Pairs (log2: 1 is 2 pairs, 5 is 32)", "Match with the right content", [line(name(c), range(1, 6), [[x["metrics"][f"score{n}"] for n in size] for x in rows if x["cond"] == c], i) for i, c in enumerate(kinds)], "Networks evolved with 4, 8, and 16 pairs. The average of all contents scores 0.71 with 2 pairs and 0.18 with 32."),
+        strip("Upkeep of the wiring", "projections", [group(name(c), col(rows, "upkeep", c), i) for i, c in enumerate(kinds)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34, "E35": e35}
