@@ -30,6 +30,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 17 | Which assumptions does attention need, and does evolution find it in neurons? | E35 | Recorded. Connections that change within seconds are enough, and nothing else tried here is. Next, fast connections in growing brains with several lessons |
 | 18 | Can networks with fast connections keep three lessons for a long life, at a much lower cost than a transformer? | E37 | Running. This was the main weakness of the brains in E32 |
 | 19 | Does the attention circuit help with a task it did not evolve for? | E39 | Running. This is the third check for a motif |
+| 20 | What does a price for growing tissue do to the shape of a body? | E40 | Running. Growth was free until now |
 
 ### Control before neurons
 

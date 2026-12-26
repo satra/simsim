@@ -8,6 +8,15 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with a price for growth
+
+One or two lineages per setting, not evidence. They set the prices in E40.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Food worth 100 J, as in the first plan | A body of 6 kg used 2,000 J in 8 s, twenty times the worth of an item, so no gait could pay | An item is worth 2,000 J, and growth costs 200 J for each kilogram |
+| The new prices, 30 generations | Bodies that pay for growth weighed 0.4 and 0.8 kg, and those that pay only for running 1.4 and 1.7 kg. The light ones covered as much ground | Settings for E40, with more generations |
+
 ## December 26, 2026: trial runs with carrying over
 
 One lineage per setting, not evidence. They set up E39.

@@ -36,5 +36,6 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | Question | Assumptions compared |
 | --- | --- |
 | Bodies with joints and any number of limbs (E36, running) | One kind of part, with gravity and friction, with and without a beat in the muscles, and with and without joints in the limbs |
+| A price for growth (E40, running) | The same parts on land, with no price, a price on running, and a price on running and growth |
 | Gliding and flight (E38, running) | The same parts, leaping from a height, in four media from air to nearly half the density of water |
 | Three lessons in one long life (E37, running) | Small areas of cells with and without connections that change within seconds, against transformers |
