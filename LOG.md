@@ -2,6 +2,10 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: the order of tasks
+
+- **Worked.** Nine of ten lineages turned toward food when it lay to the side from the first generation, and four of ten when it lay ahead first (E44). The easier start did harm.
+
 ## December 26, 2026: bodies like plants
 
 - **Worked.** On sunlight alone, grown bodies became broad, flat, and still in all six lineages, with 99% leaf. On food they stayed compact, and most walked (E43).
