@@ -41,5 +41,6 @@
  "E40": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]},
  "E41": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]},
  "E42": {"world": ["Choice"], "growth": ["Areas", "Recurrent network"]},
- "E43": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]}
+ "E43": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]},
+ "E44": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]}
 }

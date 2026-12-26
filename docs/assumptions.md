@@ -44,3 +44,4 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | Question | Assumptions compared |
 | --- | --- |
 | Shapes from sources of energy (E43, running) | Grown bodies that live on food, on sunlight, or on both. Light falls on the ground that a body covers, and tissue is divided between leaf and gut |
+| The need to turn, early or late (E44, running) | The same grown bodies, with food at the side from the first generation or only in the second half |

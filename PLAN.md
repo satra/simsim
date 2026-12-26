@@ -34,6 +34,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 21 | Do jointed bodies turn toward food once muscles report their length, or once cells keep themselves sensitive? | E41 | Recorded. Neither helped. Most lineages steer when food lies to the side from the first generation |
 | 22 | Do evolved networks still learn for less energy when the trained network never reads its past again? | E42 | Recorded. No. A small trained network with gated units needs about 1/12 of the operations per gain. Next, how few lives and how little information learning needs, and a higher price on operations in evolution |
 | 23 | Does the source of energy decide the shape of a grown body and whether it moves? | E43 | Running. Food, sunlight, and both, with leaves as one more use of tissue |
+| 24 | Do bodies turn toward food more often when they need to turn from the first generation? | E44 | Running. E36 and E41 suggest so, but they are two experiments |
 
 ### Control before neurons
 
