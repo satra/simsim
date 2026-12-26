@@ -8,6 +8,15 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with carrying over
+
+One lineage per setting, not evidence. They set up E39.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Lessons, starting from a population that had evolved recall | Worked at once. The better quarter scored 0.83 in the first generation, and random genes scored 0.09 | Main condition |
+| Lessons, starting from a population that had evolved to answer with averages | Slower than random genes. It scored 0.30 after 40 generations | Kept as a control |
+
 ## December 26, 2026: trial runs with water and air
 
 One or two lineages per setting, not evidence. They set up E38.

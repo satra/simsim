@@ -29,6 +29,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 16 | Does one world with several sources of energy split into different bodies and ways of living? | E34 | Recorded for the flat world, and running again with a corrected measure. Yes, if being good at one source costs ability on the others. The sources move to grown bodies next |
 | 17 | Which assumptions does attention need, and does evolution find it in neurons? | E35 | Recorded. Connections that change within seconds are enough, and nothing else tried here is. Next, fast connections in growing brains with several lessons |
 | 18 | Can networks with fast connections keep three lessons for a long life, at a much lower cost than a transformer? | E37 | Running. This was the main weakness of the brains in E32 |
+| 19 | Does the attention circuit help with a task it did not evolve for? | E39 | Running. This is the third check for a motif |
 
 ### Control before neurons
 
@@ -230,7 +231,7 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
 | 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11, E24 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
-| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23, E25, E30, E32, E35, E37 | Learning evolves in at least half of the seeds |
+| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23, E25, E30, E32, E35, E37, E39 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12, E26 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15, E21 | Living genomes beat a neutral shadow |
 | 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16, E22 | Evolved bodies steer to light, also at finer time steps |
