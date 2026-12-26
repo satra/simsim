@@ -41,5 +41,6 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 
 | Question | Assumptions compared |
 | --- | --- |
+| Shapes from sources of energy (E43, running) | Grown bodies that live on food, on sunlight, or on both. Light falls on the ground that a body covers, and tissue is divided between leaf and gut |
 | The energy of learning against recurrent networks (E42, running) | Evolved networks with fast connections, against small networks that are trained on correct answers and never read their past again |
 | Jointed bodies that turn toward food (E41, running) | The same bodies on land, with a sense of joint angle, with cells that keep themselves sensitive, with both, and with neither |

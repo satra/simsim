@@ -18,7 +18,7 @@ export const grown = {
   setup(sliders, champions, seed) {
     this.seed = seed;
     const best = (champions.E36 || []).filter((c) => /beat$/.test(c.cond) && !/no beat/.test(c.cond)).sort((a, b) => b.metrics.progress - a.metrics.progress).slice(0, 8);
-    for (const c of best) this.options.push([`Evolved, E36 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${c.metrics.pairs} pairs of limbs`, Float64Array.from(c.genome), /one-piece/.test(c.cond) ? 1 : 8]);
+    for (const c of best) this.options.push([`Evolved, E36 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${c.metrics.pairs} ${c.metrics.pairs === 1 ? "pair" : "pairs"} of limbs`, Float64Array.from(c.genome), /one-piece/.test(c.cond) ? 1 : 8]);
     const leapers = (champions.E38 || []).filter((c) => /20$|100$|400$/.test(c.cond)).sort((a, b) => b.metrics.gained - a.metrics.gained);
     for (const [k, medium] of [["medium of 20", 1], ["medium of 100", 2], ["medium of 400", 3]])
       for (const c of leapers.filter((x) => x.cond === k).slice(0, 2)) this.options.push([`Leaps from 5 m, E38 seed ${c.seed}, ${k}, ${c.metrics.gained.toFixed(1)} m`, Float64Array.from(c.genome), 8, medium]);

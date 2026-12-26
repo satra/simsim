@@ -29,6 +29,17 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with grown bodies on sunlight
+
+One lineage per setting with a third of the usual budget, not evidence. They set up E43.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Sunlight as the only source | A body of 17 flat parts that covered 0.54 square meters and stood still, with 93% leaf | Main condition |
+| Food and strong sunlight | Nearly the same body, with 99% leaf | A group of its own |
+| Food alone, or with weak sunlight, and prices from early on | One small part that did not move | Prices start later |
+| Food alone, three lineages with the full budget and later prices | One moved, and two became small parts that hardly moved | Food is worth twice as much, 4,000 J an item, and sunlight is raised with it |
+
 ## December 26, 2026: trial runs with trained networks of constant cost
 
 One or two networks per setting, not evidence. They set up E42.

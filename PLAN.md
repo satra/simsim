@@ -33,6 +33,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 20 | What does a price for growing tissue do to the shape of a body? | E40 | Recorded. A price on running makes bodies about eight times lighter. The added price for growth had no clear effect at this size |
 | 21 | Do jointed bodies turn toward food once muscles report their length, or once cells keep themselves sensitive? | E41 | Running. In E36 the motor cells of jointed bodies were stuck at the end of their range |
 | 22 | Do evolved networks still learn for less energy when the trained network never reads its past again? | E42 | Running. Transformers are the costly case, and recurrent networks were not compared before |
+| 23 | Does the source of energy decide the shape of a grown body and whether it moves? | E43 | Running. Food, sunlight, and both, with leaves as one more use of tissue |
 
 ### Control before neurons
 
