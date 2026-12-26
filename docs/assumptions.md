@@ -36,7 +36,7 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 
 | Question | Assumptions compared |
 | --- | --- |
-| A sense of muscle length and joint angle (next) | The same bodies on land, with and without that sense |
+| Jointed bodies that turn toward food (E41, running) | The same bodies on land, with a sense of joint angle, with cells that keep themselves sensitive, with both, and with neither |
 | A price for growth (E40, running) | The same parts on land, with no price, a price on running, and a price on running and growth |
 | Gliding and flight (E38, running) | The same parts, leaping from a height, in four media from air to nearly half the density of water |
 | Three lessons in one long life (E37, running) | Small areas of cells with and without connections that change within seconds, against transformers |

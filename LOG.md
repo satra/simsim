@@ -14,6 +14,16 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with jointed bodies that steer
+
+One or two lineages per setting with a third of the usual budget, not evidence. They set up E41.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Food at the side from the first generation | A clearer use of light in the one pair of runs that compares it. Bodies covered less ground | Used in every group of E41 |
+| A sense of joint angle | One lineage gained 2.1 m, another 0.6 m. With the sense removed, these champions did as well | A group of its own |
+| Scaled inputs, shifted thresholds, or both, before birth | Motor cells spent less time at the end of their range. Gains on the food were mixed, from -0.4 to 1.5 m | Both together, as a group of its own |
+
 ## December 26, 2026: trial runs with a price for growth
 
 One or two lineages per setting, not evidence. They set the prices in E40.
