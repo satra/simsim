@@ -32,6 +32,7 @@ Set on December 23, 2026. The order below is the order of work.
 | 19 | Does the attention circuit help with a task it did not evolve for? | E39 | Running. This is the third check for a motif |
 | 20 | What does a price for growing tissue do to the shape of a body? | E40 | Running. Growth was free until now |
 | 21 | Do jointed bodies turn toward food once muscles report their length, or once cells keep themselves sensitive? | E41 | Running. In E36 the motor cells of jointed bodies were stuck at the end of their range |
+| 22 | Do evolved networks still learn for less energy when the trained network never reads its past again? | E42 | Running. Transformers are the costly case, and recurrent networks were not compared before |
 
 ### Control before neurons
 

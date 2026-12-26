@@ -14,6 +14,17 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with trained networks of constant cost
+
+One or two networks per setting, not evidence. They set up E42.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Eight gated units, one ready-made token per trial | Kept three lessons over 1,000 trials with scores of 0.84 and 0.93, at 632 operations per trial. Evolved networks used about 5,800 in E37 | The main comparison |
+| Linear attention, the same tokens | Full score over 32 trials, and 0.59 and 0.67 over 1,000 | A group of its own |
+| Eight gated units on the raw stream | 0.57 after 1,500 batches of training and 0.69 after 3,000, at 3,296 operations per trial | A group of its own, with 3,000 batches |
+| Linear attention on the raw stream | Did not learn in 1,500 batches | Left out. This says little about linear attention, since only one way of training was tried |
+
 ## December 26, 2026: trial runs with jointed bodies that steer
 
 One or two lineages per setting with a third of the usual budget, not evidence. They set up E41.
