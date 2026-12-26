@@ -484,6 +484,24 @@ def e33(res, _):
     ]
 
 
+def e34(res, _):
+    rows = res["rows"]
+    kinds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c[0].upper() + c[1:]
+    t = [s["t"] for s in rows[0]["series"]]
+    pick = lambda k, conds=kinds: [line(name(c), t, [[s[k] for s in x["series"]] for x in rows if x["cond"] == c], i) for i, c in enumerate(conds)]
+    main, fade = kinds[0], kinds[3]
+    diet = lambda c: [line(n, t, [[s["share"][k] for s in x["series"]] for x in rows if x["cond"] == c], i) for i, (n, k) in enumerate((("Sunlight", 0), ("Plants", 1), ("Patches", 2), ("Other creatures", 3)))]
+    speeds = [x["metrics"] for x in rows if x["cond"] == main and x["metrics"]["still"] is not None]
+    return [
+        strip("Different diets at the end", "effective number", [group(name(c), col(rows, "kinds", c), i) for i, c in enumerate(kinds)], "1 means that all creatures eat alike. 4 means equal numbers of specialists for every source."),
+        lines("Creatures living mainly on each source, strong trade-off", "Time, s", "Share of creatures", diet(main)),
+        lines("The same while sunlight fades", "Time, s", "Share of creatures", diet(fade), "Sunlight falls to nothing between 1,800 and 2,400 s."),
+        lines("Number of creatures", "Time, s", "Creatures", pick("n")),
+        strip("Speed by way of living, strong trade-off", "units per second", [group("Live on sunlight", [m["still"] for m in speeds], 0), group("Live on food", [m["moving"] for m in speeds], 1)]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34}

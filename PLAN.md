@@ -23,9 +23,9 @@ Set on December 23, 2026. The order below is the order of work.
 | 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Recorded. Changeable synapses pay with three meanings to learn. Without them, brains learned almost nothing. No lineage kept all three |
 | 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Recorded. A cell that grows longer, in a body that becomes longer. Six of ten lineages got there, and none did in bodies that were long from the start |
 | 12 | Do brains become cheaper than transformers when early lessons have to last for a long life? | E32 | Recorded. Yes for one lesson, at about 1/60 of the operations per gain of a transformer with its whole life in view. With three lessons, brains scored 0.20 against 0.84 |
-| 13 | Which wiring patterns appear again and again, what causes them, and do they carry over to new tasks? | E33 | Running, with center-surround as the first case |
+| 13 | Which wiring patterns appear again and again, what causes them, and do they carry over to new tasks? | E33 | First case recorded. Center-surround wiring evolved in 18 of 20 lineages when activity and long wires both cost energy, and in none by chance |
 | 14 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
-| 15 | Does one world with several sources of energy split into different bodies and ways of living? | Planned | Sunlight, scattered plants, rich patches, and other creatures. Genes trade the use of one against the others |
+| 15 | Does one world with several sources of energy split into different bodies and ways of living? | E34 | Running, in the flat world first. Genes divide one body between leaves, two kinds of gut, and teeth |
 | 16 | Which assumptions does attention need, and does evolution find it in neurons? | Planned | Bare neurons, fast synapses, gating, competition, and all of these, each with a price |
 
 ### Control before neurons
@@ -55,6 +55,19 @@ Center-surround wiring comes first, because much is known about it. Networks tra
 A network has attention when what it takes from the past depends on how well the past matches the present cue. The test looks only at behavior, so it is the same for a brain and a transformer. One past event is changed, and later choices should shift only when the cue matches that event.
 
 Fast Hebbian changes of connections are formally the same as a linear form of attention ([Schlag and colleagues 2021](https://arxiv.org/abs/2102.11174)). Designed models can also build attention from short-term synapses ([Ellwood 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10849393)) or from neurons and astrocytes ([Kozachkov and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10450673)). Whether evolution finds it is open.
+
+### Sources of energy
+
+Until now all food was alike. E34 adds four sources to one world.
+
+| Source | Amount | Place and time | How it is sensed |
+| --- | --- | --- | --- |
+| Sunlight | Weak and steady | Everywhere, shared among leaves in the same place | Not needed |
+| Scattered plants | Small items | Anywhere, and they keep coming back | Light |
+| Rich patches | Four times as much per item | Many items in few places, until they are gone | Heat |
+| Other creatures | What they carry | Where they are | Sound, only when they move |
+
+Four genes divide one body between leaves, two kinds of gut, and teeth. How well an organ works is its share of the body raised to a power. With a power of 2, specialists do better, and with 0.5, a bit of everything does. Leaves slow a body down. After the flat world, the same sources move to the bodies that grow from one kind of part, where area, weight, and strength follow from the shape.
 
 ### Memory
 

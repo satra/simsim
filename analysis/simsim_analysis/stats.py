@@ -48,7 +48,9 @@ def compare(rows: list[dict], spec: dict) -> dict:
     if kind == "within":
         # Average repeated rows of the same seed first (E05 has five senses per seed).
         chosen = [r for r in rows if spec.get("cond") in (None, r["cond"])]
-        seeds = sorted({r["seed"] for r in chosen})
+        # A seed counts only where both sides could be measured.
+        missing = {r["seed"] for r in chosen if None in (r["metrics"][spec["a"]], r["metrics"][spec["b"]])}
+        seeds = sorted({r["seed"] for r in chosen} - missing)
         by = lambda m: [np.mean([r["metrics"][m] for r in chosen if r["seed"] == s]) for s in seeds]
         out = paired(by(spec["a"]), by(spec["b"]))
         out |= {"a": float(np.mean(by(spec["a"]))), "b": float(np.mean(by(spec["b"])))}

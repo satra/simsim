@@ -23,13 +23,13 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | No neurons, only substances that spread between cells | Reactions among substances | Foraging, memory, and learning over short distances | Control over long distances | [E27](e27.html), [E28](e28.html), [E29](e29.html) |
 | No neurons, a body that becomes longer, and cells that can stretch | Length of the cell process | Long cells that carry a signal, in six of ten lineages | The same cells in bodies that were long from the start | [E31](e31.html) |
 | Food that moves at different rates | All wiring | Migration with food of moderate speed | Following fast food | [E21](e21.html) |
+| Scenes where neighbors look alike, costly activity, and costly long wires | One gene for each connection of a cell | Center-surround wiring in 18 of 20 lineages. It was rare or absent when a price, the structure of the scenes, or selection was left out | The pattern from dim light, or from one price alone | [E33](e33.html) |
 | Genes that build, place, and pay for sensors | Sensors and brain | Steering by the evolved sensors | A clear match between sensors and world | [E26](e26.html) |
 
 ## Sets that come next
 
 | Question | Assumptions compared |
 | --- | --- |
-| Center-surround wiring (E33, running) | Few cells, dim light, costly activity, and costly wires, alone and together. Scenes with and without structure. Mutation without selection |
 | Bodies with joints, many legs, or wings | One kind of part, with gravity, friction, air of different thickness, and strength and cost set by size |
-| Several ways of living | One source of energy against several that differ in richness, place, and renewal, with and without a trade-off in using them |
+| Several ways of living (E34, running) | One source of energy against several that differ in richness, place, and renewal, with a strong or a weak trade-off in using them |
 | Attention | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited total activity, and all of these, each with a price |

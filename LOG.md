@@ -8,6 +8,24 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: center-surround wiring
+
+- **Worked.** Center-surround wiring evolved in 18 of 20 lineages when activity and long wires both cost energy, and in none of 20 without selection (E33).
+- **Surprise.** Neither price alone was enough. A price on activity gave a scattered pattern that worked as well, and a price on wires gave single wires (E33).
+- **Mixed.** Few cells alone led to the pattern in 7 of 20, less reliably than published networks suggest (E33).
+
+## December 26, 2026: trial runs with several sources of energy
+
+One or two worlds per setting, not evidence. They set the supplies in E34.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Random foragers with equal organs | Failed. All starved, and new arrivals kept the world alive | Start from evolved foragers with varied organs |
+| Weak sunlight | Nobody lived on it | More light. In one world more than half of the creatures then lived on it and hardly moved |
+| A trade-off that favors specialists | Two or three kinds of specialists live side by side | Main condition |
+| A trade-off that favors a bit of everything | Most creatures lived on mixed food | Comparison |
+| Plants as the only supply | Surprise. A second kind evolved that lived on other creatures | Kept, and different diets are counted as an effective number |
+
 ## December 26, 2026: trial runs with center-surround wiring
 
 Two lineages per setting, not evidence. They set the prices and the definition of the pattern in E33.
