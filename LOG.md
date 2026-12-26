@@ -2,6 +2,17 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: trial runs with long lives
+
+One or two seeds each, not evidence. They set up E32. Choices are tasted only in the first trials, and the lesson has to last for the rest of life.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Brains with one meaning (2 runs) | One brain of 8 cells kept its lesson over 3,200 trials without a loss. The other fell from 0.90 to 0.50 | Tests go to 1,000 trials |
+| Brains with three meanings (2 runs, 80 generations) | Poor, with scores of 0.10 and 0.28 | 160 generations in E32 |
+| Transformer that looks back over its whole life | Learns one and three meanings, and keeps them over 1,000 trials | None |
+| Transformer that sees only the last 8 trials (2 runs) | Surprise. It kept one meaning for hundreds of trials by copying its own past choices. It had not learned three | Three times as much training |
+
 ## December 23, 2026: the first neurons
 
 - **Worked.** Cells with a long process evolved in six of ten lineages, step by step, as their bodies became longer (E31). They gathered 9 to 22 items per life, and almost nothing when the process was cut.

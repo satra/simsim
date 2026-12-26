@@ -22,7 +22,8 @@ Set on December 23, 2026. The order below is the order of work.
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Recorded. They keep the useful sensor, and lose the rest slowly or not at all |
 | 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Recorded. Changeable synapses pay with three meanings to learn. Without them, brains learned almost nothing. No lineage kept all three |
 | 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Recorded. A cell that grows longer, in a body that becomes longer. Six of ten lineages got there, and none did in bodies that were long from the start |
-| 12 | Do brains become cheaper than transformers when a life holds more trials than a short window can cover? | Planned | Follows from E20 and E30 |
+| 12 | Do brains become cheaper than transformers when early lessons have to last for a long life? | E32 | Running. Lives with up to 1,000 trials after the last taste |
+| 13 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
 
 ### Control before neurons
 
@@ -176,7 +177,7 @@ Each stage has a question, a hypothesis written before the run, a control, a mea
 | 1. Regimes | Where between silence and irregular activity is memory largest? | E01 | The solver reproduces the known transition at coupling 1 |
 | 2. Forage | Does a grown brain evolve to find food, and does growth beat listing each connection? | E02, E11, E24 | Evolved genomes beat shuffled ones by 2 items per life |
 | 3. Price | When should energy costs begin? | E03 | Movement survives full price |
-| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23, E25, E30 | Learning evolves in at least half of the seeds |
+| 4. Learn and remember | Does within-life learning evolve, where is it stored, when does it start, and what does it cost? | E04, E09, E14, E17 to E20, E23, E25, E30, E32 | Learning evolves in at least half of the seeds |
 | 5. Sense | What happens to a tuned brain when the physics of the signal changes? | E05, E12, E26 | Descendants recover, or a fresh start is shown to be better |
 | 6. Compete | Do food, competition, and chance alone improve behavior, and when do populations die out? | E06, E07, E15, E21 | Living genomes beat a neutral shadow |
 | 7. Move | Can the same genome format control a 3D body? | E08, E10, E13, E16, E22 | Evolved bodies steer to light, also at finer time steps |
