@@ -38,10 +38,10 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | Grown bodies on land that pay for running, or for running and growth | Shape, joints, wiring | Bodies about eight times lighter that gain as much ground | A clear effect of the price for growth | [E40](e40.html) |
 | Jointed bodies with food at the side from the first generation, with and without a sense of joint angle and cells that stay sensitive | Shape, joints, wiring | Turning toward food by light, in 15 of 24 lineages | A benefit from either addition | [E41](e41.html) |
 | Three cues to learn, small networks trained on correct answers that never read their past again | Nothing, since these are trained | The same lessons for about 1/12 of the operations | An advantage in energy for evolved networks | [E42](e42.html) |
+| Grown bodies that live on food, on sunlight, or on both, with light falling on the ground that a body covers | Shape, joints, wiring, and the share of leaf | Broad, flat, still bodies on sunlight, and compact ones that walk on food | Two ways of living side by side when each creature lives alone. All chose light | [E43](e43.html) |
 
 ## Sets that come next
 
 | Question | Assumptions compared |
 | --- | --- |
-| Shapes from sources of energy (E43, running) | Grown bodies that live on food, on sunlight, or on both. Light falls on the ground that a body covers, and tissue is divided between leaf and gut |
 | The need to turn, early or late (E44, running) | The same grown bodies, with food at the side from the first generation or only in the second half |

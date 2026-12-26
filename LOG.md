@@ -2,6 +2,11 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: bodies like plants
+
+- **Worked.** On sunlight alone, grown bodies became broad, flat, and still in all six lineages, with 99% leaf. On food they stayed compact, and most walked (E43).
+- **Not expected.** With food and sunlight together, all 12 lineages gave up food, also when the light was weak (E43).
+
 ## December 26, 2026: a fairer comparison, and bodies that turn
 
 - **Failed for evolution.** A small trained network with gated units kept three lessons at about 1/12 of the operations per gain of the evolved networks (E42). The advantage over transformers comes from not reading the past again, and other networks have it too.
