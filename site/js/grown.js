@@ -2,6 +2,8 @@
 import { CreatureWorld, describe, developCreature, randomCreature } from "../engine/creature.js";
 import { mutate } from "../engine/genome.js";
 import { RNG } from "../engine/rng.js";
+import { settle } from "../engine/settle.js";
+import { SENSING_SIZE, SensingWorld, developSensing } from "../engine/stretch.js";
 import { css, fit } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
@@ -13,15 +15,27 @@ const LIGHTS = [0.55, 1, 0.8, 0.7, 0.75, 0.85];
 
 const shade = (hex, k) => `rgb(${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k)).join()})`;
 
+const pairs = (n) => `${n} ${n === 1 ? "pair" : "pairs"} of limbs`;
+
 export const grown = {
   world: null, genome: null, paused: false, yaw: -0.8, pitch: 0.4, trail: [], frames: 0, options: [],
   setup(sliders, champions, seed) {
     this.seed = seed;
     const best = (champions.E36 || []).filter((c) => /beat$/.test(c.cond) && !/no beat/.test(c.cond)).sort((a, b) => b.metrics.progress - a.metrics.progress).slice(0, 8);
-    for (const c of best) this.options.push([`Evolved, E36 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${c.metrics.pairs} ${c.metrics.pairs === 1 ? "pair" : "pairs"} of limbs`, Float64Array.from(c.genome), /one-piece/.test(c.cond) ? 1 : 8]);
+    for (const c of best) this.options.push([`Evolved, E36 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${pairs(c.metrics.pairs)}`, Float64Array.from(c.genome), /one-piece/.test(c.cond) ? 1 : 8]);
     const leapers = (champions.E38 || []).filter((c) => /20$|100$|400$/.test(c.cond)).sort((a, b) => b.metrics.gained - a.metrics.gained);
     for (const [k, medium] of [["medium of 20", 1], ["medium of 100", 2], ["medium of 400", 3]])
       for (const c of leapers.filter((x) => x.cond === k).slice(0, 2)) this.options.push([`Leaps from 5 m, E38 seed ${c.seed}, ${k}, ${c.metrics.gained.toFixed(1)} m`, Float64Array.from(c.genome), 8, medium]);
+    // Bodies that can feel their joints, or whose cells were settled before birth.
+    const steering = (champions.E41 || []).slice().sort((a, b) => b.metrics.progress - a.metrics.progress).slice(0, 5);
+    for (const c of steering) {
+      const settled = /sensitive|both/.test(c.cond);
+      this.options.push([`Turns to food, E41 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${pairs(c.metrics.pairs)}`, Float64Array.from(c.genome), 8, undefined,
+        { joints: /joint|both/.test(c.cond), develop: (g) => (settled ? settle(developSensing(g)) : developSensing(g)) }]);
+    }
+    for (const cond of ["sunlight", "food"])
+      for (const c of (champions.E43 || []).filter((x) => x.cond === cond).sort((a, b) => b.metrics.fitness - a.metrics.fitness).slice(0, 3))
+        this.options.push([`Lives on ${cond}, E43 seed ${c.seed}, ${c.metrics.mass.toFixed(1)} kg, ${Math.round(100 * c.metrics.leaf)}% leaf`, Float64Array.from(c.genome), 8, undefined, { joints: false, develop: (g) => developSensing(g.subarray(0, SENSING_SIZE)) }]);
     this.options.push(["Random genes", null, 8]);
     $("g-who").innerHTML = this.options.map(([n], i) => `<option value="${i}">${n}</option>`).join("");
     this.values = sliders($("g-ctl"), [
@@ -59,16 +73,17 @@ export const grown = {
     input.dispatchEvent(new Event("input"));
   },
   pick() {
-    const [, genome, limb, leap] = this.options[$("g-who").value];
+    const [, genome, limb, leap, kind] = this.options[$("g-who").value];
     this.leap = leap;
     this.set("medium", leap ?? 0);
     this.genome = genome ?? randomCreature(new RNG(this.seed()));
     this.limb = limb;
+    this.kind = kind;
     this.start();
   },
   start() {
-    const ph = developCreature(this.genome, { limb: this.limb });
-    this.world = new CreatureWorld(ph, new RNG(this.seed()), { ...this.physics(), rhythm: $("g-beat").checked, foodAngle: this.leap ? 0.4 : 1.2, ...(this.leap ? { height: 5, foodDist: 12 } : {}), price: 0, substeps: 8, lesion: $("g-light").checked ? null : [0] });
+    const ph = this.kind ? this.kind.develop(this.genome) : developCreature(this.genome, { limb: this.limb });
+    this.world = new (this.kind ? SensingWorld : CreatureWorld)(ph, new RNG(this.seed()), { ...this.physics(), joints: this.kind?.joints, rhythm: $("g-beat").checked, foodAngle: this.leap ? 0.4 : 1.2, ...(this.leap ? { height: 5, foodDist: 12 } : {}), price: 0, substeps: 8, lesion: $("g-light").checked ? null : [0] });
     this.trail = [];
     this.focus = this.world.c.slice();
     const d = describe(ph);

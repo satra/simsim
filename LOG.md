@@ -2,6 +2,13 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: a fairer comparison, and bodies that turn
+
+- **Failed for evolution.** A small trained network with gated units kept three lessons at about 1/12 of the operations per gain of the evolved networks (E42). The advantage over transformers comes from not reading the past again, and other networks have it too.
+- **Worked.** Jointed bodies turned toward food in 15 of 24 lineages once food lay to the side from the first generation (E41). In E36 it was 0 of 8.
+- **Wrong guess.** Motor cells stuck at the end of their range were not the cause of the failure in E36. Freeing them did not help (E41).
+- **No clear effect.** A sense of joint angle (E41).
+
 ## December 26, 2026: energy sources and the price of a body
 
 - **Worked.** With several sources and a strong trade-off, 8 of 10 worlds split into specialists for plants and for rich patches (E34, recorded again with a corrected count).
