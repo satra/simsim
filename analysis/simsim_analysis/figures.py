@@ -469,6 +469,21 @@ def e32(res, _):
     ]
 
 
+def e33(res, _):
+    rows = res["rows"]
+    kinds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c[0].upper() + c[1:]
+    share = [group(name(c), [sum(col(rows, "motif", c)) / len(col(rows, "motif", c))], i % 8) for i, c in enumerate(kinds)]
+    shown = ["costly activity", "costly wires", "both costs", "both costs, no structure"]
+    gens = [t[0] for t in rows[0]["track"]]
+    return [
+        strip("Share of lineages with center-surround wiring", "share", share, "Distance alone explains at least 60% of the pattern, and the opposite sign around the center adds up to at least a quarter of the center."),
+        lines("Strength of connections by distance from the center", "Distance, receptors", "Strength, center = 1", [line(name(c), range(4), [[r(v / x["profile"][0]) for v in x["profile"]] for x in rows if x["cond"] == c], i) for i, c in enumerate(shown)]),
+        lines("Share of the wiring explained by distance alone, over generations", "Generation", "Share", [line(name(c), gens, [[t[1] for t in x["track"]] for x in rows if x["cond"] == c], i) for i, c in enumerate(shown)]),
+        strip("A new task after 50 lessons", "correlation", [group(name(c), col(rows, "learned", c), i % 8) for i, c in enumerate(kinds)], "A reader behind the wiring learns the strength of a small item at one place. Output is scaled to equal power."),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33}

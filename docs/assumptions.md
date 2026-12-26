@@ -1,0 +1,35 @@
+# Assumptions
+
+What each set of runs takes as given, what it leaves to evolution, and what emerged. A structure that appears only under one set points to the assumption that causes it. This page is written by hand from the recorded experiments.
+
+## Given in every run
+
+- **Inheritance.** A genome is a vector of numbers. Children get it with random changes, sometimes mixed from two parents.
+- **Selection.** Those with more energy, or a better score, leave more children.
+- **Growth.** Unless the table says otherwise, genes set rules that build the connections, and do not list them one by one.
+- **Cells.** A cell sums its inputs, leaks, and has a bounded output. Spikes, dendrites, and most of chemistry are left out.
+- **Price.** Tissue, activity, and connections cost energy, except where a run tests the price itself.
+
+## Sets tried so far
+
+| Assumed | Left to evolution | What emerged | What did not | Runs |
+| --- | --- | --- | --- | --- |
+| Food, light from food, and brains grown by rules | All wiring | Gathering food, often without the use of light | Reliable steering by light | [E02](e02.html) |
+| The same, with both halves of the body grown alike and a rule of its own for crossing the midline | All wiring | Steering by light in all ten lineages | A benefit in open competition | [E11](e11.html), [E15](e15.html) |
+| No stated goal, only shared food and energy | Which creatures persist | Better foraging in all 12 worlds | | [E07](e07.html) |
+| Cues that change meaning within or between lives | What holds the past | Memory and learning, in activity, cells, or synapses | One required kind of store | [E17](e17.html), [E18](e18.html), [E19](e19.html) |
+| Cues that never change, or change on every trial | The same | Nothing learned within a life | Learning | [E19](e19.html) |
+| Three cues to learn in one life | The same | A clear need for connections that can change | High scores | [E30](e30.html), [E32](e32.html) |
+| No neurons, only substances that spread between cells | Reactions among substances | Foraging, memory, and learning over short distances | Control over long distances | [E27](e27.html), [E28](e28.html), [E29](e29.html) |
+| No neurons, a body that becomes longer, and cells that can stretch | Length of the cell process | Long cells that carry a signal, in six of ten lineages | The same cells in bodies that were long from the start | [E31](e31.html) |
+| Food that moves at different rates | All wiring | Migration with food of moderate speed | Following fast food | [E21](e21.html) |
+| Genes that build, place, and pay for sensors | Sensors and brain | Steering by the evolved sensors | A clear match between sensors and world | [E26](e26.html) |
+
+## Sets that come next
+
+| Question | Assumptions compared |
+| --- | --- |
+| Center-surround wiring (E33, running) | Few cells, dim light, costly activity, and costly wires, alone and together. Scenes with and without structure. Mutation without selection |
+| Bodies with joints, many legs, or wings | One kind of part, with gravity, friction, air of different thickness, and strength and cost set by size |
+| Several ways of living | One source of energy against several that differ in richness, place, and renewal, with and without a trade-off in using them |
+| Attention | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited total activity, and all of these, each with a price |

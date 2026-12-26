@@ -29,7 +29,7 @@ STATES = {
 }
 LAB = ("E02", "E10", "E11", "E13", "E16", "E21", "E22", "E26", "E27", "E31")  # champions that the simulator offers
 LAB_PART = {"E27": ("beside, without", 54), "E31": ("growing body", None)}  # only these groups, and only the first genes
-NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("principles.html", "Principles")]
+NAV = [("index.html", "Results"), ("lab.html", "Simulator"), ("log.html", "Log"), ("plan.html", "Plan"), ("assumptions.html", "Assumptions"), ("principles.html", "Principles")]
 
 
 def esc(s) -> str:
@@ -39,7 +39,7 @@ def esc(s) -> str:
 def md(text: str) -> str:
     out = markdown.markdown(text, extensions=["tables", "fenced_code", "toc", "sane_lists"])
     out = re.sub(r"(<table>.*?</table>)", r'<div class="scroll">\1</div>', out, flags=re.S)
-    for src, dst in {"PLAN.md": "plan.html", "LOG.md": "log.html", "docs/principles.md": "principles.html"}.items():
+    for src, dst in {"PLAN.md": "plan.html", "LOG.md": "log.html", "docs/principles.md": "principles.html", "docs/assumptions.md": "assumptions.html"}.items():
         out = out.replace(f'href="{src}"', f'href="{dst}"')
     return out
 
@@ -243,6 +243,7 @@ def build() -> dict:
     table = f"<h2>Recorded experiments</h2><div class=scroll><table class=wide><thead><tr><th>ID</th><th>Experiment</th><th>Hypothesis</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>"
     page("log.html", "Log", f"<article class='doc'>{md(log).replace('</p>', '</p>' + table, 1)}</article>")
     page("plan.html", "Plan", f"<article class='doc'>{md((ROOT / 'PLAN.md').read_text(encoding='utf-8'))}</article>")
+    page("assumptions.html", "Assumptions", f"<article class='doc'>{md((ROOT / 'docs' / 'assumptions.md').read_text(encoding='utf-8'))}</article>")
     principles = md((ROOT / "docs" / "principles.md").read_text(encoding="utf-8"))
     principles = re.sub(r'<h3 id="[^"]*">([A-Z]\d+)\.', lambda m: f'<h3 id="{m[1].lower()}">{m[1]}.', principles)
     table = evidence({r["id"]: standing(r, analyses[r["id"]]) for r in results})

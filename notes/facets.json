@@ -30,5 +30,6 @@
  "E29": {"world": ["Choice"], "growth": ["No neurons", "Mirrored"]},
  "E30": {"world": ["Choice"], "growth": ["No neurons", "Mirrored"]},
  "E31": {"world": ["Flat"], "growth": ["No neurons"]},
- "E32": {"world": ["Choice"], "growth": ["Mirrored"]}
+ "E32": {"world": ["Choice"], "growth": ["Mirrored"]},
+ "E33": {"world": ["Scenes"], "growth": ["Shared rule"]}
 }

@@ -3,6 +3,7 @@
 simsim evolves small nervous systems in simulated worlds. A genome grows a matrix of connections, a body senses and moves, and energy decides who persists.
 
 - [Plan](PLAN.md): stages, hypotheses, controls, and assumptions
+- [Assumptions](docs/assumptions.md): what each set of runs takes as given, and what emerged
 - [Principles](docs/principles.md): the biology it draws on, with sources and disputes
 - [Log](LOG.md): what worked and what did not
 - [Site](https://satra.github.io/simsim/): results and a simulator that runs in the browser

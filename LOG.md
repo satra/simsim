@@ -2,6 +2,25 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: long lives
+
+- **Worked, for one lesson.** Seven of eight lineages kept a lesson from their first trials for 1,000 trials, at a constant cost per trial (E32). A transformer with its whole life in view spent about 60 times as many operations per gain.
+- **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
+- **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
+
+## December 26, 2026: trial runs with center-surround wiring
+
+Two lineages per setting, not evidence. They set the prices and the definition of the pattern in E33.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| No limits, or dim light alone | No pattern. Very different wirings do equally well | Kept as controls |
+| A price on activity alone | Neighbors are subtracted, but the wiring is scattered and not round | Kept, to separate the two costs |
+| A price on wires alone | Each cell keeps a single wire | Kept, to separate the two costs |
+| Both prices | A round center with an opposed ring in most runs | Main condition |
+| Few cells and no price | A wide center with an opposed ring | Added as a comparison |
+| 200 generations | Some lineages were still improving | 2,000 generations |
+
 ## December 26, 2026: trial runs with long lives
 
 One or two seeds each, not evidence. They set up E32. Choices are tasted only in the first trials, and the lesson has to last for the rest of life.

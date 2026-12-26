@@ -22,8 +22,11 @@ Set on December 23, 2026. The order below is the order of work.
 | 9 | Do genes that decide which sensors are built, and where, find the useful ones and drop the rest? | E26 | Recorded. They keep the useful sensor, and lose the rest slowly or not at all |
 | 10 | What do neurons and changeable synapses add to learning, if bodies without them also learn? | E30 | Recorded. Changeable synapses pay with three meanings to learn. Without them, brains learned almost nothing. No lineage kept all three |
 | 11 | How could the first neurons arise, if a whole brain at once is never kept? | E31 | Recorded. A cell that grows longer, in a body that becomes longer. Six of ten lineages got there, and none did in bodies that were long from the start |
-| 12 | Do brains become cheaper than transformers when early lessons have to last for a long life? | E32 | Running. Lives with up to 1,000 trials after the last taste |
-| 13 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
+| 12 | Do brains become cheaper than transformers when early lessons have to last for a long life? | E32 | Recorded. Yes for one lesson, at about 1/60 of the operations per gain of a transformer with its whole life in view. With three lessons, brains scored 0.20 against 0.84 |
+| 13 | Which wiring patterns appear again and again, what causes them, and do they carry over to new tasks? | E33 | Running, with center-surround as the first case |
+| 14 | Can bodies with joints, many legs, or wings grow from one kind of part, with physics setting what each shape costs and does? | Next | Replaces the fixed four-legged design. Growth itself will cost energy |
+| 15 | Does one world with several sources of energy split into different bodies and ways of living? | Planned | Sunlight, scattered plants, rich patches, and other creatures. Genes trade the use of one against the others |
+| 16 | Which assumptions does attention need, and does evolution find it in neurons? | Planned | Bare neurons, fast synapses, gating, competition, and all of these, each with a price |
 
 ### Control before neurons
 
@@ -36,6 +39,22 @@ The body is a sheet of eight cells, two across and four from front to back. Each
 - **Questions for the results.** Where neurons pay, whether they take over or add to the older control, and whether bodies without them can hold a cue or learn what it means.
 - **Gradual origin (E31).** In E27 one gene built a whole brain, and no lineage kept it. In E31 the front cells can grow a process, one signal that acts on cells farther back. Length is a single gene that starts at zero and costs energy for every row. The body also becomes longer over generations, so that a slightly longer process helps at every point on the way. Six of ten lineages evolved one. Next, such cells need synapses that can change, and more than one signal, to become a network.
 - **Left out.** Growth, metabolism beyond one energy store, contact between cells through springs, and slow gene state. These follow if the simple sheet falls short.
+
+### Motifs
+
+A motif here is a wiring pattern that passes three checks.
+
+1. **It recurs.** Unrelated lineages reach it far more often than the same mutations do without selection.
+2. **It has a cause.** It goes away when a limit, a need, or the structure of the world is removed.
+3. **It carries over.** In a task it did not evolve for, it helps learning more than other wiring does.
+
+Center-surround wiring comes first, because much is known about it. Networks trained to recognize images develop it when few cells carry the output of the eye ([Lindsey and colleagues 2019](https://arxiv.org/abs/1901.00945)). A developmental model grew it from random activity and Hebbian changes, with no visual input ([Linsker 1986](https://pmc.ncbi.nlm.nih.gov/articles/PMC386748)). Mirrored wiring of the two sides (E11) and attention follow.
+
+### Attention
+
+A network has attention when what it takes from the past depends on how well the past matches the present cue. The test looks only at behavior, so it is the same for a brain and a transformer. One past event is changed, and later choices should shift only when the cue matches that event.
+
+Fast Hebbian changes of connections are formally the same as a linear form of attention ([Schlag and colleagues 2021](https://arxiv.org/abs/2102.11174)). Designed models can also build attention from short-term synapses ([Ellwood 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10849393)) or from neurons and astrocytes ([Kozachkov and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10450673)). Whether evolution finds it is open.
 
 ### Memory
 
