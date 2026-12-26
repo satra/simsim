@@ -24,6 +24,11 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | No neurons, a body that becomes longer, and cells that can stretch | Length of the cell process | Long cells that carry a signal, in six of ten lineages | The same cells in bodies that were long from the start | [E31](e31.html) |
 | Food that moves at different rates | All wiring | Migration with food of moderate speed | Following fast food | [E21](e21.html) |
 | Scenes where neighbors look alike, costly activity, and costly long wires | One gene for each connection of a cell | Center-surround wiring in 18 of 20 lineages. It was rare or absent when a price, the structure of the scenes, or selection was left out | The pattern from dim light, or from one price alone | [E33](e33.html) |
+| Several sources of energy, and organs that work better when a body invests in one | Shares of organs, and all wiring | Specialists for plants, rich patches, and sunlight, side by side | Bodies that sit still in the sun | [E34](e34.html) |
+| The same sources, and organs that work well in small shares | The same | Creatures that eat everything | Specialists | [E34](e34.html) |
+| One source of energy | The same | Hunters in 3 of 10 worlds | | [E34](e34.html) |
+| Small areas of cells, rules for connecting them, and connections that change within seconds | Which rules are used | Attention by matching cues, in all 32 lineages | The form in which past events compete, except in one lineage | [E35](e35.html) |
+| The same areas with fixed connections, with or without gating and competition | The same | One average of all events | Attention | [E35](e35.html) |
 | Genes that build, place, and pay for sensors | Sensors and brain | Steering by the evolved sensors | A clear match between sensors and world | [E26](e26.html) |
 
 ## Sets that come next
@@ -32,5 +37,4 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | --- | --- |
 | Bodies with joints and any number of limbs (E36, running) | One kind of part, with gravity and friction, with and without a beat in the muscles, and with and without joints in the limbs |
 | Gliding and flight | The same parts in air of different thickness, with strength and cost set by size |
-| Several ways of living (E34, running) | One source of energy against several that differ in richness, place, and renewal, with a strong or a weak trade-off in using them |
-| Attention (E35, running) | Bare neurons, connections that change within seconds, signals that multiply, cells that compete for a limited activity with room for more cells, and combinations, each with a price |
+| Several lessons in one life | The growing brains of E30 and E32, with and without connections that change within seconds |

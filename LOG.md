@@ -8,6 +8,14 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: attention and sources of energy
+
+- **Worked.** Attention evolved in all 32 lineages with connections that change within seconds, and in none of 24 without them (E35). In form it is the linear kind.
+- **Mostly failed.** Competition among cells, with room for more of them, rarely led to the stronger form that transformers use. One lineage of 16 came close (E35).
+- **Worked.** One world split into specialists for plants, rich patches, and sunlight in 8 of 10 worlds, when being good at one source cost ability on the others (E34).
+- **Surprise.** Hunters evolved in 3 of 10 worlds where plants were the only supply (E34).
+- **Did not hold up.** In a trial, creatures that lived on sunlight hardly moved. In the recorded worlds they moved as fast as the others (E34).
+
 ## December 26, 2026: trial runs with attention
 
 One or two lineages per setting, not evidence. They set the loads and the price in E35.
