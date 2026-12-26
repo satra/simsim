@@ -24,13 +24,18 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | No neurons, a body that becomes longer, and cells that can stretch | Length of the cell process | Long cells that carry a signal, in six of ten lineages | The same cells in bodies that were long from the start | [E31](e31.html) |
 | Food that moves at different rates | All wiring | Migration with food of moderate speed | Following fast food | [E21](e21.html) |
 | Scenes where neighbors look alike, costly activity, and costly long wires | One gene for each connection of a cell | Center-surround wiring in 18 of 20 lineages. It was rare or absent when a price, the structure of the scenes, or selection was left out | The pattern from dim light, or from one price alone | [E33](e33.html) |
-| Several sources of energy, and organs that work better when a body invests in one | Shares of organs, and all wiring | Specialists for plants and for rich patches, side by side | Bodies that live on sunlight, with founders that never stop moving | [E34](e34.html) |
+| Several sources of energy, and organs that work better when a body invests in one | Shares of organs, and all wiring | Specialists for plants and for rich patches, side by side | Bodies that live on sunlight | [E34](e34.html) |
+| The same, with twice the sunlight and some founders that hardly move | The same | Slow creatures that live on sunlight, three quarters of the population. They die out when the sun fades | | [E34](e34.html) |
 | The same sources, and organs that work well in small shares | The same | Creatures that eat everything | Specialists | [E34](e34.html) |
 | One source of energy | The same | Hunters in 3 of 10 worlds | | [E34](e34.html) |
 | Small areas of cells, rules for connecting them, and connections that change within seconds | Which rules are used | Attention by matching cues, in all 32 lineages | The form in which past events compete, except in one lineage | [E35](e35.html) |
 | The same areas with fixed connections, with or without gating and competition | The same | One average of all events | Attention | [E35](e35.html) |
 | Genes that build, place, and pay for sensors | Sensors and brain | Steering by the evolved sensors | A clear match between sensors and world | [E26](e26.html) |
 | Bodies grown from one kind of part, on flat ground, with and without a beat in the muscles | Shape, joints, wiring, and sensors | Gaits, with zero to five pairs of limbs. Steering by light in 3 of 8 lineages with simple limbs | A benefit from joints, or steering with joints and a beat | [E36](e36.html) |
+| The same parts, leaping from a height, in media from air to nearly half the density of water | Shape, joints, wiring | Broad, flat limbs that glide, most often one pair, where weight is small for the area | Wings that carry this large body in plain air, and flight that lasts | [E38](e38.html) |
+| Small areas of cells, connections that change within seconds, and three cues to learn | Which rules are used | Three lessons kept for 1,000 trials, in six of eight lineages | Lessons that last without connections that change | [E37](e37.html) |
+| Populations that evolved recall, or averages, before they met lessons | The same | A head start from recall | A head start from averages | [E39](e39.html) |
+| Grown bodies on land that pay for running, or for running and growth | Shape, joints, wiring | Bodies about eight times lighter that gain as much ground | A clear effect of the price for growth | [E40](e40.html) |
 
 ## Sets that come next
 
@@ -38,6 +43,3 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | --- | --- |
 | The energy of learning against recurrent networks (E42, running) | Evolved networks with fast connections, against small networks that are trained on correct answers and never read their past again |
 | Jointed bodies that turn toward food (E41, running) | The same bodies on land, with a sense of joint angle, with cells that keep themselves sensitive, with both, and with neither |
-| A price for growth (E40, running) | The same parts on land, with no price, a price on running, and a price on running and growth |
-| Gliding and flight (E38, running) | The same parts, leaping from a height, in four media from air to nearly half the density of water |
-| Three lessons in one long life (E37, running) | Small areas of cells with and without connections that change within seconds, against transformers |

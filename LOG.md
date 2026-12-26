@@ -2,6 +2,21 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: energy sources and the price of a body
+
+- **Worked.** With several sources and a strong trade-off, 8 of 10 worlds split into specialists for plants and for rich patches (E34, recorded again with a corrected count).
+- **Not expected.** With twice the sunlight, three quarters of the creatures lived on light and nearly stopped moving. When the sun faded they died out (E34).
+- **Worked.** A price on running made bodies about eight times lighter, and they gained as much ground (E40).
+- **Unclear.** The price for growth had no clear effect at the size tried (E40).
+
+## December 26, 2026: wings, and attention that carries over
+
+- **Worked.** Flat limbs evolved as wings where the medium could carry a body. Champions glided 4.8 m, and the same bodies with thick limbs went nowhere (E38).
+- **Failed.** No body stayed in the air, and in plain air a body of this size falls (E38).
+- **Worked.** Six of eight lineages with fast connections kept three lessons for 1,000 trials, at about 1/36 of the operations per gain of a transformer with its whole life in view (E37).
+- **A fair warning.** A transformer given each trial as one token kept all lessons at about twice the cost of the evolved networks, and that difference is not clear (E37). Two lineages lost their lessons within 320 trials.
+- **Worked.** The attention circuit gave a head start on a second task (E39). A start from networks that average was a handicap.
+
 ## December 26, 2026: bodies from one kind of part
 
 - **Worked.** Bodies with up to five pairs of limbs and up to five segments in a limb evolved gaits, and a beat in the muscles nearly doubled the ground they covered (E36).
