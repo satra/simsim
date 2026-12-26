@@ -30,12 +30,13 @@ What each set of runs takes as given, what it leaves to evolution, and what emer
 | Small areas of cells, rules for connecting them, and connections that change within seconds | Which rules are used | Attention by matching cues, in all 32 lineages | The form in which past events compete, except in one lineage | [E35](e35.html) |
 | The same areas with fixed connections, with or without gating and competition | The same | One average of all events | Attention | [E35](e35.html) |
 | Genes that build, place, and pay for sensors | Sensors and brain | Steering by the evolved sensors | A clear match between sensors and world | [E26](e26.html) |
+| Bodies grown from one kind of part, on flat ground, with and without a beat in the muscles | Shape, joints, wiring, and sensors | Gaits, with zero to five pairs of limbs. Steering by light in 3 of 8 lineages with simple limbs | A benefit from joints, or steering with joints and a beat | [E36](e36.html) |
 
 ## Sets that come next
 
 | Question | Assumptions compared |
 | --- | --- |
-| Bodies with joints and any number of limbs (E36, running) | One kind of part, with gravity and friction, with and without a beat in the muscles, and with and without joints in the limbs |
+| A sense of muscle length and joint angle (next) | The same bodies on land, with and without that sense |
 | A price for growth (E40, running) | The same parts on land, with no price, a price on running, and a price on running and growth |
 | Gliding and flight (E38, running) | The same parts, leaping from a height, in four media from air to nearly half the density of water |
 | Three lessons in one long life (E37, running) | Small areas of cells with and without connections that change within seconds, against transformers |

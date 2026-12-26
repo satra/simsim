@@ -31,9 +31,9 @@
  "V4": {"state": "not tested", "text": "Brains are not active before birth."},
  "V5": {"state": "not needed", "by": ["E23"], "text": "Plasticity that never falls with age did as well. Every life here needs learning until its end, which gives a critical period no advantage."},
  "M1": {"state": "not tested", "text": "Each muscle group is a single unit."},
- "M2": {"state": "not tested", "text": "Muscles pull by changing the rest length of springs. Force curves were not varied."},
+ "M2": {"state": "built in", "text": "Muscles in grown bodies lose force as they shorten faster. Other force curves were not compared."},
  "M3": {"state": "not tested", "text": "One motor cell moves each joint both ways, so there are no opposing muscles."},
- "M4": {"state": "not tested", "text": "The runs that bear on rhythm depended on the time step and are set aside."},
+ "M4": {"state": "partial", "by": ["E36"], "text": "Muscles with a beat of their own nearly doubled the ground that grown bodies covered. The beat did not bring them closer to food."},
  "M5": {"state": "partial", "by": ["E16", "E22"], "text": "Sight improved steering in 3D by 0.7 to 2 m in 8 s. Body feedback was not removed."},
  "M6": {"state": "built in", "text": "Movement costs energy. No run has varied this alone."},
  "P1": {"state": "built in", "text": "Each cell has a cost at rest. The run on the timing of costs is set aside."},
@@ -59,5 +59,5 @@
  "R4": {"state": "not tested", "text": "Modularity was not measured."},
  "R5": {"state": "partial", "by": ["E07", "E06"], "text": "Random births and deaths alone gave no improvement. The effect of population size on selection was not measured."},
  "R6": {"state": "partial", "by": ["E21"], "text": "Populations moved with their food as a group. Creatures sense each other only at close range, and no signaling evolved or was measured."},
- "R7": {"state": "agrees", "by": ["E27", "E28", "E29", "E30"], "text": "Bodies without neurons steered to food by light, held a cue for seconds, and learned what a cue means. Control over a distance failed without neurons."}
+ "R7": {"state": "agrees", "by": ["E27", "E28", "E29", "E30", "E36"], "text": "Bodies without neurons steered to food by light, held a cue for seconds, and learned what a cue means. Control over a distance failed without neurons. A beat that belongs to the muscles helped grown bodies to move."}
 }

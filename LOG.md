@@ -2,6 +2,12 @@
 
 What was tried, what worked, and what did not. Failures stay here. Entries are newest first within each day.
 
+## December 26, 2026: bodies from one kind of part
+
+- **Worked.** Bodies with up to five pairs of limbs and up to five segments in a limb evolved gaits, and a beat in the muscles nearly doubled the ground they covered (E36).
+- **Failed.** Most of them did not turn toward food. Joints and a beat together gained 0.1 m on the food, less than the 0.4 m without a beat (E36).
+- **Not expected.** The best walkers were among the simplest, a trunk and one pair of limbs in one piece (E36).
+
 ## December 26, 2026: long lives
 
 - **Worked, for one lesson.** Seven of eight lineages kept a lesson from their first trials for 1,000 trials, at a constant cost per trial (E32). A transformer with its whole life in view spent about 60 times as many operations per gain.
