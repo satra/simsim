@@ -5,7 +5,7 @@ import { RNG } from "../engine/rng.js";
 import { css, fit } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
-const MEDIA = [["air", 1.2], ["air for a small insect", 50], ["thick gas", 200], ["water", 1000]];
+const MEDIA = [["air", 1.2], ["20, as for a large insect", 20], ["100, as for a small insect", 100], ["400", 400], ["water", 1000]];
 // Corners of a box, and its faces with outward order.
 const CORNERS = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1, (i & 2) / 2 - 0.5, (i & 4) / 4 - 0.5]);
 const FACES = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
@@ -19,13 +19,16 @@ export const grown = {
     this.seed = seed;
     const best = (champions.E36 || []).filter((c) => /beat$/.test(c.cond) && !/no beat/.test(c.cond)).sort((a, b) => b.metrics.progress - a.metrics.progress).slice(0, 8);
     for (const c of best) this.options.push([`Evolved, E36 seed ${c.seed}, ${c.metrics.progress.toFixed(1)} m gained, ${c.metrics.pairs} pairs of limbs`, Float64Array.from(c.genome), /one-piece/.test(c.cond) ? 1 : 8]);
+    const leapers = (champions.E38 || []).filter((c) => /20$|100$|400$/.test(c.cond)).sort((a, b) => b.metrics.gained - a.metrics.gained);
+    for (const [k, medium] of [["medium of 20", 1], ["medium of 100", 2], ["medium of 400", 3]])
+      for (const c of leapers.filter((x) => x.cond === k).slice(0, 2)) this.options.push([`Leaps from 5 m, E38 seed ${c.seed}, ${k}, ${c.metrics.gained.toFixed(1)} m`, Float64Array.from(c.genome), 8, medium]);
     this.options.push(["Random genes", null, 8]);
     $("g-who").innerHTML = this.options.map(([n], i) => `<option value="${i}">${n}</option>`).join("");
     this.values = sliders($("g-ctl"), [
       ["gravity", "Gravity", 0, 20, 0.2, 9.8, (v) => `${v} m/s²`],
       ["friction", "Ground friction", 0, 2, 0.05, 0.9],
       ["medium", "Medium", 0, MEDIA.length - 1, 1, 0, (v) => MEDIA[v][0]],
-    ], () => Object.assign(this.world.body.o, this.physics()));
+    ], () => this.world && Object.assign(this.world.body.o, this.physics()));
     $("g-who").onchange = () => this.pick();
     $("g-restart").onclick = () => this.start();
     $("g-mutate").onclick = () => {
@@ -50,15 +53,22 @@ export const grown = {
     const v = this.values;
     return { gravity: v.gravity, friction: v.friction, medium: MEDIA[v.medium][1] };
   },
+  set(key, v) {
+    const input = $(`g-ctl-${key}`);
+    input.value = v;
+    input.dispatchEvent(new Event("input"));
+  },
   pick() {
-    const [, genome, limb] = this.options[$("g-who").value];
+    const [, genome, limb, leap] = this.options[$("g-who").value];
+    this.leap = leap;
+    this.set("medium", leap ?? 0);
     this.genome = genome ?? randomCreature(new RNG(this.seed()));
     this.limb = limb;
     this.start();
   },
   start() {
     const ph = developCreature(this.genome, { limb: this.limb });
-    this.world = new CreatureWorld(ph, new RNG(this.seed()), { ...this.physics(), rhythm: $("g-beat").checked, foodAngle: 1.2, price: 0, substeps: 8, lesion: $("g-light").checked ? null : [0] });
+    this.world = new CreatureWorld(ph, new RNG(this.seed()), { ...this.physics(), rhythm: $("g-beat").checked, foodAngle: this.leap ? 0.4 : 1.2, ...(this.leap ? { height: 5, foodDist: 12 } : {}), price: 0, substeps: 8, lesion: $("g-light").checked ? null : [0] });
     this.trail = [];
     this.focus = this.world.c.slice();
     const d = describe(ph);
@@ -68,6 +78,11 @@ export const grown = {
     const w = this.world;
     if (!this.paused) {
       w.step();
+      // A leap ends on the ground. It starts again after a moment.
+      if (this.leap && w.load.some((v) => v > 0) && (this.down = (this.down ?? 0) + 1) > 60) {
+        this.down = 0;
+        return this.start();
+      }
       if (!Number.isFinite(w.c[0]) || Math.abs(w.c[2]) > 40) return this.start();
       if (this.frames++ % 10 === 0) {
         this.trail.push([w.c[0], w.c[1], 0]);
@@ -84,7 +99,7 @@ export const grown = {
   },
   project(p) {
     const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
-    const x = p[0] - this.focus[0], y = p[1] - this.focus[1], z = p[2] - 0.15;
+    const x = p[0] - this.focus[0], y = p[1] - this.focus[1], z = p[2] - 0.15 - (this.leap ? this.focus[2] : 0);
     const v = x * sy + y * cy;
     const depth = 3 + v * cp - z * sp;
     const s = this.scale / Math.max(0.3, depth);
@@ -95,6 +110,7 @@ export const grown = {
     const [c, W, H] = fit($("grown-world"));
     Object.assign(this, { w: W, h: H, scale: 0.95 * W });
     for (let k = 0; k < 2; k++) this.focus[k] += 0.08 * (w.c[k] - this.focus[k]);
+    this.focus[2] = Math.max(0, w.c[2] - 0.6);
     const line = (a, b) => {
       const p = this.project(a), q = this.project(b);
       if (p[2] < 0.4 || q[2] < 0.4) return;

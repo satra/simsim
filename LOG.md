@@ -8,6 +8,17 @@ What was tried, what worked, and what did not. Failures stay here. Entries are n
 - **Failed.** With three lessons, brains scored 0.20 and that transformer 0.84 (E32). How much a brain can hold is now the main weakness.
 - **A fair warning.** A transformer that sees only its last 8 trials also has a constant cost, and it spent only about 1.7 times as much as a brain (E32).
 
+## December 26, 2026: trial runs with water and air
+
+One or two lineages per setting, not evidence. They set up E38.
+
+| Tried | Outcome | What changed |
+| --- | --- | --- |
+| Water, food at different heights | A body of six parts in a row with no limbs, which swims like an eel | Not used yet |
+| Thinner media, start at 2 m, food at different heights | Bodies fell and then crawled on the ground | Life ends at landing, and only the ground covered before it counts |
+| Leaps from 5 m in media of 20 and 100 | Surprise. In two of three lineages one trunk with one pair of broad, flat limbs evolved. It glides with the muscles off and goes farther with them on | Conditions of E38 |
+| Leaps in air at a coarse time step | Some of the distance came from numerical error | Smaller steps, and champions are tested at half the step |
+
 ## December 26, 2026: trial runs with three lessons and fast connections
 
 Two lineages per setting, 80 generations, not evidence. They set the price in E37.

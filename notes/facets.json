@@ -35,5 +35,6 @@
  "E34": {"world": ["Ecology"], "growth": ["Mirrored"]},
  "E35": {"world": ["Recall"], "growth": ["Areas"]},
  "E36": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]},
- "E37": {"world": ["Choice"], "growth": ["Areas", "Transformer"]}
+ "E37": {"world": ["Choice"], "growth": ["Areas", "Transformer"]},
+ "E38": {"world": ["3D"], "growth": ["Mirrored", "Grown body"]}
 }

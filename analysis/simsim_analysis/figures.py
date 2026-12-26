@@ -550,6 +550,23 @@ def e37(res, _):
     ]
 
 
+def e38(res, _):
+    rows = res["rows"]
+    kinds = list(dict.fromkeys(x["cond"] for x in rows))
+    name = lambda c: c[0].upper() + c[1:]
+    parts = []
+    for i, c in enumerate(kinds):
+        parts += [group(name(c), col(rows, "gained", c), i), group("  parts as thick as wide", col(rows, "thick", c), 7), group("  muscles off", col(rows, "limp", c), 7)]
+    form = lambda k, title, unit, note="": strip(title, unit, [group(name(c), col(rows, k, c), i) for i, c in enumerate(kinds)], note)
+    return [
+        strip("Ground covered toward the food before landing, from 5 m", "m", parts, "Media in kg per cubic meter. Air is 1.2, and water is 1,000."),
+        form("slope", "Distance covered for each meter of height", "m"),
+        form("flatness", "Width over thickness of the parts", "ratio", "1 is square, whichever way a part is turned."),
+        form("pairs", "Pairs of limbs", "pairs"),
+        history(rows, kinds, "Best distance in each generation", "m", [name(c) for c in kinds]),
+    ]
+
+
 FIGURES = {"E01": e01, "E02": e02, "E03": e03, "E04": e04, "E05": e05, "E06": e06, "E07": e07, "E08": e08, "E09": e09, "E10": e10, "E11": e11, "E12": e12, "E13": e13, "E14": e04, "E15": e15, "E16": e16, "E17": e17, "E18": e18, "E19": e19, "E20": e20,
     "E21": e21, "E22": e22, "E23": parts("score", "Score per life", "score"), "E24": parts("items", "Items gathered per life", "items"),
-    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34, "E35": e35, "E36": e36, "E37": e37}
+    "E25": e25, "E26": e26, "E27": e27, "E28": e28, "E29": e29, "E30": e30, "E31": e31, "E32": e32, "E33": e33, "E34": e34, "E35": e35, "E36": e36, "E37": e37, "E38": e38}
