@@ -17,6 +17,12 @@ test("different diets are counted between creatures, not within them", () => {
   near(livings([eater([1, 0, 0, 0]), eater([0, 1, 0, 0]), eater([0, 0, 1, 0]), eater([0, 0, 0, 1])]).kinds, 4);
 });
 
+test("a forager that has found nothing yet does not count as living on sunlight", () => {
+  const l = livings([eater([0.01, 0, 0, 0]), eater([0.02, 3, 0, 0])]);
+  assert.equal(l.share[0], 0);
+  assert.equal(l.share[1], 1);
+});
+
 test("creatures take no more energy from the sun than falls", () => {
   const w = new SourceWorld(new RNG("sun"), { supply: { sun: 5, plants: 0, patches: 0 }, start: 60, floor: 0, bite: 0 });
   for (let i = 0; i < 200; i++) w.step();

@@ -22,9 +22,10 @@ Two lineages per setting, 80 generations, not evidence. They set the price in E3
 
 - **Worked.** Attention evolved in all 32 lineages with connections that change within seconds, and in none of 24 without them (E35). In form it is the linear kind.
 - **Mostly failed.** Competition among cells, with room for more of them, rarely led to the stronger form that transformers use. One lineage of 16 came close (E35).
-- **Worked.** One world split into specialists for plants, rich patches, and sunlight in 8 of 10 worlds, when being good at one source cost ability on the others (E34).
+- **Worked.** One world split into specialists for plants and for rich patches in 8 of 10 worlds, when being good at one source cost ability on the others (E34).
+- **Fault.** The first reading of E34 also reported specialists for sunlight. They were young foragers that had not eaten yet. The fault showed in the simulator, where creatures marked as living on sunlight had no leaves. Creatures now count only after they have earned some energy, and E34 runs again.
+- **Next in E34.** The founders were trained foragers that never stop moving, which leaves cannot pay for. Two groups are added, one with half of the founders untrained and one that also gets twice the sunlight. In four trial worlds of the second kind, most creatures lived on sunlight and hardly moved.
 - **Surprise.** Hunters evolved in 3 of 10 worlds where plants were the only supply (E34).
-- **Did not hold up.** In a trial, creatures that lived on sunlight hardly moved. In the recorded worlds they moved as fast as the others (E34).
 
 ## December 26, 2026: trial runs with attention
 

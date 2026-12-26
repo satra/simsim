@@ -15,10 +15,10 @@ export const living = {
   setup(sliders, champions, seed) {
     this.seed = seed;
     // Creatures alive at the end of recorded worlds, or foragers with organs drawn at random.
-    this.settled = (champions.E34 || []).filter((c) => /strong trade-off/.test(c.cond) && !/^one/.test(c.cond));
+this.settled = (champions.E34 || []).filter((c) => /^half untrained/.test(c.cond));
     this.foragers = (champions.E11 || []).filter((c) => c.cond === "both" && c.metrics.evolved > 5);
     this.values = sliders($("l-ctl"), [
-      ["sun", "Sunlight, energy per second", 0, 40, 1, 20],
+      ["sun", "Sunlight, energy per second", 0, 60, 1, 40],
       ["plants", "Scattered plants", 0, 40, 1, 8],
       ["patches", "Rich patches", 0, 40, 1, 8],
       ["power", "Trade-off between organs", 0.5, 3, 0.1, 2, (v) => (v < 0.95 ? `${v}, a bit of all is best` : v > 1.05 ? `${v}, specialists do best` : "none")],

@@ -245,13 +245,15 @@ export class SourceWorld {
 // and not within them, as the exponential of an entropy. It is 1 when all eat
 // alike, whether each eats one thing or everything, and 4 when every source has
 // its own specialists in equal numbers. `share` counts creatures that get more
-// than half of their energy from one source.
+// than half of their energy from one source. Only creatures that have earned at
+// least one unit are counted. Every body catches a trace of light, so a young
+// forager that has found nothing yet would otherwise seem to live on sunlight.
 const spread = (p) => -p.reduce((s, v) => s + (v > 0 ? v * Math.log(v) : 0), 0);
 
 export function livings(agents) {
   const of = agents.filter((a) => a.age >= 10).flatMap((a) => {
     const sum = a.income.reduce((x, y) => x + y, 0);
-    if (!(sum > 0)) return [];
+    if (!(sum >= 1)) return [];
     const diet = a.income.map((v) => v / sum);
     return [{ diet, top: diet.findIndex((v) => v > 0.5), speed: a.path / a.age }];
   });

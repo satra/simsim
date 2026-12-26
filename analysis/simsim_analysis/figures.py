@@ -490,15 +490,16 @@ def e34(res, _):
     name = lambda c: c[0].upper() + c[1:]
     t = [s["t"] for s in rows[0]["series"]]
     pick = lambda k, conds=kinds: [line(name(c), t, [[s[k] for s in x["series"]] for x in rows if x["cond"] == c], i) for i, c in enumerate(conds)]
-    main, fade = kinds[0], kinds[3]
+    main, sunny, fade = kinds[0], kinds[-2], kinds[-1]
     diet = lambda c: [line(n, t, [[s["share"][k] for s in x["series"]] for x in rows if x["cond"] == c], i) for i, (n, k) in enumerate((("Sunlight", 0), ("Plants", 1), ("Patches", 2), ("Other creatures", 3)))]
-    speeds = [x["metrics"] for x in rows if x["cond"] == main and x["metrics"]["still"] is not None]
+    speeds = [x["metrics"] for x in rows if x["cond"] == sunny and x["metrics"]["still"] is not None]
     return [
         strip("Different diets at the end", "effective number", [group(name(c), col(rows, "kinds", c), i) for i, c in enumerate(kinds)], "1 means that all creatures eat alike. 4 means equal numbers of specialists for every source."),
         lines("Creatures living mainly on each source, strong trade-off", "Time, s", "Share of creatures", diet(main)),
+        lines("The same, half of the founders untrained, and twice the sunlight", "Time, s", "Share of creatures", diet(sunny)),
         lines("The same while sunlight fades", "Time, s", "Share of creatures", diet(fade), "Sunlight falls to nothing between 1,800 and 2,400 s."),
         lines("Number of creatures", "Time, s", "Creatures", pick("n")),
-        strip("Speed by way of living, strong trade-off", "units per second", [group("Live on sunlight", [m["still"] for m in speeds], 0), group("Live on food", [m["moving"] for m in speeds], 1)]),
+        strip("Speed by way of living, twice the sunlight", "units per second", [group("Live on sunlight", [m["still"] for m in speeds], 0), group("Live on food", [m["moving"] for m in speeds], 1)]),
     ]
 
 

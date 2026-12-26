@@ -11,7 +11,9 @@ const ARMS = {
   "several sources, strong trade-off": { supply: SEVERAL, power: 2 },
   "several sources, weak trade-off": { supply: SEVERAL, power: 0.5 },
   "one source, strong trade-off": { supply: { sun: 0, plants: 36, patches: 0 }, power: 2 },
-  "several sources, sunlight fades": { supply: SEVERAL, power: 2, fade: true },
+  "several sources, half untrained": { supply: SEVERAL, power: 2, half: true },
+  "half untrained, twice the sunlight": { supply: { ...SEVERAL, sun: 40 }, power: 2, half: true },
+  "the same, then the sun fades": { supply: { ...SEVERAL, sun: 40 }, power: 2, half: true, fade: true },
 };
 
 export default {
@@ -24,7 +26,7 @@ export default {
   hypothesis:
     "With sunlight, scattered plants, rich patches, and other creatures as sources, and organs that work better when a body invests in one of them, populations end up with at least 0.5 more different diets than populations in which a bit of every organ works well.",
   control:
-    "The same sources with a weak trade-off, and one source that gives the same energy in total. All populations of a seed start from the same foragers, with organs drawn at random. Different diets are counted as an effective number. It is 1 when all creatures eat alike and 4 when every source has its own specialists in equal numbers. In a fourth group sunlight fades to nothing between 60% and 80% of the run.",
+    "The same sources with a weak trade-off, and one source that gives the same energy in total. All populations of a seed start from the same foragers, with organs drawn at random. Different diets are counted as an effective number. It is 1 when all creatures eat alike and 4 when every source has its own specialists in equal numbers. In another group half of the founders have random brains, so that some hardly move, and a further group also gets twice the sunlight. In the last group that sunlight fades to nothing between 60% and 80% of the run.",
   rule: "If supported, the same sources and organs move to the bodies that grow from one kind of part. If ways of living do not depend on the trade-off, place and timing of food are tested next.",
   config: { seeds: 10, T: 3000, gens: 40, pop: 64, every: 100 },
   jobs: (c) => Object.keys(ARMS).flatMap((cond) => range(c.seeds, 1).map((seed) => ({ cond, seed }))),
@@ -41,7 +43,10 @@ export default {
       g.set(first.population[k % Math.min(16, first.population.length)]);
       return g;
     });
-    const { fade, ...o } = ARMS[cond];
+    const { fade, half, ...o } = ARMS[cond];
+    // Foragers never stop moving, which leaves cannot pay for. So in one group
+    // every second founder has a brain with random genes.
+    if (half) for (let k = 0; k < founders.length; k += 2) founders[k].set(randomMirror(draw));
     const w = new SourceWorld(new RNG(`E34/${cond}/${seed}`), { ...o, fade: fade ? { source: "sun", from: 0.6 * c.T, to: 0.8 * c.T } : null }, founders);
     const series = [];
     const every = Math.min(c.every, c.T / 10);
@@ -76,9 +81,11 @@ export default {
   primary: { kind: "between", a: "several sources, strong trade-off", b: "several sources, weak trade-off", metric: "kinds", min: 0.5 },
   secondary: [
     { kind: "between", a: "several sources, strong trade-off", b: "one source, strong trade-off", metric: "kinds", min: 0.5, label: "Different diets, several sources against one" },
-    { kind: "within", cond: "several sources, strong trade-off", a: "moving", b: "still", min: 0.3, label: "Speed, creatures that live on food against those that live on sunlight" },
+    { kind: "between", a: "several sources, half untrained", b: "several sources, strong trade-off", metric: "sun", min: 0.1, label: "Share of creatures that live on sunlight, half of the founders untrained against all trained" },
+    { kind: "between", a: "half untrained, twice the sunlight", b: "several sources, half untrained", metric: "sun", min: 0.1, label: "Share of creatures that live on sunlight, twice the sunlight" },
+    { kind: "within", cond: "half untrained, twice the sunlight", a: "moving", b: "still", min: 0.3, label: "Half untrained, twice the sunlight: speed of creatures that live on food against those that live on sunlight" },
     { kind: "between", a: "several sources, weak trade-off", b: "several sources, strong trade-off", metric: "mixed", min: 0.2, label: "Share of creatures with mixed income, weak against strong trade-off" },
-    { kind: "within", cond: "several sources, sunlight fades", a: "before", b: "kinds", min: 0, label: "Different diets, before and after sunlight fades" },
-    { kind: "within", cond: "several sources, sunlight fades", a: "nBefore", b: "n", min: 0, label: "Number of creatures, before and after sunlight fades" },
+    { kind: "within", cond: "the same, then the sun fades", a: "before", b: "kinds", min: 0, label: "Different diets, before and after sunlight fades" },
+    { kind: "within", cond: "the same, then the sun fades", a: "nBefore", b: "n", min: 0, label: "Number of creatures, before and after sunlight fades" },
   ],
 };
